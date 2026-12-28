@@ -362,7 +362,7 @@ function StudyRunner({
               <span><b className="text-ink">Хорошо</b> — обычное уверенное вспоминание.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-sky-100 dark:bg-sky-500/10 text-[10px] font-extrabold text-sky-700 dark:text-sky-300">4</span>
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-sky-100 dark:bg-slate-400/10 text-[10px] font-extrabold text-sky-700 dark:text-slate-300">4</span>
               <span><b className="text-ink">Легко</b> — знаете слово твёрдо. Интервал вырастет сильнее.</span>
             </li>
           </ul>

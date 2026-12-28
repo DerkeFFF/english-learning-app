@@ -8,11 +8,11 @@ type Size = 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-night text-white hover:bg-night-800 shadow-soft',
-  lime: 'bg-lime text-night hover:bg-[#d6f78a] shadow-lime',
+  lime: 'bg-lime text-night hover:bg-lime/85 shadow-lime',
   outline: 'border border-ink/12 bg-surface text-ink hover:border-ink/25 hover:bg-cream',
   ghost: 'bg-transparent text-ink hover:bg-ink/[0.05]',
   soft: 'bg-ink/[0.05] text-ink hover:bg-ink/[0.09]',
-  violet: 'bg-violet text-white hover:bg-[#5b4bd8] shadow-soft',
+  violet: 'bg-violet text-white hover:bg-violet/85 shadow-soft',
   danger: 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:bg-rose-500/10',
   white: 'bg-surface text-ink hover:bg-white/90 shadow-soft',
 };

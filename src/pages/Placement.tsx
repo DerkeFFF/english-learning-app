@@ -175,12 +175,12 @@ export function PlacementPage() {
       <div className="relative min-h-screen overflow-hidden bg-night text-white">
         <div
           className="pointer-events-none absolute -left-32 -top-32 h-[440px] w-[440px] rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(201,242,107,0.55) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(214,220,230,0.55) 0%, transparent 65%)' }}
           aria-hidden
         />
         <div
           className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, rgba(108,92,231,0.8) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(160,168,182,0.8) 0%, transparent 65%)' }}
           aria-hidden
         />
         <div className="relative z-10 mx-auto w-full max-w-3xl px-5 py-8 sm:py-12">

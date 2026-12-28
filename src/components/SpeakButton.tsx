@@ -18,7 +18,7 @@ const ICON = {
 const VARIANTS = {
   soft: 'bg-ink/[0.06] text-ink hover:bg-ink/[0.12]',
   glass: 'bg-white/90 text-ink shadow-soft hover:bg-surface',
-  dark: 'bg-lime text-night hover:bg-[#d6f78a]',
+  dark: 'bg-lime text-night hover:bg-lime/85',
   outline: 'border border-ink/10 bg-surface text-ink hover:border-ink/25',
 };
 

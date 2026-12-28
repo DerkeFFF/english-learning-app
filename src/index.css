@@ -33,12 +33,12 @@
     --paper: 14 15 18;
     --cream: 21 23 28;
     --surface: 27 29 35;
-    --lime: 125 190 255;
-    --violet: 127 147 200;
-    --coral: 154 170 200;
-    --mint: 143 199 216;
-    --sun: 184 196 216;
-    --sky: 125 190 255;
+    --lime: 214 220 230;
+    --violet: 160 168 182;
+    --coral: 170 176 188;
+    --mint: 182 190 202;
+    --sun: 196 202 212;
+    --sky: 190 198 210;
     --glow-a: 84 92 100;
     --glow-a-alpha: 0.28;
     --glow-b: 36 40 48;
@@ -187,6 +187,16 @@
 
 .dark .bg-night {
   background-color: rgb(var(--night) / 0.85);
+}
+
+/* Полупрозрачные «белые» подложки (варианты ответов, выделения) должны быть тёмными. */
+.dark .bg-white\/40,
+.dark .bg-white\/50,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/80,
+.dark .bg-white\/90 {
+  background-color: rgb(var(--surface) / 0.9);
 }
 
 @layer utilities {

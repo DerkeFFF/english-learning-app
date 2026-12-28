@@ -100,12 +100,12 @@ export function WelcomePage() {
       {/* Декоративный фон: только статичные слои и лёгкие transform-анимации */}
       <div
         className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full opacity-40"
-        style={{ background: 'radial-gradient(circle, rgba(201,242,107,0.5) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(214,220,230,0.5) 0%, transparent 65%)' }}
         aria-hidden
       />
       <div
         className="pointer-events-none absolute -right-48 top-24 h-[560px] w-[560px] rounded-full opacity-30"
-        style={{ background: 'radial-gradient(circle, rgba(108,92,231,0.75) 0%, transparent 65%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(160,168,182,0.75) 0%, transparent 65%)' }}
         aria-hidden
       />
 
@@ -428,11 +428,11 @@ export function WelcomePage() {
           />
           <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/50">Старт занимает 5 минут</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-night/60">Старт занимает 5 минут</p>
               <h2 className="mt-2.5 text-balance font-display text-[26px] font-semibold leading-tight tracking-tight sm:text-[34px]">
                 Узнайте свой уровень и получите план уже сегодня
               </h2>
-              <p className="mt-3 text-[14px] font-medium leading-relaxed text-ink/65">
+              <p className="mt-3 text-[14px] font-medium leading-relaxed text-night/75">
                 Никаких регистраций и подписок. Ответьте на 18 вопросов — Fluenta соберёт персональную программу
                 и откроет первый урок.
               </p>
