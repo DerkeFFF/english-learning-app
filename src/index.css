@@ -28,21 +28,21 @@
   :root.dark {
     color-scheme: dark;
     --ink: 226 231 240;
-    --night: 12 22 42;
-    --night-800: 22 36 64;
-    --paper: 12 14 18;
-    --cream: 17 20 27;
-    --surface: 24 28 36;
+    --night: 20 22 27;
+    --night-800: 34 37 45;
+    --paper: 14 15 18;
+    --cream: 21 23 28;
+    --surface: 27 29 35;
     --lime: 125 190 255;
     --violet: 127 147 200;
     --coral: 154 170 200;
     --mint: 143 199 216;
     --sun: 184 196 216;
     --sky: 125 190 255;
-    --glow-a: 58 74 68;
-    --glow-a-alpha: 0.5;
-    --glow-b: 10 22 56;
-    --glow-b-alpha: 0.95;
+    --glow-a: 84 92 100;
+    --glow-a-alpha: 0.28;
+    --glow-b: 36 40 48;
+    --glow-b-alpha: 0.7;
   }
 
   html {
