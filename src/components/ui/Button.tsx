@@ -7,14 +7,19 @@ type Variant = 'primary' | 'lime' | 'outline' | 'ghost' | 'soft' | 'violet' | 'd
 type Size = 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-night text-white hover:bg-night-800 shadow-soft',
-  lime: 'bg-lime text-night hover:bg-lime/85 shadow-lime',
-  outline: 'border border-ink/12 bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-  ghost: 'bg-transparent text-ink hover:bg-ink/[0.05]',
-  soft: 'bg-ink/[0.05] text-ink hover:bg-ink/[0.09]',
-  violet: 'bg-violet text-white hover:bg-violet/85 shadow-soft',
-  danger: 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:bg-rose-500/10',
-  white: 'bg-surface text-ink hover:bg-white/90 shadow-soft',
+  /* Основная кнопка: светлое стекло с белым текстом. */
+  primary:
+    'border border-white/25 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
+  /* Главный акцент: тёплый песок с тёмным текстом. */
+  lime: 'border border-accent/60 bg-accent text-night shadow-accent hover:border-accent/90 hover:bg-accent/90 hover:shadow-[0_0_28px_rgb(var(--accent)/0.28)]',
+  outline:
+    'border border-white/[0.14] bg-white/[0.04] text-ink backdrop-blur-md hover:border-white/30 hover:bg-white/[0.10]',
+  ghost: 'bg-transparent text-ink hover:bg-white/[0.08]',
+  soft: 'border border-white/10 bg-white/[0.06] text-ink hover:border-white/20 hover:bg-white/[0.12]',
+  violet: 'border border-accent/30 bg-accent/15 text-accent hover:border-accent/50 hover:bg-accent/25',
+  danger: 'border border-ember/30 bg-ember/10 text-ember hover:border-ember/50 hover:bg-ember/20',
+  white:
+    'border border-white/25 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
 };
 
 const SIZES: Record<Size, string> = {
@@ -26,7 +31,7 @@ const SIZES: Record<Size, string> = {
 };
 
 /** Тонкая лаймовая обводка с отступом — для главных действий. */
-const ACCENT = 'ring-1 ring-lime/70 ring-offset-2 ring-offset-paper';
+const ACCENT = 'ring-1 ring-accent/70 ring-offset-2 ring-offset-paper';
 
 export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
   variant?: Variant;

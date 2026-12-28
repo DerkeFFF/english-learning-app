@@ -112,24 +112,24 @@ export function ExamWriting() {
           <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
-              style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
               <div className="text-center sm:text-left">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Academic Writing Upgrade</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Academic Writing Upgrade</p>
                 <h2 className="mt-2 font-display text-[26px] font-semibold leading-tight sm:text-[32px]">
                   {percent >= 84 ? 'Стиль Band 7+!' : percent >= 50 ? 'Хороший апгрейд!' : 'Повторите связки и коллокации'}
                 </h2>
                 <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-white/60">
                   Верно <b className="text-white">{correctCount}</b> из {total} ({percent}%). Начислено{' '}
-                  <b className="text-lime">+{earnedXp} XP</b>. Лучший результат:{' '}
+                  <b className="text-accent">+{earnedXp} XP</b>. Лучший результат:{' '}
                   <b className="text-white">{Math.max(best, percent)}%</b>.
                 </p>
               </div>
-              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
+              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
                 <span className="font-display text-[30px] font-semibold leading-none text-white">{percent}%</span>
-                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/45">результат</span>
+                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/60">результат</span>
               </RingProgress>
             </div>
           </div>
@@ -165,10 +165,10 @@ export function ExamWriting() {
           </h2>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-extrabold text-ink/55">
-            <Trophy size={13} className="text-[#e0a400]" /> Лучший: {best ? `${best}%` : '—'}
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-extrabold text-ink/65">
+            <Trophy size={13} className="text-accent" /> Лучший: {best ? `${best}%` : '—'}
           </span>
-          <span className="rounded-full bg-night px-3.5 py-1.5 text-[12.5px] font-extrabold text-lime">
+          <span className="rounded-full bg-night px-3.5 py-1.5 text-[12.5px] font-extrabold text-accent">
             {index + 1} / {total}
           </span>
         </div>
@@ -185,20 +185,20 @@ export function ExamWriting() {
           className="card p-5 sm:p-7"
         >
           <div className="rounded-3xl bg-paper p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-ink/45">
+            <div className="flex items-center gap-2 text-ink/60">
               <PenLine size={15} />
               <span className="text-[11.5px] font-extrabold uppercase tracking-[0.16em]">Простое предложение</span>
             </div>
             <p className="mt-3 text-[18px] font-semibold leading-relaxed text-ink sm:text-[21px]">
               {before}
               {target && (
-                <span className="rounded-lg bg-sun/60 px-1.5 py-0.5 font-extrabold decoration-2 underline decoration-[#b07f00]/50 underline-offset-4">
+                <span className="rounded-lg bg-accent/60 px-1.5 py-0.5 font-extrabold decoration-2 underline decoration-accent/50 underline-offset-4">
                   {target}
                 </span>
               )}
               {after}
             </p>
-            <p className="mt-2.5 text-[13px] font-semibold text-ink/50">
+            <p className="mt-2.5 text-[13px] font-semibold text-ink/65">
               Замените выделенный фрагмент так, чтобы предложение зазвучало академично.
             </p>
           </div>
@@ -218,18 +218,18 @@ export function ExamWriting() {
                   onClick={() => choose(idx)}
                   className={cx(
                     'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
-                    showCorrect && 'border-emerald-500 bg-emerald-500/10 text-ink font-bold dark:border-emerald-400/70 dark:bg-emerald-400/15',
-                    showWrong && 'border-rose-400 bg-rose-50 text-rose-800 line-through decoration-rose-500/70 dark:border-rose-400/60 dark:bg-rose-500/15 dark:text-rose-200',
+                    showCorrect && 'border-silver bg-silver/10 text-ink font-bold  ',
+                    showWrong && 'border-ember bg-ember/10 text-ember line-through decoration-ember/70   ',
                     !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-                    answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/55',
+                    answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/65',
                   )}
                 >
                   <span
                     className={cx(
                       'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
-                      showCorrect && 'bg-mint text-white',
-                      showWrong && 'bg-rose-400 text-white',
-                      !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/55'),
+                      showCorrect && 'bg-silver text-night',
+                      showWrong && 'bg-ember text-night',
+                      !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/65'),
                     )}
                   >
                     {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
@@ -249,16 +249,16 @@ export function ExamWriting() {
                 transition={{ duration: 0.25 }}
                 className={cx(
                   'mt-5 rounded-2xl border px-4 py-4',
-                  isCorrect ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
+                  isCorrect ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
                 )}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
+                  <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-silver ' : 'text-ember ')}>
                     {isCorrect ? 'Верно! Именно так пишут на высокий балл.' : 'Не самый академичный вариант.'}
                   </p>
                   <Badge tone={isCorrect ? 'mint' : 'neutral'}>{q.band}</Badge>
                 </div>
-                <p className="mt-2.5 rounded-xl bg-white/80 px-3.5 py-2.5 text-[14.5px] font-bold leading-relaxed text-ink">
+                <p className="mt-2.5 rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 text-[14.5px] font-bold leading-relaxed text-ink">
                   {upgraded}
                 </p>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-ink/70">{q.explanation}</p>

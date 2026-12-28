@@ -3,7 +3,7 @@ import { PartyPopper } from 'lucide-react';
 import { useMemo } from 'react';
 import { playSound } from '../lib/sound';
 
-const COLORS = ['rgb(var(--lime))', 'rgb(var(--violet))', 'rgb(var(--coral))', 'rgb(var(--sky))', 'rgb(var(--mint))', 'rgb(var(--sun))', 'rgb(var(--night))', '#FFFFFF'];
+const COLORS = ['rgb(var(--accent))', 'rgb(var(--silver))', 'rgb(var(--ember))', 'rgb(var(--silver))', 'rgb(var(--silver))', 'rgb(var(--accent))', 'rgb(var(--night))', '#FFFFFF'];
 
 interface Piece {
   id: number;
@@ -76,11 +76,11 @@ export function Celebration({ show, xpToday }: { show: boolean; xpToday: number 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            className="absolute left-1/2 top-5 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center gap-3 rounded-3xl border border-lime/50 bg-night px-4 py-3.5 text-white shadow-lift sm:top-7"
+            className="absolute left-1/2 top-5 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center gap-3 rounded-3xl border border-accent/50 bg-night px-4 py-3.5 text-white shadow-lift sm:top-7"
           >
             <button
               type="button"
-              className="pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-lime text-night"
+              className="pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent text-night"
               onClick={() => playSound('goal')}
               aria-label="Повторить аккорд"
               title="Повторить аккорд"

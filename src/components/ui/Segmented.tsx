@@ -47,12 +47,14 @@ export function Segmented<T extends string>({
             className={cx(
               'inline-flex shrink-0 items-center gap-1.5 rounded-xl font-bold transition-colors duration-200',
               size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-[13px]',
-              active ? 'bg-night text-white shadow-soft' : 'text-ink/55 hover:bg-white/70 hover:text-ink',
+              active
+                ? 'border border-white/20 bg-white/[0.14] text-white shadow-soft'
+                : 'text-ink/65 hover:bg-white/[0.08] hover:text-ink',
             )}
           >
             {opt.label}
             {typeof opt.count === 'number' && (
-              <span className={cx('text-[10px] font-extrabold', active ? 'text-lime' : 'text-ink/35')}>{opt.count}</span>
+              <span className={cx('text-[10px] font-extrabold', active ? 'text-accent' : 'text-ink/65')}>{opt.count}</span>
             )}
           </button>
         );

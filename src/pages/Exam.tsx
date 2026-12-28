@@ -96,14 +96,14 @@ export function ExamPage() {
                 aria-pressed={active}
                 className={cx(
                   'card flex flex-col items-start gap-2 p-4 text-left transition-colors duration-200',
-                  active ? 'border-ink/20 ring-2 ring-lime' : 'hover:border-ink/15',
+                  active ? 'border-ink/20 ring-2 ring-accent' : 'hover:border-ink/15',
                 )}
               >
-                <span className={cx('grid h-9 w-9 place-items-center rounded-xl', active ? 'bg-night text-lime' : 'bg-ink/[0.06] text-ink/60')}>
+                <span className={cx('grid h-9 w-9 place-items-center rounded-xl', active ? 'bg-night text-accent' : 'bg-ink/[0.06] text-ink/60')}>
                   <t.icon size={17} />
                 </span>
                 <span className="font-display text-[19px] font-semibold leading-none text-ink">{c.value}</span>
-                <span className="text-[11.5px] font-bold leading-tight text-ink/45">{c.label}</span>
+                <span className="text-[11.5px] font-bold leading-tight text-ink/60">{c.label}</span>
               </button>
             );
           })}
@@ -111,20 +111,20 @@ export function ExamPage() {
 
         <motion.div variants={fadeUp} className="card flex flex-col justify-between gap-4 p-5">
           <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-coral/15 text-[#c94d30] dark:text-[#C7D2E6]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-ember/15 text-ember ">
               <GraduationCap size={19} />
             </span>
             <div className="space-y-2.5">
               {EXAM_FACTS.map((f) => (
                 <div key={f.label}>
                   <p className="text-[12.5px] font-extrabold text-ink">{f.label}</p>
-                  <p className="text-[12px] leading-snug text-ink/55">{f.value}</p>
-                  <p className="text-[11.5px] font-bold text-ink/40">{f.note}</p>
+                  <p className="text-[12px] leading-snug text-ink/65">{f.value}</p>
+                  <p className="text-[11.5px] font-bold text-ink/65">{f.note}</p>
                 </div>
               ))}
             </div>
           </div>
-          <p className="text-[11.5px] font-semibold text-ink/40">
+          <p className="text-[11.5px] font-semibold text-ink/65">
             В базе: {EXAM_VOCAB.length} AWL-слов, {READING_PASSAGES.length} Reading-текстов, {WRITING_UPGRADES.length}{' '}
             {plural(WRITING_UPGRADES.length, 'Writing-фраза', 'Writing-фразы', 'Writing-фраз')}, {SPEAKING_PHRASES.length} Speaking-фраз.
           </p>
@@ -140,7 +140,7 @@ export function ExamPage() {
           onChange={(value) => setTab(value)}
           className="w-full sm:w-auto"
         />
-        <p className="text-[12.5px] font-semibold text-ink/50">{current.description}</p>
+        <p className="text-[12.5px] font-semibold text-ink/65">{current.description}</p>
       </div>
 
       <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}>

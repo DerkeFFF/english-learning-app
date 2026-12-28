@@ -273,10 +273,10 @@ export function modulesByStage(stage: StageId): Module[] {
 }
 
 export const STAGE_ACCENT: Record<string, { bg: string; text: string; soft: string; border: string; dot: string }> = {
-  lime: { bg: 'bg-lime', text: 'text-night', soft: 'bg-lime/25', border: 'border-lime/60', dot: 'bg-lime' },
-  violet: { bg: 'bg-violet', text: 'text-white', soft: 'bg-violet/10', border: 'border-violet/30', dot: 'bg-violet' },
-  coral: { bg: 'bg-coral', text: 'text-white', soft: 'bg-coral/10', border: 'border-coral/30', dot: 'bg-coral' },
-  sky: { bg: 'bg-sky', text: 'text-white', soft: 'bg-sky/10', border: 'border-sky/30', dot: 'bg-sky' },
-  mint: { bg: 'bg-mint', text: 'text-white', soft: 'bg-mint/10', border: 'border-mint/30', dot: 'bg-mint' },
-  sun: { bg: 'bg-sun', text: 'text-night', soft: 'bg-sun/20', border: 'border-sun/50', dot: 'bg-sun' },
+  lime: { bg: 'bg-accent', text: 'text-night', soft: 'bg-accent/25', border: 'border-accent/60', dot: 'bg-accent' },
+  violet: { bg: 'bg-silver', text: 'text-night', soft: 'bg-silver/10', border: 'border-silver/30', dot: 'bg-silver' },
+  coral: { bg: 'bg-ember', text: 'text-night', soft: 'bg-ember/10', border: 'border-ember/30', dot: 'bg-ember' },
+  sky: { bg: 'bg-silver', text: 'text-night', soft: 'bg-silver/10', border: 'border-silver/30', dot: 'bg-silver' },
+  mint: { bg: 'bg-silver', text: 'text-night', soft: 'bg-silver/10', border: 'border-silver/30', dot: 'bg-silver' },
+  sun: { bg: 'bg-accent', text: 'text-night', soft: 'bg-accent/20', border: 'border-accent/50', dot: 'bg-accent' },
 };

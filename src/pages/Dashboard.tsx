@@ -46,12 +46,12 @@ import { cx, plural, todayKey } from '../lib/utils';
 import { effectiveStreak, useProgress } from '../store/ProgressContext';
 
 const QUICK_ACTIONS = [
-  { to: '/learn', label: 'Карточки и модули', note: 'SM-2 повторения', icon: Layers, tone: 'bg-lime text-night' },
-  { to: '/games', label: 'Мини-игры', note: '3 режима', icon: Gamepad2, tone: 'bg-violet text-white' },
-  { to: '/grammar', label: 'Грамматика', note: 'Правила и упражнения', icon: SpellCheck, tone: 'bg-sky text-white' },
-  { to: '/exam', label: 'IELTS / TOEFL', note: 'AWL · Reading · Writing', icon: GraduationCap, tone: 'bg-coral text-white' },
-  { to: '/vocabulary', label: 'Словарь', note: 'Поиск и свои слова', icon: Library, tone: 'bg-sun text-night' },
-  { to: '/plan', label: 'Мой план', note: 'Нагрузка и цель', icon: Target, tone: 'bg-mint text-white' },
+  { to: '/learn', label: 'Карточки и модули', note: 'SM-2 повторения', icon: Layers, tone: 'bg-accent text-night' },
+  { to: '/games', label: 'Мини-игры', note: '3 режима', icon: Gamepad2, tone: 'bg-silver text-night' },
+  { to: '/grammar', label: 'Грамматика', note: 'Правила и упражнения', icon: SpellCheck, tone: 'bg-silver text-night' },
+  { to: '/exam', label: 'IELTS / TOEFL', note: 'AWL · Reading · Writing', icon: GraduationCap, tone: 'bg-ember text-night' },
+  { to: '/vocabulary', label: 'Словарь', note: 'Поиск и свои слова', icon: Library, tone: 'bg-accent text-night' },
+  { to: '/plan', label: 'Мой план', note: 'Нагрузка и цель', icon: Target, tone: 'bg-silver text-night' },
 ];
 
 function greeting(): string {
@@ -128,19 +128,19 @@ export function DashboardPage() {
         <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">
           <motion.section
             variants={fadeUp}
-            className="relative overflow-hidden rounded-[32px] bg-night p-6 text-white shadow-card sm:p-8"
+            className="relative overflow-hidden rounded-[32px] border border-white/10 bg-night/75 p-6 text-white shadow-card backdrop-blur-xl sm:p-8"
           >
             <div
               className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-25"
-              style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Цель на сегодня</p>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Цель на сегодня</p>
                   {goal.complete && (
-                    <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-night">
+                    <span className="rounded-full bg-accent px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-night">
                       Выполнено 🎉
                     </span>
                   )}
@@ -186,7 +186,7 @@ export function DashboardPage() {
                     return (
                       <div key={item.label} className="rounded-2xl border border-white/[0.07] bg-white/[0.05] p-3.5">
                         <div className="flex items-center gap-2 text-white/60">
-                          <Icon size={15} className="text-lime" />
+                          <Icon size={15} className="text-accent" />
                           <span className="text-[11.5px] font-bold">{item.label}</span>
                         </div>
                         <p className="mt-2 text-[15px] font-extrabold leading-tight text-white">{item.value}</p>
@@ -216,18 +216,18 @@ export function DashboardPage() {
                     onClick={() => navigate('/games')}
                     className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-4 text-[13px] font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white"
                   >
-                    <Gamepad2 size={16} className="text-lime" /> Мини-игры
+                    <Gamepad2 size={16} className="text-accent" /> Мини-игры
                   </button>
-                  <span className="text-[12px] font-semibold text-white/45">
+                  <span className="text-[12px] font-semibold text-white/60">
                     ≈ {plan.recommendedMinutes} мин по плану
                   </span>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center justify-center lg:pr-2">
-                <RingProgress value={goal.percent} size={156} stroke={12} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
+                <RingProgress value={goal.percent} size={156} stroke={12} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
                   <span className="font-display text-[34px] font-semibold leading-none text-white">{goal.percent}%</span>
-                  <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+                  <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/60">
                     дня
                   </span>
                 </RingProgress>
@@ -249,14 +249,14 @@ export function DashboardPage() {
                   <h3 className="truncate font-display text-[22px] font-semibold leading-tight text-ink">
                     {wordOfDay.word}
                   </h3>
-                  <p className="mt-1 text-[12.5px] font-semibold text-ink/45">
+                  <p className="mt-1 text-[12.5px] font-semibold text-ink/60">
                     {wordOfDay.phonetic} · {wordOfDay.pos}
                   </p>
                 </div>
                 <SpeakButton text={wordOfDay.word} size="sm" variant="soft" />
               </div>
               <p className="mt-2 px-1 text-[14px] font-extrabold leading-snug text-ink">{wordOfDay.translation}</p>
-              <p className="mt-2 line-clamp-2 px-1 text-[12.5px] font-medium leading-relaxed text-ink/55">
+              <p className="mt-2 line-clamp-2 px-1 text-[12.5px] font-medium leading-relaxed text-ink/65">
                 {wordOfDay.examples[0]?.en}
               </p>
               <button
@@ -275,7 +275,7 @@ export function DashboardPage() {
           {[
             {
               icon: Flame,
-              tone: 'bg-coral/15 text-coral',
+              tone: 'bg-ember/15 text-ember',
               value: `${streak}`,
               unit: plural(streak, 'день', 'дня', 'дней'),
               label: 'Серия занятий',
@@ -283,7 +283,7 @@ export function DashboardPage() {
             },
             {
               icon: Star,
-              tone: 'bg-sun/25 text-[#b07f00] dark:text-[#D5DEEE]',
+              tone: 'bg-accent/25 text-accent ',
               value: `Lv ${lvl.level}`,
               unit: `${xpToday > 0 ? `+${xpToday} XP` : `${total} XP`}`,
               label: 'Уровень и опыт',
@@ -292,7 +292,7 @@ export function DashboardPage() {
             },
             {
               icon: Library,
-              tone: 'bg-violet/12 text-violet',
+              tone: 'bg-silver/12 text-silver',
               value: `${learned}`,
               unit: plural(learned, 'слово', 'слова', 'слов'),
               label: 'В работе',
@@ -300,7 +300,7 @@ export function DashboardPage() {
             },
             {
               icon: SpellCheck,
-              tone: 'bg-mint/15 text-[#15805a] dark:text-[#A9C9DE]',
+              tone: 'bg-silver/15 text-silver ',
               value: `${rulesDone}`,
               unit: `из ${GRAMMAR_RULES.length}`,
               label: 'Правил освоено',
@@ -314,18 +314,18 @@ export function DashboardPage() {
                   <span className={cx('grid h-10 w-10 place-items-center rounded-2xl', s.tone)}>
                     <Icon size={19} />
                   </span>
-                  <span className="text-right text-[11px] font-extrabold uppercase tracking-wide text-ink/35">
+                  <span className="text-right text-[11px] font-extrabold uppercase tracking-wide text-ink/65">
                     {s.label}
                   </span>
                 </div>
                 <p className="mt-4 font-display text-[26px] font-semibold leading-none text-ink sm:text-[30px]">
                   {s.value}{' '}
-                  <span className="font-sans text-[13px] font-bold text-ink/45">{s.unit}</span>
+                  <span className="font-sans text-[13px] font-bold text-ink/60">{s.unit}</span>
                 </p>
                 {typeof s.progress === 'number' ? (
                   <ProgressBar value={s.progress} tone="sun" className="mt-3 h-1.5" delay={0.2} />
                 ) : null}
-                <p className="mt-2.5 text-[12px] font-semibold text-ink/45">{s.note}</p>
+                <p className="mt-2.5 text-[12px] font-semibold text-ink/60">{s.note}</p>
               </motion.div>
             );
           })}
@@ -367,7 +367,7 @@ export function DashboardPage() {
                       className={cx(
                         'w-full max-w-[44px] rounded-t-xl',
                         day.isToday
-                          ? 'bg-lime'
+                          ? 'bg-accent'
                           : day.studied
                             ? 'bg-night'
                             : 'bg-ink/[0.08]',
@@ -378,7 +378,7 @@ export function DashboardPage() {
                   <span
                     className={cx(
                       'text-[10.5px] font-extrabold',
-                      day.isToday ? 'text-ink' : 'text-ink/40',
+                      day.isToday ? 'text-ink' : 'text-ink/65',
                     )}
                   >
                     {day.weekday}
@@ -386,7 +386,7 @@ export function DashboardPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[12.5px] font-medium leading-relaxed text-ink/50">
+            <p className="mt-4 text-[12.5px] font-medium leading-relaxed text-ink/65">
               Высота столбца — XP за день: слова, повторения, правила, игры и экзаменационные задания.
               {xpToday === 0 && ' Сегодня график ещё пуст — самое время начать.'}
             </p>
@@ -408,7 +408,7 @@ export function DashboardPage() {
                   </span>
                   <div className="pb-1">
                     <p className="text-[14px] font-extrabold text-ink">{levelMeta.title}</p>
-                    <p className="text-[12px] font-semibold text-ink/45">Цель плана: {plan.targetLevel}</p>
+                    <p className="text-[12px] font-semibold text-ink/60">Цель плана: {plan.targetLevel}</p>
                   </div>
                 </div>
               </div>
@@ -435,15 +435,15 @@ export function DashboardPage() {
                 ))}
               </div>
             ) : (
-              <p className="mt-4 text-[13px] text-ink/55">Пройдите тест, чтобы увидеть карту навыков.</p>
+              <p className="mt-4 text-[13px] text-ink/65">Пройдите тест, чтобы увидеть карту навыков.</p>
             )}
 
             {placement && (
-              <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-bold text-ink/55">
-                <span className="rounded-full bg-mint/12 px-2.5 py-1 text-[#15805a] dark:text-[#A9C9DE]">
+              <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-bold text-ink/65">
+                <span className="rounded-full bg-silver/12 px-2.5 py-1 text-silver ">
                   Сильно: {SKILL_SHORT[placement.strongest]}
                 </span>
-                <span className="rounded-full bg-coral/12 px-2.5 py-1 text-[#b3442a] dark:text-[#C7D2E6]">
+                <span className="rounded-full bg-ember/12 px-2.5 py-1 text-ember ">
                   Расти: {SKILL_SHORT[placement.weakest]}
                 </span>
               </div>
@@ -477,7 +477,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => navigate('/learn')}
-              className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-ink/55 transition-colors hover:text-ink"
+              className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-ink/65 transition-colors hover:text-ink"
             >
               Вся программа <ArrowRight size={15} />
             </button>
@@ -489,11 +489,11 @@ export function DashboardPage() {
               initial="hidden"
               whileInView="show"
               viewport={viewportOnce}
-              className="relative overflow-hidden rounded-[28px] bg-night p-6 text-white shadow-card"
+              className="relative overflow-hidden rounded-[28px] border border-white/10 bg-night/75 p-6 text-white shadow-card backdrop-blur-xl"
             >
               <div
                 className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full opacity-25"
-                style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
+                style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
                 aria-hidden
               />
               <div className="relative flex h-full flex-col">
@@ -514,7 +514,7 @@ export function DashboardPage() {
                       Изучено {recommended.counts.learned} из {recommended.counts.total}{' '}
                       {plural(recommended.counts.total, 'слова', 'слов', 'слов')}
                     </span>
-                    <span className="text-lime">{recommended.counts.percent}%</span>
+                    <span className="text-accent">{recommended.counts.percent}%</span>
                   </div>
                   <ProgressBar
                     value={recommended.counts.percent}
@@ -567,9 +567,9 @@ export function DashboardPage() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] font-extrabold text-ink">{a.label}</span>
-                      <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink/45">{a.note}</span>
+                      <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink/60">{a.note}</span>
                     </span>
-                    <ArrowUpRight size={17} className="shrink-0 text-ink/25 transition-colors group-hover:text-ink" />
+                    <ArrowUpRight size={17} className="shrink-0 text-ink/65 transition-colors group-hover:text-ink" />
                   </motion.button>
                 );
               })}

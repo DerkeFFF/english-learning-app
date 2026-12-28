@@ -36,8 +36,8 @@ const PAGE_SIZE = 24;
 const STATUS_META: Record<StatusFilter, { label: string; dot: string }> = {
   all: { label: 'Все', dot: 'bg-ink/30' },
   new: { label: 'Новые', dot: 'bg-ink/25' },
-  learning: { label: 'В изучении', dot: 'bg-sun' },
-  review: { label: 'Изученные', dot: 'bg-mint' },
+  learning: { label: 'В изучении', dot: 'bg-accent' },
+  review: { label: 'Изученные', dot: 'bg-silver' },
 };
 
 function statusOf(card: SrsCard | undefined, now: number): Exclude<StatusFilter, 'all'> {
@@ -165,10 +165,10 @@ export function VocabularyPage() {
       {/* ── Сводка ──────────────────────────────────────────────────────── */}
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: 'Всего в словаре', value: counts.total, icon: BookOpen, tone: 'bg-night text-lime' },
-          { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-mint/15 text-[#15805a] dark:text-[#A9C9DE]' },
-          { label: 'В изучении', value: counts.learning, icon: Layers, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#D5DEEE]' },
-          { label: 'Ещё не начато', value: counts.fresh, icon: Sparkles, tone: 'bg-violet/12 text-violet' },
+          { label: 'Всего в словаре', value: counts.total, icon: BookOpen, tone: 'bg-night text-accent' },
+          { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-silver/15 text-silver ' },
+          { label: 'В изучении', value: counts.learning, icon: Layers, tone: 'bg-accent/25 text-accent ' },
+          { label: 'Ещё не начато', value: counts.fresh, icon: Sparkles, tone: 'bg-silver/12 text-silver' },
         ].map((s) => {
           const Icon = s.icon;
           return (
@@ -178,7 +178,7 @@ export function VocabularyPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-display text-[22px] font-semibold leading-none text-ink">{s.value}</p>
-                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/45">{s.label}</p>
+                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/60">{s.label}</p>
               </div>
             </motion.div>
           );
@@ -189,7 +189,7 @@ export function VocabularyPage() {
       <motion.section variants={fadeUp} initial="hidden" animate="show" className="card mb-6 p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <label className="relative flex-1">
-            <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/35" />
+            <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/65" />
             <input
               type="search"
               value={query}
@@ -223,7 +223,7 @@ export function VocabularyPage() {
             <button
               type="button"
               onClick={() => setModuleFilter(null)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-violet/12 px-3 py-1.5 text-[12px] font-extrabold text-violet transition-colors hover:bg-violet/20"
+              className="inline-flex items-center gap-1.5 rounded-full bg-silver/12 px-3 py-1.5 text-[12px] font-extrabold text-silver transition-colors hover:bg-silver/20"
             >
               Модуль: {moduleTitle} <X size={13} />
             </button>
@@ -234,11 +234,11 @@ export function VocabularyPage() {
       {/* ── Сетка слов ───────────────────────────────────────────────────── */}
       {visible.length === 0 ? (
         <div className="card flex flex-col items-center p-10 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-3xl bg-ink/[0.05] text-ink/40">
+          <span className="grid h-14 w-14 place-items-center rounded-3xl bg-ink/[0.05] text-ink/65">
             <Search size={24} />
           </span>
           <h3 className="mt-4 font-display text-lg font-semibold text-ink">Ничего не нашлось</h3>
-          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-ink/55">
+          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-ink/65">
             Попробуйте изменить запрос или сбросить фильтры. А можете добавить своё слово — оно сразу появится в словаре и играх.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
@@ -261,7 +261,7 @@ export function VocabularyPage() {
         </div>
       ) : (
         <>
-          <p className="mb-3 text-[12.5px] font-bold text-ink/40">
+          <p className="mb-3 text-[12.5px] font-bold text-ink/65">
             Показано {visible.length} из {filtered.length} {plural(filtered.length, 'слова', 'слов', 'слов')}
           </p>
           <motion.div
@@ -285,7 +285,7 @@ export function VocabularyPage() {
                     <div className="mt-3 flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate font-display text-[16px] font-semibold leading-tight text-ink">{w.word}</p>
-                        <p className="mt-1 truncate text-[11.5px] font-semibold text-ink/40">
+                        <p className="mt-1 truncate text-[11.5px] font-semibold text-ink/65">
                           {w.phonetic || w.pos}
                         </p>
                       </div>
@@ -294,12 +294,12 @@ export function VocabularyPage() {
                     <p className="mt-1.5 line-clamp-2 text-[13px] font-bold leading-snug text-ink/70">{w.translation}</p>
                     <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-3">
                       <Badge tone={LEVEL_TONES[w.level]}>{w.level}</Badge>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-2 py-1 text-[10.5px] font-extrabold text-ink/50">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-2 py-1 text-[10.5px] font-extrabold text-ink/65">
                         <span className={cx('h-1.5 w-1.5 rounded-full', STATUS_META[st].dot)} />
                         {STATUS_META[st].label}
                       </span>
                       {customIdSet.has(w.id) && (
-                        <span className="rounded-full bg-violet/10 px-2 py-1 text-[10.5px] font-extrabold text-violet">моё</span>
+                        <span className="rounded-full bg-silver/10 px-2 py-1 text-[10.5px] font-extrabold text-silver">моё</span>
                       )}
                     </div>
                   </button>
@@ -313,7 +313,7 @@ export function VocabularyPage() {
               <Button variant="outline" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
                 Показать ещё {Math.min(PAGE_SIZE, filtered.length - limit)}
               </Button>
-              <span className="text-[12px] font-semibold text-ink/40">
+              <span className="text-[12px] font-semibold text-ink/65">
                 Осталось {filtered.length - limit} {plural(filtered.length - limit, 'слово', 'слова', 'слов')}
               </span>
             </div>
@@ -412,8 +412,8 @@ function WordDetail({
             {word.examples[0] && <SpeakButton text={word.examples[0].en} label="Пример" variant="soft" size="md" />}
           </div>
 
-          <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-surface p-3.5 shadow-soft">
-            <CalendarClock size={17} className="mt-0.5 shrink-0 text-ink/40" />
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft">
+            <CalendarClock size={17} className="mt-0.5 shrink-0 text-ink/65" />
             <div className="min-w-0 text-[12.5px] leading-relaxed text-ink/65">
               <p className="font-extrabold text-ink">{cardStatusText(card, now)}</p>
               {card && card.firstLearnedAt > 0 ? (
@@ -439,10 +439,10 @@ function WordDetail({
         <p className="eyebrow mb-2.5">Примеры</p>
         <ul className="space-y-2.5">
           {word.examples.map((ex, i) => (
-            <li key={i} className="flex items-start gap-3 rounded-2xl bg-surface p-3.5 shadow-soft">
+            <li key={i} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft">
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-bold leading-snug text-ink">{ex.en}</p>
-                <p className="mt-1 text-[12.5px] leading-snug text-ink/50">{ex.ru}</p>
+                <p className="mt-1 text-[12.5px] leading-snug text-ink/65">{ex.ru}</p>
               </div>
               <SpeakButton text={ex.en} size="sm" variant="soft" />
             </li>
@@ -455,7 +455,7 @@ function WordDetail({
           <p className="eyebrow mb-2">Синонимы</p>
           <div className="flex flex-wrap gap-1.5">
             {word.synonyms.map((s) => (
-              <span key={s} className="rounded-full bg-violet/10 px-3 py-1.5 text-[12.5px] font-bold text-violet">
+              <span key={s} className="rounded-full bg-silver/10 px-3 py-1.5 text-[12.5px] font-bold text-silver">
                 {s}
               </span>
             ))}
@@ -477,8 +477,8 @@ function WordDetail({
       )}
 
       {word.tip && (
-        <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-sun/20 p-4 text-[13px] font-medium leading-relaxed text-ink/75">
-          <Sparkles size={16} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#D5DEEE]" />
+        <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-accent/20 p-4 text-[13px] font-medium leading-relaxed text-ink/75">
+          <Sparkles size={16} className="mt-0.5 shrink-0 text-accent " />
           {word.tip}
         </p>
       )}
@@ -486,10 +486,10 @@ function WordDetail({
       {/* Своя картинка */}
       <section className="mt-6 rounded-3xl border border-ink/[0.07] bg-surface p-4 shadow-soft sm:p-5">
         <div className="flex items-center gap-2">
-          <ImagePlus size={17} className="text-ink/50" />
+          <ImagePlus size={17} className="text-ink/65" />
           <h3 className="text-[14px] font-extrabold text-ink">Своё изображение для карточки</h3>
         </div>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink/55">
+        <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink/65">
           Вставьте прямую ссылку на картинку (jpg, png, webp, svg). Она заменит иллюстрацию только у этого слова.
           {hasDiscoveredImage && ' Сейчас показано фото, найденное через Openverse.'}
         </p>
@@ -521,22 +521,22 @@ function WordDetail({
           </div>
         </div>
         {saved && (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#15805a] dark:text-[#A9C9DE]">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-silver ">
             <CheckCircle2 size={14} /> Ссылка сохранена — карточка обновилась
           </p>
         )}
         {!hasCustomImage && (
-          <p className="mt-2.5 text-[12px] font-semibold text-ink/45">
+          <p className="mt-2.5 text-[12px] font-semibold text-ink/60">
             Или нажмите кнопку «Фото» на изображении выше — мы поищем подходящий снимок в открытом каталоге Openverse (без API-ключей).
           </p>
         )}
       </section>
 
       {isCustom && (
-        <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10/70 p-4">
+        <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-ember/20  bg-ember/10  p-4">
           <div>
-            <p className="text-[13.5px] font-extrabold text-rose-800 dark:text-rose-300">Это ваше слово</p>
-            <p className="mt-0.5 text-[12.5px] font-medium text-rose-700/70">
+            <p className="text-[13.5px] font-extrabold text-ember ">Это ваше слово</p>
+            <p className="mt-0.5 text-[12.5px] font-medium text-ember/70">
               Удаление уберёт слово из словаря, игр и сессий вместе с его прогрессом.
             </p>
           </div>
@@ -605,8 +605,8 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
     <form onSubmit={submit} className="space-y-4" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">
-            Слово или выражение <span className="text-coral">*</span>
+          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
+            Слово или выражение <span className="text-ember">*</span>
           </span>
           <input
             className="field"
@@ -617,8 +617,8 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">
-            Перевод <span className="text-coral">*</span>
+          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
+            Перевод <span className="text-ember">*</span>
           </span>
           <input
             className="field"
@@ -628,7 +628,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">Транскрипция</span>
+          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Транскрипция</span>
           <input
             className="field"
             value={phonetic}
@@ -638,7 +638,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
         </label>
         <div className="grid grid-cols-[1fr_110px] gap-3">
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">Уровень</span>
+            <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Уровень</span>
             <select
               className="field cursor-pointer"
               value={level}
@@ -652,7 +652,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">Эмодзи</span>
+            <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Эмодзи</span>
             <input
               className="field text-center"
               value={emoji}
@@ -666,7 +666,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">
+          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
             Пример на английском
           </span>
           <input
@@ -677,7 +677,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">Перевод примера</span>
+          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Перевод примера</span>
           <input
             className="field"
             value={exampleRu}
@@ -688,8 +688,8 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
       </div>
 
       <label className="block">
-        <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">
-          Определение на английском <span className="font-semibold normal-case tracking-normal text-ink/35">(необязательно)</span>
+        <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
+          Определение на английском <span className="font-semibold normal-case tracking-normal text-ink/65">(необязательно)</span>
         </span>
         <textarea
           className="field min-h-[72px] resize-y"
@@ -700,7 +700,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
       </label>
 
       <label className="block">
-        <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">
+        <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
           Синонимы через запятую
         </span>
         <input
@@ -712,7 +712,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
       </label>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-[13px] font-bold text-rose-700 dark:text-rose-300">
+        <p role="alert" className="rounded-2xl border border-ember/20  bg-ember/10  px-4 py-3 text-[13px] font-bold text-ember ">
           {error}
         </p>
       )}
@@ -722,7 +722,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
           Добавить в словарь
         </Button>
       </div>
-      <p className="text-[12px] font-semibold leading-relaxed text-ink/45">
+      <p className="text-[12px] font-semibold leading-relaxed text-ink/60">
         Если не указать пример, Fluenta создаст простой шаблон автоматически. Свои слова можно удалить в любой момент,
         открыв карточку слова.
       </p>

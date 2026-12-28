@@ -55,11 +55,11 @@ export function GrammarLessonPage() {
     return (
       <div className="mx-auto max-w-xl">
         <div className="card p-8 text-center">
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-3xl bg-ink/[0.05] text-ink/40">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-3xl bg-ink/[0.05] text-ink/65">
             <CircleHelp size={26} />
           </span>
           <h1 className="mt-4 font-display text-xl font-semibold text-ink">Правило не найдено</h1>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-ink/55">
+          <p className="mt-2 text-[13.5px] leading-relaxed text-ink/65">
             Возможно, ссылка устарела. Вернитесь к списку правил и выберите нужное.
           </p>
           <Button className="mt-5" variant="primary" onClick={() => navigate('/grammar')}>
@@ -159,7 +159,7 @@ function LessonRunner({
         >
           <ArrowLeft size={16} /> Все правила
         </Link>
-        <div className="flex items-center gap-2 text-[12px] font-extrabold text-ink/45">
+        <div className="flex items-center gap-2 text-[12px] font-extrabold text-ink/60">
           <span>Грамматика</span>
           <ChevronRight size={13} />
           <span className="text-ink/70">Этап {rule.stage}</span>
@@ -173,7 +173,7 @@ function LessonRunner({
         <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
           <div
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
-            style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
             aria-hidden
           />
           <motion.div variants={fadeUp} className="relative flex flex-wrap items-center gap-2">
@@ -211,12 +211,12 @@ function LessonRunner({
             <div className="mt-3 flex flex-wrap items-center gap-2 rounded-3xl bg-paper p-4 sm:p-5">
               {rule.scheme.map((token, i) => (
                 <span key={`${token}-${i}`} className="flex items-center gap-2">
-                  {i > 0 && <ArrowRight size={16} className="shrink-0 text-ink/25" aria-hidden />}
+                  {i > 0 && <ArrowRight size={16} className="shrink-0 text-ink/65" aria-hidden />}
                   <span
                     className={cx(
                       'rounded-xl px-3 py-2 font-display text-[14px] font-semibold leading-none sm:text-[16px]',
                       i === 0
-                        ? 'bg-night text-lime'
+                        ? 'bg-night text-accent'
                         : /[.!?]$/.test(token)
                           ? 'bg-surface text-ink/60'
                           : 'bg-surface text-ink shadow-soft',
@@ -227,7 +227,7 @@ function LessonRunner({
                 </span>
               ))}
             </div>
-            <p className="mt-2 text-[12px] font-semibold text-ink/40">
+            <p className="mt-2 text-[12px] font-semibold text-ink/65">
               Схема показывает порядок слов: подлежащее → глагол → остальное. Подставьте свои слова в каждый блок.
             </p>
           </motion.section>
@@ -237,13 +237,13 @@ function LessonRunner({
             <p className="eyebrow">Примеры</p>
             <ul className="mt-3 space-y-2.5">
               {rule.examples.map((ex, i) => (
-                <li key={i} className="flex items-start gap-3 rounded-2xl bg-surface p-3.5 shadow-soft sm:p-4">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-lime/50 text-[11px] font-extrabold text-ink">
+                <li key={i} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft sm:p-4">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-accent/50 text-[11px] font-extrabold text-ink">
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[15px] font-bold leading-snug text-ink">{ex.en}</p>
-                    <p className="mt-1 text-[13px] leading-snug text-ink/50">{ex.ru}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-ink/65">{ex.ru}</p>
                   </div>
                   <SpeakButton text={ex.en} size="sm" variant="soft" />
                 </li>
@@ -254,19 +254,19 @@ function LessonRunner({
           {/* Подсказка */}
           <motion.aside
             variants={fadeUp}
-            className="flex items-start gap-3 rounded-3xl border border-sun/60 bg-sun/20 p-4 sm:p-5"
+            className="flex items-start gap-3 rounded-3xl border border-accent/60 bg-accent/20 p-4 sm:p-5"
           >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-sun text-night">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-accent text-night">
               <Lightbulb size={18} />
             </span>
             <div>
-              <p className="text-[13px] font-extrabold uppercase tracking-wide text-[#6b4d00] dark:text-[#D5DEEE]">Запомните</p>
+              <p className="text-[13px] font-extrabold uppercase tracking-wide text-accent ">Запомните</p>
               <p className="mt-1 text-[14px] font-medium leading-relaxed text-ink/80">{rule.tip}</p>
             </div>
           </motion.aside>
 
           <motion.div variants={fadeUp} className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[13px] font-semibold text-ink/50">
+            <p className="text-[13px] font-semibold text-ink/65">
               Теория короткая — теперь закрепим её на практике: {total} {plural(total, 'упражнение', 'упражнения', 'упражнений')}.
             </p>
             <Button variant="primary" size="lg" onClick={scrollToQuiz} iconRight={<ArrowRight size={17} />}>
@@ -288,12 +288,12 @@ function LessonRunner({
             <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
-                style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+                style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
                 aria-hidden
               />
               <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
                 <div className="text-center sm:text-left">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Упражнения завершены</p>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Упражнения завершены</p>
                   <h2 className="mt-2 text-balance font-display text-[26px] font-semibold leading-tight sm:text-[32px]">
                     {result.passed ? 'Правило освоено!' : 'Почти получилось'}
                   </h2>
@@ -307,11 +307,11 @@ function LessonRunner({
                   value={finalPercent}
                   size={136}
                   stroke={11}
-                  color={result.passed ? 'rgb(var(--lime))' : 'rgb(var(--coral))'}
+                  color={result.passed ? 'rgb(var(--accent))' : 'rgb(var(--ember))'}
                   track="rgba(255,255,255,0.12)"
                 >
                   <span className="font-display text-[30px] font-semibold leading-none text-white">{finalPercent}%</span>
-                  <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/45">точность</span>
+                  <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/60">точность</span>
                 </RingProgress>
               </div>
             </div>
@@ -323,7 +323,7 @@ function LessonRunner({
                     key={i}
                     className={cx(
                       'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-extrabold',
-                      ok ? 'bg-mint/12 text-[#15805a] dark:text-[#A9C9DE]' : 'bg-coral/12 text-[#b3442a] dark:text-[#C7D2E6]',
+                      ok ? 'bg-silver/12 text-silver ' : 'bg-ember/12 text-ember ',
                     )}
                   >
                     {ok ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
@@ -359,10 +359,10 @@ function LessonRunner({
                 </h2>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-[12.5px] font-extrabold text-ink/50">
+                <span className="text-[12.5px] font-extrabold text-ink/65">
                   Верно: {correctCount} из {answers.length}
                 </span>
-                <span className="rounded-full bg-night px-3.5 py-1.5 text-[12.5px] font-extrabold text-lime">
+                <span className="rounded-full bg-night px-3.5 py-1.5 text-[12.5px] font-extrabold text-accent">
                   {index + 1} / {total}
                 </span>
               </div>
@@ -408,18 +408,18 @@ function LessonRunner({
                         onClick={() => choose(idx)}
                         className={cx(
                           'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
-                          showCorrect && 'border-emerald-500 bg-emerald-500/10 text-ink font-bold dark:border-emerald-400/70 dark:bg-emerald-400/15',
-                          showWrong && 'border-rose-400 bg-rose-50 text-rose-800 line-through decoration-rose-500/70 dark:border-rose-400/60 dark:bg-rose-500/15 dark:text-rose-200',
+                          showCorrect && 'border-silver bg-silver/10 text-ink font-bold  ',
+                          showWrong && 'border-ember bg-ember/10 text-ember line-through decoration-ember/70   ',
                           !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-                          answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/55',
+                          answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/65',
                         )}
                       >
                         <span
                           className={cx(
                             'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
-                            showCorrect && 'bg-mint text-white',
-                            showWrong && 'bg-rose-400 text-white',
-                            !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/55'),
+                            showCorrect && 'bg-silver text-night',
+                            showWrong && 'bg-ember text-night',
+                            !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/65'),
                           )}
                         >
                           {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
@@ -439,10 +439,10 @@ function LessonRunner({
                       transition={{ duration: 0.25 }}
                       className={cx(
                         'mt-5 rounded-2xl border px-4 py-3.5',
-                        isCorrect ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
+                        isCorrect ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
                       )}
                     >
-                      <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
+                      <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-silver ' : 'text-ember ')}>
                         {isCorrect ? 'Верно!' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                       </p>
                       <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/70">{exercise.explanation}</p>
@@ -464,7 +464,7 @@ function LessonRunner({
               </motion.div>
             </AnimatePresence>
 
-            <p className="mt-4 text-center text-[12px] font-semibold text-ink/40">
+            <p className="mt-4 text-center text-[12px] font-semibold text-ink/65">
               Правило засчитывается как освоенное при {Math.ceil(total * 0.6)} и более верных ответах из {total}.
             </p>
           </section>

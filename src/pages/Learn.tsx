@@ -95,20 +95,20 @@ export function LearnPage() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="relative mb-7 overflow-hidden rounded-[30px] bg-night p-5 text-white shadow-card sm:p-7"
+        className="relative mb-7 overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-5 text-white shadow-card backdrop-blur-xl sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-night">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-night">
               <Sparkles size={22} />
             </span>
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Умная сессия</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Умная сессия</p>
               <h2 className="mt-1.5 font-display text-[21px] font-semibold leading-snug sm:text-[25px]">
                 {hasSmart
                   ? reviewDue > 0
@@ -123,13 +123,13 @@ export function LearnPage() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/75">
-                  <RotateCcw size={13} className="text-lime" /> К повторению: {reviewDue}
+                  <RotateCcw size={13} className="text-accent" /> К повторению: {reviewDue}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/75">
-                  <Layers size={13} className="text-lime" /> Новых по плану: {newRemaining}
+                  <Layers size={13} className="text-accent" /> Новых по плану: {newRemaining}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/75">
-                  <SpellCheck size={13} className="text-lime" /> Правил сегодня: {rulesRemaining > 0 ? rulesRemaining : 'готово'}
+                  <SpellCheck size={13} className="text-accent" /> Правил сегодня: {rulesRemaining > 0 ? rulesRemaining : 'готово'}
                 </span>
               </div>
             </div>
@@ -189,7 +189,7 @@ export function LearnPage() {
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[13.5px] font-extrabold">{s.eyebrow.split('·')[1]?.trim() ?? s.eyebrow}</span>
-                  <span className={cx('mt-0.5 block text-[11.5px] font-bold', active ? 'text-white/50' : 'text-ink/45')}>
+                  <span className={cx('mt-0.5 block text-[11.5px] font-bold', active ? 'text-white/65' : 'text-ink/60')}>
                     {s.levels.join(' · ')} · {prog.percent}%
                   </span>
                 </span>
@@ -197,7 +197,7 @@ export function LearnPage() {
                   <span
                     className={cx(
                       'ml-auto hidden shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wide sm:inline',
-                      active ? 'bg-lime text-night' : 'bg-lime/50 text-night',
+                      active ? 'bg-accent text-night' : 'bg-accent/50 text-night',
                     )}
                   >
                     Вам
@@ -239,11 +239,11 @@ export function LearnPage() {
           </div>
           <div className="w-full shrink-0 rounded-2xl bg-paper p-4 lg:w-72">
             <div className="flex items-baseline justify-between">
-              <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink/45">Прогресс этапа</span>
+              <span className="text-[12px] font-extrabold uppercase tracking-wide text-ink/60">Прогресс этапа</span>
               <span className="font-display text-lg font-semibold text-ink">{stageProg.percent}%</span>
             </div>
             <ProgressBar value={stageProg.percent} tone={stage.accent === 'violet' ? 'violet' : stage.accent === 'coral' ? 'coral' : 'lime'} className="mt-2.5 h-2" />
-            <p className="mt-2.5 text-[12px] font-semibold text-ink/50">
+            <p className="mt-2.5 text-[12px] font-semibold text-ink/65">
               Изучено {stageProg.learned} из {stageProg.total} {plural(stageProg.total, 'слова', 'слов', 'слов')} ·{' '}
               {modules.length} {plural(modules.length, 'модуль', 'модуля', 'модулей')}
             </p>
@@ -253,10 +253,10 @@ export function LearnPage() {
               className="mt-3 flex w-full items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2.5 text-left text-[12.5px] font-extrabold text-ink shadow-soft transition-colors hover:bg-cream"
             >
               <span className="inline-flex items-center gap-2">
-                <SpellCheck size={15} className="text-violet" />
+                <SpellCheck size={15} className="text-silver" />
                 Грамматика этапа
               </span>
-              <span className="text-ink/45">
+              <span className="text-ink/60">
                 {rulesDoneInStage}/{stageRules.length}
                 <ChevronRight size={14} className="ml-0.5 inline" />
               </span>
@@ -309,7 +309,7 @@ export function LearnPage() {
                 <h3 className="font-display text-[17px] font-semibold leading-snug text-ink transition-colors group-hover:text-ink/80">
                   {mod.title}
                 </h3>
-                <p className="mt-1 text-[12px] font-bold text-ink/40">{mod.subtitle}</p>
+                <p className="mt-1 text-[12px] font-bold text-ink/65">{mod.subtitle}</p>
               </button>
               <p className="mt-2.5 line-clamp-2 text-[13px] leading-relaxed text-ink/60">{mod.description}</p>
 
@@ -317,14 +317,14 @@ export function LearnPage() {
                 {modWords.slice(0, 5).map((w) => (
                   <span
                     key={w.id}
-                    className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-bold text-ink/55"
+                    className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-bold text-ink/65"
                     title={w.translation}
                   >
                     {w.word}
                   </span>
                 ))}
                 {modWords.length > 5 && (
-                  <span className="rounded-full px-1.5 py-0.5 text-[11px] font-bold text-ink/35">
+                  <span className="rounded-full px-1.5 py-0.5 text-[11px] font-bold text-ink/65">
                     +{modWords.length - 5}
                   </span>
                 )}
@@ -332,10 +332,10 @@ export function LearnPage() {
 
               <div className="mt-4">
                 <div className="flex items-center justify-between text-[12px] font-extrabold">
-                  <span className="text-ink/50">
+                  <span className="text-ink/65">
                     {counts.learned} / {counts.total} {plural(counts.total, 'слово', 'слова', 'слов')}
                   </span>
-                  <span className={complete ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-ink/55'}>{counts.percent}%</span>
+                  <span className={complete ? 'text-silver ' : 'text-ink/65'}>{counts.percent}%</span>
                 </div>
                 <ProgressBar
                   value={counts.percent}
@@ -345,7 +345,7 @@ export function LearnPage() {
               </div>
 
               {locked && !complete && (
-                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-sun/20 px-3 py-2.5 text-[12px] font-semibold leading-snug text-[#6b4d00] dark:text-[#D5DEEE]">
+                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-accent/20 px-3 py-2.5 text-[12px] font-semibold leading-snug text-accent ">
                   <Lock size={14} className="mt-0.5 shrink-0" />
                   <span>
                     Рекомендуем после {mod.unlockPercent}% этапа (сейчас {stageProg.percent}%). Можно открыть и раньше —
@@ -384,7 +384,7 @@ export function LearnPage() {
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-ink/15 bg-white/50 p-5 sm:flex-row sm:items-center sm:p-6"
+        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6"
       >
         <div className="flex items-start gap-3.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink/[0.06] text-ink">
@@ -394,7 +394,7 @@ export function LearnPage() {
             <p className="text-[14px] font-extrabold text-ink">
               В словаре {getAllWords(customWords).length} {plural(getAllWords(customWords).length, 'слово', 'слова', 'слов')}, из них {GRAMMAR_RULES.length} правил грамматики и {MODULES.length} модулей
             </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink/55">
+            <p className="mt-1 text-[13px] leading-relaxed text-ink/65">
               Не хватает тематической лексики? Добавьте свои слова в словарь{customCount > 0 ? ` (уже добавлено: ${customCount})` : ''} — они попадут в карточки, игры и сессии.
             </p>
           </div>
@@ -439,7 +439,7 @@ export function LearnPage() {
                 <WordRow key={w.id} word={w} card={srs[w.id]} now={now} />
               ))}
             </ul>
-            <p className="mt-4 text-center text-[12px] font-semibold text-ink/40">
+            <p className="mt-4 text-center text-[12px] font-semibold text-ink/65">
               Учить можно в любом порядке — сессия соберёт слова модуля автоматически.
             </p>
           </div>
@@ -457,7 +457,7 @@ function WordRow({ word, card, now }: { word: Word; card: SrsCard | undefined; n
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="text-[14px] font-extrabold text-ink">{word.word}</span>
-          <span className="text-[11.5px] font-semibold text-ink/40">{word.phonetic}</span>
+          <span className="text-[11.5px] font-semibold text-ink/65">{word.phonetic}</span>
         </div>
         <p className="truncate text-[12.5px] font-semibold text-ink/60">{word.translation}</p>
       </div>

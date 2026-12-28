@@ -42,13 +42,13 @@ export function resolveImage(
 }
 
 const ILLUSTRATION_PALETTES = [
-  ['#DDF6A4', '#BDEB6B', 'rgb(var(--night))'],
-  ['#FFE0D4', '#FFB39E', '#5A2418'],
-  ['#DCEBFF', '#A9CDFF', '#172C4F'],
-  ['#E9E2FF', '#C4B5FD', '#2E2368'],
-  ['#FFF0C2', '#FFD978', '#4D3600'],
-  ['#D6F5EA', '#9BE3C8', '#0F3D2F'],
-  ['#FFE1EC', '#FFB3CB', '#5A1B35'],
+  ['#3A3C44', '#1F2025', '#E5E5E5'],
+  ['#3D362D', '#23201B', '#B8A389'],
+  ['#34363D', '#1B1C21', '#D4D4D8'],
+  ['#3E3A35', '#24211D', '#E5E5E5'],
+  ['#2F3137', '#18191D', '#B8A389'],
+  ['#383B41', '#1D1E23', '#D4D4D8'],
+  ['#403A34', '#221E19', '#C98B7A'],
 ] as const;
 
 export function illustrationPalette(seed: string): { from: string; to: string; ink: string } {

@@ -10,9 +10,7 @@ import {
   RotateCcw,
   Play,
   Mic,
-  Moon,
   ShieldCheck,
-  Sun,
   Trash2,
   CheckCircle2,
 } from 'lucide-react';
@@ -29,13 +27,7 @@ import { PROFILE_MAP, VOICE_PROFILES, voiceShortLabel } from '../lib/speech';
 import { playSound } from '../lib/sound';
 import { cx, downloadTextFile, plural, todayKey } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
-import type { AppSettings, SpeechRate, ThemeMode, VoiceProfileId } from '../types';
-
-const THEMES: Array<{ value: ThemeMode; label: string }> = [
-  { value: 'dark', label: 'Тёмная' },
-  { value: 'light', label: 'Светлая' },
-  { value: 'system', label: 'Системная' },
-];
+import type { AppSettings, SpeechRate, VoiceProfileId } from '../types';
 
 const RATES: Array<{ value: SpeechRate; label: string }> = [
   { value: 0.6, label: '0.6x' },
@@ -56,8 +48,6 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const { state, setSettings, resetAll, exportBackup, importBackup } = useProgress();
   const { settings, placement } = state;
-  const systemDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemDark);
   const { voices, speak, stop, activeVoice, supported } = useSpeech();
 
   const [importMsg, setImportMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -123,28 +113,6 @@ export function SettingsPage() {
 
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr] xl:items-start">
         <div className="space-y-5">
-          {/* ── Тема ──────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card flex flex-col gap-5 p-5 sm:p-7">
-            <div className="flex items-start gap-3.5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-night text-lime">
-                {isDark ? <Moon size={19} /> : <Sun size={19} />}
-              </span>
-              <div>
-                <p className="font-display text-[16px] font-semibold text-ink">Тема оформления</p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/55">
-                  Тёмная — графитовые поверхности с полуночно-синими панелями и голубыми акцентами. Светлая — бумажный фон
-                  и лаймовые акценты.
-                </p>
-              </div>
-            </div>
-            <Segmented
-              ariaLabel="Тема оформления"
-              className="w-full"
-              options={THEMES.map((t) => ({ value: t.value, label: t.label }))}
-              value={settings.theme}
-              onChange={(value) => setSettings({ theme: value })}
-            />
-          </motion.section>
           {/* ── Голос ─────────────────────────────────────────────────────── */}
           <motion.section variants={fadeUp} className="card p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -179,7 +147,7 @@ export function SettingsPage() {
                     </span>
                     <span className="min-w-0">
                       <span className="block font-display text-[16px] font-semibold leading-tight">{p.label}</span>
-                      <span className={cx('mt-1 block text-[12px] font-semibold leading-snug', active ? 'text-white/55' : 'text-ink/50')}>
+                      <span className={cx('mt-1 block text-[12px] font-semibold leading-snug', active ? 'text-white/65' : 'text-ink/65')}>
                         {p.description}
                       </span>
                     </span>
@@ -193,7 +161,7 @@ export function SettingsPage() {
                 <label htmlFor="voice-select" className="text-[13.5px] font-extrabold text-ink">
                   Конкретный голос браузера
                 </label>
-                <p className="mt-1 text-[12px] font-semibold text-ink/45">
+                <p className="mt-1 text-[12px] font-semibold text-ink/60">
                   Если пусто, Fluenta выбирает лучший доступный голос под профиль. Список зависит от системы и браузера.
                 </p>
                 <select
@@ -211,12 +179,12 @@ export function SettingsPage() {
                   ))}
                 </select>
                 {supported && englishVoices.length === 0 && (
-                  <p className="mt-2 text-[12px] font-semibold text-amber-700 dark:text-amber-300">
+                  <p className="mt-2 text-[12px] font-semibold text-accent ">
                     Английские голоса ещё не загружены. Попробуйте обновить страницу или проверьте настройки системы.
                   </p>
                 )}
                 {!supported && (
-                  <p className="mt-2 text-[12px] font-semibold text-rose-700 dark:text-rose-300">
+                  <p className="mt-2 text-[12px] font-semibold text-ember ">
                     Этот браузер не поддерживает Web Speech API. Попробуйте Chrome, Edge или Safari.
                   </p>
                 )}
@@ -232,7 +200,7 @@ export function SettingsPage() {
                     onChange={(value) => setSettings({ rate: Number(value) as SpeechRate })}
                   />
                 </div>
-                <p className="mt-2 text-[12px] font-semibold text-ink/45">
+                <p className="mt-2 text-[12px] font-semibold text-ink/60">
                   0.6x и 0.8x помогают различать звуки на слух; 1x — естественный темп.
                 </p>
               </div>
@@ -254,12 +222,12 @@ export function SettingsPage() {
           {/* ── Звук ──────────────────────────────────────────────────────── */}
           <motion.section variants={fadeUp} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div className="flex items-start gap-3.5">
-              <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/50' : 'bg-lime text-night')}>
+              <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/65' : 'bg-accent text-night')}>
                 {settings.muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
               </span>
               <div>
                 <p className="font-display text-[16px] font-semibold text-ink">Звуки интерфейса</p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/55">
+                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/65">
                   Клики, переворот карточки, верный и неверный ответ, аккорд при выполнении дневной цели. Синтезируются
                   прямо в браузере. Mute также доступен в шапке.
                 </p>
@@ -287,7 +255,7 @@ export function SettingsPage() {
                 onChange={(value) => setSettings({ ttsProvider: value })}
               />
             </div>
-            <p className="mt-3 text-[12.5px] font-semibold leading-relaxed text-ink/50">
+            <p className="mt-3 text-[12.5px] font-semibold leading-relaxed text-ink/65">
               Сейчас озвучка работает через Web Speech API браузера. OpenAI и ElevenLabs — задел на будущее: ключи
               сохраняются только локально и <b className="text-ink/70">никуда не отправляются</b>.
             </p>
@@ -295,13 +263,13 @@ export function SettingsPage() {
             {settings.ttsProvider !== 'browser' && (
               <div className="mt-5 space-y-4 rounded-3xl bg-paper p-4 sm:p-5">
                 <div className="flex items-start gap-2.5 text-[12.5px] font-semibold leading-relaxed text-ink/60">
-                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#15805a] dark:text-[#A9C9DE]" />
+                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-silver " />
                   Поля хранятся в localStorage вашего браузера. Не публикуйте резервную копию с ключами.
                 </div>
 
                 {settings.ttsProvider === 'openai' && (
                   <div>
-                    <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">Голос OpenAI</span>
+                    <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Голос OpenAI</span>
                     <div className="flex flex-wrap gap-2">
                       {OPENAI_VOICES.map((v) => (
                         <button
@@ -311,7 +279,7 @@ export function SettingsPage() {
                           onClick={() => setSettings({ openaiVoice: v })}
                           className={cx(
                             'rounded-full px-3.5 py-1.5 text-[12.5px] font-extrabold capitalize transition-colors',
-                            settings.openaiVoice === v ? 'bg-night text-lime' : 'bg-surface text-ink/60 hover:text-ink',
+                            settings.openaiVoice === v ? 'bg-night text-accent' : 'bg-surface text-ink/60 hover:text-ink',
                           )}
                         >
                           {v}
@@ -323,7 +291,7 @@ export function SettingsPage() {
 
                 {settings.ttsProvider === 'elevenlabs' && (
                   <label className="block">
-                    <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">Voice ID</span>
+                    <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Voice ID</span>
                     <input
                       className="field"
                       value={settings.elevenVoiceId}
@@ -335,7 +303,7 @@ export function SettingsPage() {
                 )}
 
                 <label className="block">
-                  <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/50">
+                  <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
                     API-ключ {settings.ttsProvider === 'openai' ? 'OpenAI' : 'ElevenLabs'}
                   </span>
                   <div className="relative">
@@ -352,7 +320,7 @@ export function SettingsPage() {
                       type="button"
                       onClick={() => setShowKey((v) => !v)}
                       aria-label={showKey ? 'Скрыть ключ' : 'Показать ключ'}
-                      className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-xl text-ink/45 transition-colors hover:bg-ink/[0.05] hover:text-ink"
+                      className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-xl text-ink/60 transition-colors hover:bg-ink/[0.05] hover:text-ink"
                     >
                       {showKey ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -368,11 +336,11 @@ export function SettingsPage() {
           <motion.section variants={fadeUp} className="card p-5 sm:p-6">
             <p className="eyebrow">Уровень</p>
             <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">Пройти тест заново</h2>
-            <div className="mt-3 flex items-center gap-2.5 text-[13px] font-semibold text-ink/55">
+            <div className="mt-3 flex items-center gap-2.5 text-[13px] font-semibold text-ink/65">
               Сейчас:
               {placement ? <Badge tone={LEVEL_TONES[placement.level]}>{placement.level}</Badge> : <span>тест не пройден</span>}
             </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-ink/55">
+            <p className="mt-3 text-[12.5px] leading-relaxed text-ink/65">
               После нового теста можно обновить план по результатам или сохранить свой текущий план.
             </p>
             <Button className="mt-4 w-full" variant="outline" onClick={() => navigate('/placement?retake=1')} icon={<RotateCcw size={15} />}>
@@ -384,7 +352,7 @@ export function SettingsPage() {
           <motion.section variants={fadeUp} className="card p-5 sm:p-6">
             <p className="eyebrow">Данные</p>
             <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">Резервная копия</h2>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-ink/55">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-ink/65">
               Файл JSON содержит прогресс, план, статистику, свои слова и настройки. Сохраните его, если меняете браузер
               или устройство.
             </p>
@@ -402,7 +370,7 @@ export function SettingsPage() {
                 role="status"
                 className={cx(
                   'mt-3 flex items-start gap-2 rounded-2xl px-3.5 py-3 text-[12.5px] font-bold leading-snug',
-                  importMsg.ok ? 'bg-mint/10 text-[#15805a] dark:text-[#A9C9DE]' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300',
+                  importMsg.ok ? 'bg-silver/10 text-silver ' : 'bg-ember/10  text-ember ',
                 )}
               >
                 {importMsg.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0" /> : <AlertTriangle size={15} className="mt-0.5 shrink-0" />}
@@ -411,12 +379,12 @@ export function SettingsPage() {
             )}
           </motion.section>
 
-          <motion.section variants={fadeUp} className="rounded-[26px] border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10/60 p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300">
+          <motion.section variants={fadeUp} className="rounded-[26px] border border-ember/20  bg-ember/10  p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-ember ">
               <Trash2 size={16} />
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Опасная зона</p>
             </div>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-rose-900/70">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-ember/70">
               Сброс удалит весь прогресс, план, свои слова и настройки в этом браузере. Экспортируйте копию заранее.
             </p>
             <Button className="mt-4 w-full" variant="danger" onClick={() => setConfirmReset(true)} icon={<Trash2 size={15} />}>
@@ -424,7 +392,7 @@ export function SettingsPage() {
             </Button>
           </motion.section>
 
-          <p className="px-1 text-[11.5px] font-semibold leading-relaxed text-ink/40">
+          <p className="px-1 text-[11.5px] font-semibold leading-relaxed text-ink/65">
             Fluenta работает полностью в браузере: без регистрации, без сервера. Версия данных: {state.version}, создано{' '}
             {new Date(state.createdAt).toLocaleDateString('ru-RU')}.
           </p>
@@ -446,7 +414,7 @@ export function SettingsPage() {
             Да, сбросить
           </Button>
         </div>
-        <p className="mt-4 text-[12px] font-semibold text-ink/40">
+        <p className="mt-4 text-[12px] font-semibold text-ink/65">
           Сохранено {plural(state.customWords.length, 'своё слово', 'своих слова', 'своих слов')}, которые тоже будут удалены.
         </p>
       </Modal>

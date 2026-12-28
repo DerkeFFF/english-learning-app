@@ -182,20 +182,20 @@ export function PlanPage() {
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr] xl:items-start">
         <div className="space-y-5">
           {/* ── Оценка ────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="relative overflow-hidden rounded-[30px] bg-night p-6 text-white shadow-card sm:p-8">
+          <motion.section variants={fadeUp} className="relative overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-6 text-white shadow-card backdrop-blur-xl sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
-              style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Оценка до цели</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Оценка до цели</p>
               <div className="mt-3 flex flex-wrap items-end gap-x-4 gap-y-2">
                 <span className="font-display text-[44px] font-semibold leading-none tracking-tight sm:text-[54px]">
                   {targetBehind ? 'Цель достигнута' : estimate.label}
                 </span>
                 {!targetBehind && (
-                  <span className="pb-1.5 text-[13.5px] font-bold text-white/55">
+                  <span className="pb-1.5 text-[13.5px] font-bold text-white/65">
                     · {estimate.studyDays} учебных {plural(estimate.studyDays, 'день', 'дня', 'дней')}
                   </span>
                 )}
@@ -216,9 +216,9 @@ export function PlanPage() {
                   const Icon = item.icon;
                   return (
                     <div key={item.label} className="rounded-2xl border border-white/[0.07] bg-white/[0.05] p-3.5">
-                      <Icon size={16} className="text-lime" />
+                      <Icon size={16} className="text-accent" />
                       <p className="mt-2 font-display text-[18px] font-semibold leading-none">{item.value}</p>
-                      <p className="mt-1.5 text-[11px] font-bold text-white/45">{item.label}</p>
+                      <p className="mt-1.5 text-[11px] font-bold text-white/60">{item.label}</p>
                     </div>
                   );
                 })}
@@ -262,7 +262,7 @@ export function PlanPage() {
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[13.5px] font-extrabold text-ink">Дней в неделю</span>
-                <span className="text-[12px] font-bold text-ink/45">{draft.daysPerWeek} из 7</span>
+                <span className="text-[12px] font-bold text-ink/60">{draft.daysPerWeek} из 7</span>
               </div>
               <div className="mt-3 grid grid-cols-5 gap-2">
                 {DAY_OPTIONS.map((d) => (
@@ -276,14 +276,14 @@ export function PlanPage() {
                     }}
                     className={cx(
                       'h-11 rounded-2xl text-[14px] font-extrabold transition-colors',
-                      draft.daysPerWeek === d ? 'bg-night text-lime' : 'bg-paper text-ink/60 hover:bg-ink/[0.07] hover:text-ink',
+                      draft.daysPerWeek === d ? 'bg-night text-accent' : 'bg-paper text-ink/60 hover:bg-ink/[0.07] hover:text-ink',
                     )}
                   >
                     {d}
                   </button>
                 ))}
               </div>
-              <p className="mt-2.5 text-[12px] font-semibold text-ink/45">
+              <p className="mt-2.5 text-[12px] font-semibold text-ink/60">
                 Один день отдыха в неделю помогает памяти закрепиться. Рекомендуем 6 дней.
               </p>
             </div>
@@ -312,14 +312,14 @@ export function PlanPage() {
                       )}
                     >
                       <span className="font-display text-[20px] font-semibold leading-none">{lv}</span>
-                      <span className={cx('mt-1.5 block text-[11px] font-bold', active ? 'text-white/55' : 'text-ink/45')}>
+                      <span className={cx('mt-1.5 block text-[11px] font-bold', active ? 'text-white/65' : 'text-ink/60')}>
                         {meta.title}
                       </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-3 text-[12.5px] font-semibold text-ink/50">
+              <p className="mt-3 text-[12.5px] font-semibold text-ink/65">
                 {targetMeta.exam !== '—' ? `Ориентир: ${targetMeta.exam}.` : 'Уровень без экзаменационной цели — шлифуем базу.'}{' '}
                 {NEXT_LEVEL[currentLevel] === draft.targetLevel ? 'Это следующий шаг от текущего уровня.' : ''}
               </p>
@@ -329,7 +329,7 @@ export function PlanPage() {
               <p className="eyebrow">Фокус</p>
               <h2 className="mt-1.5 font-display text-xl font-semibold text-ink">Над чем работаем</h2>
               <label className="mt-4 block">
-                <span className="mb-1.5 block text-[12px] font-bold text-ink/45">Каждый пункт — с новой строки (до 8)</span>
+                <span className="mb-1.5 block text-[12px] font-bold text-ink/60">Каждый пункт — с новой строки (до 8)</span>
                 <textarea
                   className="field min-h-[132px] resize-y leading-relaxed"
                   value={draft.focusText}
@@ -338,7 +338,7 @@ export function PlanPage() {
                 />
               </label>
               <label className="mt-4 block">
-                <span className="mb-1.5 block text-[12px] font-bold text-ink/45">Мои заметки</span>
+                <span className="mb-1.5 block text-[12px] font-bold text-ink/60">Мои заметки</span>
                 <textarea
                   className="field min-h-[84px] resize-y leading-relaxed"
                   value={draft.notes}
@@ -349,7 +349,7 @@ export function PlanPage() {
             </div>
 
             <div className="flex flex-col gap-2.5 border-t border-ink/[0.06] pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[12.5px] font-semibold text-ink/50">
+              <p className="text-[12.5px] font-semibold text-ink/65">
                 {dirty ? 'Есть несохранённые изменения.' : 'Все изменения сохранены.'}
               </p>
               <Button variant="primary" size="lg" onClick={save} disabled={!dirty} icon={<Save size={17} />}>
@@ -366,7 +366,7 @@ export function PlanPage() {
             <div className="mt-3 flex items-center justify-between gap-3">
               <div>
                 <p className="font-display text-[20px] font-semibold text-ink">{goal.percent}% цели дня</p>
-                <p className="text-[12.5px] font-semibold text-ink/50">
+                <p className="text-[12.5px] font-semibold text-ink/65">
                   Новые {Math.min(goal.newDone, goal.newTarget)}/{goal.newTarget} · Правила {Math.min(goal.rulesDone, goal.rulesTarget)}/
                   {goal.rulesTarget}
                 </p>
@@ -406,7 +406,7 @@ export function PlanPage() {
                 </div>
               </>
             ) : (
-              <p className="mt-3 text-[13px] leading-relaxed text-ink/55">
+              <p className="mt-3 text-[13px] leading-relaxed text-ink/65">
                 Тест ещё не пройден — план построен по умолчанию. Пройдите тест, чтобы получить персональные значения.
               </p>
             )}
@@ -415,14 +415,14 @@ export function PlanPage() {
             </Button>
             {placementHistory.length > 1 && (
               <div className="mt-4 border-t border-ink/[0.06] pt-4">
-                <p className="text-[12px] font-extrabold uppercase tracking-wide text-ink/40">История тестов</p>
+                <p className="text-[12px] font-extrabold uppercase tracking-wide text-ink/65">История тестов</p>
                 <ul className="mt-2.5 space-y-2">
                   {placementHistory.slice(0, 5).map((h, i) => (
                     <li key={`${h.date}-${i}`} className="flex items-center justify-between text-[12.5px] font-semibold text-ink/60">
                       <span>{new Date(h.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                       <span className="flex items-center gap-2">
                         <Badge tone={LEVEL_TONES[h.level]}>{h.level}</Badge>
-                        <span className="text-ink/45">{h.score}%</span>
+                        <span className="text-ink/60">{h.score}%</span>
                       </span>
                     </li>
                   ))}
@@ -440,7 +440,7 @@ export function PlanPage() {
                   {milestonesDone} из {plan.milestones.length} выполнено
                 </h2>
               </div>
-              <Flag size={20} className="text-violet" />
+              <Flag size={20} className="text-silver" />
             </div>
             <ProgressBar value={milestonePct} tone="violet" className="mt-3.5 h-2" />
             <ul className="mt-4 space-y-2">
@@ -455,16 +455,16 @@ export function PlanPage() {
                     aria-pressed={m.done}
                     className={cx(
                       'flex w-full items-start gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors',
-                      m.done ? 'border-mint/30 bg-mint/[0.07]' : 'border-ink/[0.07] bg-surface hover:border-ink/20',
+                      m.done ? 'border-silver/30 bg-silver/[0.07]' : 'border-ink/[0.07] bg-surface hover:border-ink/20',
                     )}
                   >
-                    <span className={cx('mt-0.5 shrink-0', m.done ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-ink/30')}>
+                    <span className={cx('mt-0.5 shrink-0', m.done ? 'text-silver ' : 'text-ink/65')}>
                       {m.done ? <CheckCircle2 size={18} /> : <Circle size={18} />}
                     </span>
                     <span
                       className={cx(
                         'text-[13px] font-bold leading-snug',
-                        m.done ? 'text-ink/50 line-through decoration-ink/25' : 'text-ink/80',
+                        m.done ? 'text-ink/65 line-through decoration-ink/25' : 'text-ink/80',
                       )}
                     >
                       {m.title}
@@ -482,7 +482,7 @@ export function PlanPage() {
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Почему такой план</p>
             </div>
             <p className="mt-3 text-[13px] leading-relaxed text-ink/65">{plan.rationale}</p>
-            <div className="mt-4 flex items-start gap-2 text-[12px] font-semibold text-ink/45">
+            <div className="mt-4 flex items-start gap-2 text-[12px] font-semibold text-ink/60">
               <BookOpenCheck size={14} className="mt-0.5 shrink-0" />
               Правила грамматики в базе: {GRAMMAR_RULES.length}, освоено: {completedRuleIds.size}.
             </div>
@@ -517,7 +517,7 @@ function SliderField({
         <label className="text-[13.5px] font-extrabold text-ink" htmlFor={`slider-${label}`}>
           {label}
         </label>
-        <span className="rounded-full bg-night px-3 py-1 text-[13px] font-extrabold text-lime">{value}</span>
+        <span className="rounded-full bg-night px-3 py-1 text-[13px] font-extrabold text-accent">{value}</span>
       </div>
       <input
         id={`slider-${label}`}
@@ -528,9 +528,9 @@ function SliderField({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="fluenta-range mt-3.5 w-full"
-        style={{ background: `linear-gradient(to right, rgb(var(--lime)) ${pct}%, rgb(var(--ink) / 0.12) ${pct}%)` }}
+        style={{ background: `linear-gradient(to right, rgb(var(--accent)) ${pct}%, rgb(var(--ink) / 0.12) ${pct}%)` }}
       />
-      <p className="mt-2 text-[12px] font-semibold text-ink/45">{hint}</p>
+      <p className="mt-2 text-[12px] font-semibold text-ink/60">{hint}</p>
     </div>
   );
 }

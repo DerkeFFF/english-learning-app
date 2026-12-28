@@ -1,10 +1,9 @@
 /** @type {import('tailwindcss').Config} */
-// Цвета-токены читаются из CSS-переменных (см. src/index.css): класс `dark` на <html> переключает палитру.
+// Единая палитра Dark Glassmorphism: значения читаются из CSS-переменных (см. src/index.css).
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -16,23 +15,19 @@ export default {
         paper: token('paper'),
         cream: token('cream'),
         surface: token('surface'),
-        lime: token('lime'),
-        violet: token('violet'),
-        coral: token('coral'),
-        sky: token('sky'),
-        mint: token('mint'),
-        sun: token('sun'),
+        accent: token('accent'),
+        silver: token('silver'),
+        ember: token('ember'),
       },
       fontFamily: {
         sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['Unbounded', 'Manrope', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 10px 40px -18px rgba(0, 0, 0, 0.22)',
-        card: '0 1px 0 0 rgba(255,255,255,0.03), 0 18px 45px -28px rgba(0,0,0,0.28)',
-        lift: '0 24px 60px -24px rgba(0, 0, 0, 0.35)',
-        lime: '0 12px 30px -12px rgb(var(--lime) / 0.65)',
-        accent: '0 0 0 1px rgb(var(--lime) / 0.55), 0 14px 34px -16px rgb(var(--lime) / 0.55)',
+        soft: '0 8px 32px rgba(0, 0, 0, 0.45)',
+        card: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 8px 32px rgba(0, 0, 0, 0.6)',
+        lift: '0 24px 60px -24px rgba(0, 0, 0, 0.7)',
+        accent: '0 0 0 1px rgb(var(--accent) / 0.45), 0 14px 34px -16px rgb(var(--accent) / 0.4)',
       },
       borderRadius: {
         '4xl': '2rem',

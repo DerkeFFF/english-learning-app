@@ -58,7 +58,7 @@ export function FlipCard({
         className="preserve-3d relative h-[440px] w-full cursor-pointer outline-none sm:h-[470px]"
       >
         {/* ── Лицевая сторона ─────────────────────────────────────────── */}
-        <div className="backface-hidden absolute inset-0 flex flex-col rounded-[28px] border border-ink/[0.06] bg-surface p-3 shadow-card">
+        <div className="backface-hidden absolute inset-0 flex flex-col card rounded-[28px] p-3">
           <div className="min-h-0 flex-1">
             <WordVisual word={word} size="fill" />
           </div>
@@ -68,25 +68,25 @@ export function FlipCard({
                 {word.word}
               </h2>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                {word.phonetic && <span className="text-sm font-medium text-ink/45">{word.phonetic}</span>}
+                {word.phonetic && <span className="text-sm font-medium text-ink/60">{word.phonetic}</span>}
                 <Badge tone={advanced ? 'violet' : 'lime'}>{word.level}</Badge>
                 <Badge tone="neutral">{word.pos}</Badge>
               </div>
             </div>
             <SpeakButton text={word.word} variant="soft" autoPlay={autoSpeak} onAutoPlayed={() => setAutoSpeak(false)} />
           </div>
-          <div className="flex items-center justify-center gap-1.5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/35">
+          <div className="flex items-center justify-center gap-1.5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/65">
             <RotateCcw size={12} />
             Нажми, чтобы перевернуть
           </div>
         </div>
 
         {/* ── Оборотная сторона ───────────────────────────────────────── */}
-        <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col overflow-hidden rounded-[28px] border border-ink/[0.08] bg-cream shadow-card">
+        <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-cream/85 shadow-card backdrop-blur-xl">
           <div className="flex items-center justify-between gap-2 border-b border-ink/[0.06] px-5 py-3.5">
             <div className="flex min-w-0 items-center gap-2">
               <span className="truncate font-display text-base font-semibold text-ink">{word.word}</span>
-              {word.phonetic && <span className="hidden truncate text-xs text-ink/40 sm:inline">{word.phonetic}</span>}
+              {word.phonetic && <span className="hidden truncate text-xs text-ink/65 sm:inline">{word.phonetic}</span>}
             </div>
             <div className="flex shrink-0 items-center gap-2">
               <Badge tone={advanced ? 'violet' : 'lime'}>{word.level}</Badge>
@@ -101,7 +101,7 @@ export function FlipCard({
             </p>
 
             {advanced && word.definition && (
-              <div className="mt-4 rounded-2xl bg-surface p-3.5 shadow-soft">
+              <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft">
                 <p className="eyebrow mb-1 flex items-center gap-1.5">
                   <BookOpen size={12} /> Definition
                 </p>
@@ -114,7 +114,7 @@ export function FlipCard({
                 <div key={i} className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     <p className="text-[14px] font-bold leading-snug text-ink">{ex.en}</p>
-                    <p className="mt-0.5 text-[12.5px] leading-snug text-ink/50">{ex.ru}</p>
+                    <p className="mt-0.5 text-[12.5px] leading-snug text-ink/65">{ex.ru}</p>
                   </div>
                   <SpeakButton text={ex.en} size="sm" variant="soft" />
                 </div>
@@ -130,7 +130,7 @@ export function FlipCard({
                   {word.synonyms.slice(0, 6).map((s) => (
                     <span
                       key={s}
-                      className="rounded-full bg-violet/10 px-2.5 py-1 text-xs font-bold text-violet"
+                      className="rounded-full bg-silver/10 px-2.5 py-1 text-xs font-bold text-silver"
                     >
                       {s}
                     </span>
@@ -140,8 +140,8 @@ export function FlipCard({
             )}
 
             {!advanced && word.tip && (
-              <p className="mt-4 flex items-start gap-2 rounded-2xl bg-sun/20 p-3 text-[12.5px] font-medium leading-relaxed text-ink/75">
-                <Lightbulb size={15} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#D5DEEE]" />
+              <p className="mt-4 flex items-start gap-2 rounded-2xl bg-accent/20 p-3 text-[12.5px] font-medium leading-relaxed text-ink/75">
+                <Lightbulb size={15} className="mt-0.5 shrink-0 text-accent " />
                 {word.tip}
               </p>
             )}
@@ -152,7 +152,7 @@ export function FlipCard({
                 <ul className="space-y-1 text-[13px] font-semibold text-ink/70">
                   {word.collocations.slice(0, 4).map((c) => (
                     <li key={c} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                       {c}
                     </li>
                   ))}
@@ -161,7 +161,7 @@ export function FlipCard({
             )}
           </div>
 
-          <div className="flex items-center justify-center gap-1.5 border-t border-ink/[0.06] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/35">
+          <div className="flex items-center justify-center gap-1.5 border-t border-ink/[0.06] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/65">
             <RotateCcw size={12} />
             Нажми, чтобы вернуть слово
           </div>

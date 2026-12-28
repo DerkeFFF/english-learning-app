@@ -7,11 +7,9 @@ import {
   LayoutDashboard,
   Library,
   Menu,
-  Moon,
   Settings as SettingsIcon,
   SpellCheck,
   Star,
-  Sun,
   Target,
   Volume2,
   VolumeX,
@@ -73,12 +71,12 @@ function isItemActive(item: NavItem, pathname: string): boolean {
 function Logo({ onClick, compact = false }: { onClick?: () => void; compact?: boolean }) {
   return (
     <Link to="/" onClick={onClick} className="group inline-flex items-center gap-2.5" aria-label="Fluenta — на главную">
-      <span className="grid h-9 w-9 place-items-center rounded-2xl bg-lime font-display text-lg font-bold text-night shadow-lime transition-transform duration-200 group-hover:-rotate-6">
+      <span className="grid h-9 w-9 place-items-center rounded-2xl bg-accent font-display text-lg font-bold text-night shadow-accent transition-transform duration-200 group-hover:-rotate-6">
         F
       </span>
       <span className={cx('font-display font-semibold tracking-tight', compact ? 'text-ink' : 'text-white')}>
         <span className="text-[19px] leading-none">fluenta</span>
-        <span className={cx('mt-0.5 block whitespace-nowrap text-[9px] font-sans font-bold uppercase tracking-[0.22em]', compact ? 'text-ink/40' : 'text-white/35')}>
+        <span className={cx('mt-0.5 block whitespace-nowrap text-[9px] font-sans font-bold uppercase tracking-[0.22em]', compact ? 'text-ink/65' : 'text-white/60')}>
           english studio
         </span>
       </span>
@@ -110,16 +108,16 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         transition={{ type: 'spring', stiffness: 420, damping: 26 }}
         className={cx(
           'group relative flex origin-left items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-bold transition-colors duration-200',
-          active ? 'bg-white/[0.09] text-white' : 'text-white/55 hover:bg-white/[0.05] hover:text-white',
+          active ? 'bg-white/[0.09] text-white' : 'text-white/65 hover:bg-white/[0.05] hover:text-white',
         )}
       >
         {active && (
           <motion.span
             layoutId={onNavigate ? undefined : 'sidebar-active'}
-            className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-lime"
+            className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-accent"
           />
         )}
-        <Icon size={18} className={active ? 'text-lime' : 'text-white/45 group-hover:text-white/80'} />
+        <Icon size={18} className={active ? 'text-accent' : 'text-white/60 group-hover:text-white/80'} />
         {item.label}
       </MotionNavLink>
     );
@@ -133,11 +131,11 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav className="no-scrollbar mt-7 flex-1 space-y-6 overflow-y-auto pr-0.5">
         <div>
-          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/25">Обучение</p>
+          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60">Обучение</p>
           <div className="space-y-1">{NAV_MAIN.map(renderItem)}</div>
         </div>
         <div>
-          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/25">
+          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60">
             Экзамен и план
           </p>
           <div className="space-y-1">{NAV_SECONDARY.map(renderItem)}</div>
@@ -146,29 +144,29 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="mt-5 rounded-3xl border border-white/[0.06] bg-white/[0.05] p-4">
         <div className="flex items-center gap-3.5">
-          <RingProgress value={goal.percent} size={62} stroke={6} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
+          <RingProgress value={goal.percent} size={62} stroke={6} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
             <span className="font-display text-[15px] font-semibold text-white">{goal.percent}%</span>
           </RingProgress>
           <div className="min-w-0">
             <p className="text-[13px] font-extrabold text-white">
               {goal.complete ? 'Цель дня готова' : 'Цель на сегодня'}
             </p>
-            <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-white/50">
-              <Flame size={12} className="text-coral" />
+            <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-white/65">
+              <Flame size={12} className="text-ember" />
               Серия: {streak} {streak === 1 ? 'день' : 'дн.'}
             </p>
           </div>
         </div>
-        <div className="mt-3.5 space-y-1.5 text-[11.5px] font-semibold text-white/55">
+        <div className="mt-3.5 space-y-1.5 text-[11.5px] font-semibold text-white/65">
           <div className="flex items-center justify-between">
             <span>Новые слова</span>
-            <span className={goal.newDone >= goal.newTarget ? 'text-lime' : 'text-white/80'}>
+            <span className={goal.newDone >= goal.newTarget ? 'text-accent' : 'text-white/80'}>
               {Math.min(goal.newDone, goal.newTarget)} / {goal.newTarget}
             </span>
           </div>
           <div className="flex items-center justify-between">
             <span>Повторения</span>
-            <span className={goal.reviewComplete ? 'text-lime' : 'text-white/80'}>
+            <span className={goal.reviewComplete ? 'text-accent' : 'text-white/80'}>
               {goal.reviewComplete && goal.reviewDone < goal.reviewTarget
                 ? 'всё повторено'
                 : `${Math.min(goal.reviewDone, goal.reviewTarget)} / ${goal.reviewTarget}`}
@@ -176,7 +174,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <div className="flex items-center justify-between">
             <span>Правила</span>
-            <span className={goal.rulesDone >= goal.rulesTarget ? 'text-lime' : 'text-white/80'}>
+            <span className={goal.rulesDone >= goal.rulesTarget ? 'text-accent' : 'text-white/80'}>
               {Math.min(goal.rulesDone, goal.rulesTarget)} / {goal.rulesTarget}
             </span>
           </div>
@@ -199,8 +197,6 @@ export function AppShell() {
   const lvl = levelFromXp(state.activity);
   const xpNow = todayXp(state.activity);
   const muted = state.settings.muted;
-  const systemDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDark = state.settings.theme === 'dark' || (state.settings.theme === 'system' && systemDark);
   const activeItem = ALL_NAV.find((item) => isItemActive(item, location.pathname));
 
   useEffect(() => {
@@ -224,10 +220,10 @@ export function AppShell() {
   return (
     <div className="min-h-screen">
       {/* ── Десктопный сайдбар ─────────────────────────────────────────── */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden bg-night px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-white/10 bg-night/80 px-4 py-5 backdrop-blur-xl lg:flex">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex h-full min-h-0 flex-col">
@@ -247,7 +243,7 @@ export function AppShell() {
           >
             <div className="absolute inset-0 bg-night/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} aria-hidden />
             <motion.aside
-              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden bg-night px-4 py-5 shadow-lift"
+              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-white/10 bg-night/85 px-4 py-5 shadow-lift backdrop-blur-xl"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
@@ -294,7 +290,7 @@ export function AppShell() {
                 <Logo compact />
               </div>
               <div className="hidden min-w-0 items-center gap-2 text-[13px] font-bold lg:flex">
-                <span className="text-ink/35">Fluenta</span>
+                <span className="text-ink/65">Fluenta</span>
                 <span className="text-ink/20">/</span>
                 <span className="truncate text-ink">{activeItem?.label ?? 'Обзор'}</span>
               </div>
@@ -305,17 +301,17 @@ export function AppShell() {
                 className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/[0.07] bg-surface px-2.5 text-[12.5px] font-extrabold text-ink sm:px-3"
                 title="Серия дней подряд"
               >
-                <Flame size={15} className={streak > 0 ? 'text-coral' : 'text-ink/25'} />
+                <Flame size={15} className={streak > 0 ? 'text-ember' : 'text-ink/65'} />
                 {streak}
-                <span className="hidden text-ink/40 sm:inline">дн.</span>
+                <span className="hidden text-ink/65 sm:inline">дн.</span>
               </span>
               <span
                 className="hidden h-9 items-center gap-1.5 rounded-full border border-ink/[0.07] bg-surface px-3 text-[12.5px] font-extrabold text-ink md:inline-flex"
                 title={`Уровень ${lvl.level}: ${lvl.into} из ${lvl.need} XP до следующего. Всего ${total} XP`}
               >
-                <Star size={15} className="text-[#e0a400]" />
+                <Star size={15} className="text-accent" />
                 <span>Lv {lvl.level}</span>
-                <span className="font-bold text-ink/40">· {xpNow > 0 ? `+${xpNow} XP сегодня` : `${total} XP`}</span>
+                <span className="font-bold text-ink/65">· {xpNow > 0 ? `+${xpNow} XP сегодня` : `${total} XP`}</span>
               </span>
               <button
                 type="button"
@@ -330,25 +326,12 @@ export function AppShell() {
                 className={cx(
                   'inline-flex h-10 items-center gap-1.5 rounded-full border px-2.5 text-[12.5px] font-extrabold transition-colors sm:px-3.5',
                   muted
-                    ? 'border-ink/10 bg-surface text-ink/45 hover:text-ink'
+                    ? 'border-ink/10 bg-surface text-ink/60 hover:text-ink'
                     : 'border-ink bg-night text-white hover:bg-night-800',
                 )}
               >
-                {muted ? <VolumeX size={17} /> : <Volume2 size={17} className="text-lime" />}
+                {muted ? <VolumeX size={17} /> : <Volume2 size={17} className="text-accent" />}
                 <span className="hidden sm:inline">{muted ? 'Unmute' : 'Mute'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  unlockAudio();
-                  playSound('click');
-                  setSettings({ theme: isDark ? 'light' : 'dark' });
-                }}
-                aria-label={isDark ? 'Светлая тема' : 'Тёмная тема'}
-                title={isDark ? 'Светлая тема' : 'Тёмная тема'}
-                className="grid h-10 w-10 place-items-center rounded-full border border-ink/10 bg-surface text-ink transition-colors hover:border-ink/25"
-              >
-                {isDark ? <Sun size={17} className="text-lime" /> : <Moon size={17} />}
               </button>
             </div>
           </div>
@@ -356,7 +339,7 @@ export function AppShell() {
 
         {storageError && (
           <div className="mx-auto w-full max-w-[1280px] px-4 pt-4 sm:px-6 lg:px-10">
-            <p className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
+            <p className="rounded-2xl border border-ember/20  bg-ember/10  px-4 py-3 text-sm font-semibold text-ember ">
               {storageError}
             </p>
           </div>
@@ -402,13 +385,13 @@ export function AppShell() {
                   aria-current={active ? 'page' : undefined}
                   className={cx(
                     'flex flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10.5px] font-extrabold transition-colors',
-                    active ? 'text-ink' : 'text-ink/40',
+                    active ? 'text-ink' : 'text-ink/65',
                   )}
                 >
                   <span
                     className={cx(
                       'grid h-8 w-12 place-items-center rounded-xl transition-colors',
-                      active ? 'bg-lime text-night' : 'text-ink/45',
+                      active ? 'bg-accent text-night' : 'text-ink/60',
                     )}
                   >
                     <Icon size={18} />

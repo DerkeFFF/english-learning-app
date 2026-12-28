@@ -140,7 +140,7 @@ export function WordVisual({
           )}
           <span
             className={cx(
-              'relative z-10 drop-shadow-[0_10px_18px_rgba(21,22,28,0.18)]',
+              'relative z-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]',
               EMOJI_CLASS[size],
               size !== 'xs' && 'motion-safe:animate-[floaty_5s_ease-in-out_infinite]',
             )}
@@ -169,7 +169,7 @@ export function WordVisual({
             'absolute right-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold shadow-soft backdrop-blur-sm transition-colors',
             resolved.source === 'openverse'
               ? 'bg-night/70 text-white hover:bg-night/85'
-              : 'bg-white/90 text-ink hover:bg-surface',
+              : 'border border-white/20 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.20]',
           )}
         >
           {searching ? <Loader2 size={12} className="animate-spin" /> : <Search size={12} />}

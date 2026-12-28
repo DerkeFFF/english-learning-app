@@ -16,10 +16,10 @@ const ICON = {
 };
 
 const VARIANTS = {
-  soft: 'bg-ink/[0.06] text-ink hover:bg-ink/[0.12]',
-  glass: 'bg-white/90 text-ink shadow-soft hover:bg-surface',
-  dark: 'bg-lime text-night hover:bg-lime/85',
-  outline: 'border border-ink/10 bg-surface text-ink hover:border-ink/25',
+  soft: 'bg-white/[0.06] text-ink hover:bg-white/[0.12]',
+  glass: 'border border-white/20 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.20]',
+  dark: 'border border-accent/60 bg-accent text-night hover:border-accent/90 hover:bg-accent/90',
+  outline: 'border border-white/[0.14] bg-white/[0.04] text-ink hover:border-white/30',
 };
 
 export function SpeakButton({
@@ -70,7 +70,7 @@ export function SpeakButton({
         'inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40',
         label ? 'h-10 px-4 text-[13px]' : SIZES[size],
         VARIANTS[variant],
-        speaking && 'ring-4 ring-lime/60',
+        speaking && 'ring-4 ring-accent/60',
         className,
       )}
     >

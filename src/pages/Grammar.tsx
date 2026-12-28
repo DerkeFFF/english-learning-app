@@ -91,10 +91,10 @@ export function GrammarPage() {
       {/* ── Сводка ───────────────────────────────────────────────────────── */}
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
         {[
-          { label: 'Правил освоено', value: `${stats.completed} / ${stats.total}`, icon: BookOpenCheck, tone: 'bg-night text-lime' },
-          { label: 'Общий прогресс', value: `${stats.percent}%`, icon: Target, tone: 'bg-lime/50 text-ink' },
-          { label: 'Точность лучших попыток', value: stats.attempted ? `${stats.accuracy}%` : '—', icon: Sparkles, tone: 'bg-violet/12 text-violet' },
-          { label: 'Упражнений в базе', value: `${stats.totalExercises}`, icon: SpellCheck, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#D5DEEE]' },
+          { label: 'Правил освоено', value: `${stats.completed} / ${stats.total}`, icon: BookOpenCheck, tone: 'bg-night text-accent' },
+          { label: 'Общий прогресс', value: `${stats.percent}%`, icon: Target, tone: 'bg-accent/50 text-ink' },
+          { label: 'Точность лучших попыток', value: stats.attempted ? `${stats.accuracy}%` : '—', icon: Sparkles, tone: 'bg-silver/12 text-silver' },
+          { label: 'Упражнений в базе', value: `${stats.totalExercises}`, icon: SpellCheck, tone: 'bg-accent/25 text-accent ' },
         ].map((s) => {
           const Icon = s.icon;
           return (
@@ -104,7 +104,7 @@ export function GrammarPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-display text-[20px] font-semibold leading-none text-ink sm:text-[22px]">{s.value}</p>
-                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/45">{s.label}</p>
+                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/60">{s.label}</p>
               </div>
             </motion.div>
           );
@@ -116,20 +116,20 @@ export function GrammarPage() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="relative mb-6 overflow-hidden rounded-[30px] bg-night p-5 text-white shadow-card sm:p-7"
+        className="relative mb-6 overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-5 text-white shadow-card backdrop-blur-xl sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-night">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-night">
               <Lightbulb size={23} />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">
                 {recDone ? 'Можно повторить' : 'Рекомендуем следующим'}
               </p>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -143,7 +143,7 @@ export function GrammarPage() {
           </div>
           <Link
             to={`/grammar/${recommended.id}`}
-            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-lime px-5 text-[14px] font-extrabold text-night shadow-lime transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-accent px-5 text-[14px] font-extrabold text-night shadow-accent transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
           >
             {recDone ? <RotateCcw size={16} /> : <Play size={16} />}
             {recDone ? 'Повторить правило' : 'Открыть правило'}
@@ -153,7 +153,7 @@ export function GrammarPage() {
         <div className="relative mt-6 flex flex-wrap items-center gap-2">
           {['Объяснение простыми словами', 'Наглядная схема', 'Живые примеры', '5 упражнений с разбором'].map((t) => (
             <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1.5 text-[12px] font-bold text-white/65">
-              <CheckCircle2 size={13} className="text-lime" /> {t}
+              <CheckCircle2 size={13} className="text-accent" /> {t}
             </span>
           ))}
         </div>
@@ -181,7 +181,7 @@ export function GrammarPage() {
                 <span
                   className={cx(
                     'rounded-full px-1.5 py-0.5 text-[10.5px] font-extrabold',
-                    active ? 'bg-white/15 text-white/80' : 'bg-ink/[0.06] text-ink/45',
+                    active ? 'bg-white/15 text-white/80' : 'bg-ink/[0.06] text-ink/60',
                   )}
                 >
                   {opt.count}
@@ -204,12 +204,12 @@ export function GrammarPage() {
                     {stage.id}
                   </span>
                   <div>
-                    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-ink/40">{stage.eyebrow}</p>
+                    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-ink/65">{stage.eyebrow}</p>
                     <h2 className="mt-0.5 font-display text-[20px] font-semibold leading-tight text-ink sm:text-[23px]">{stage.title}</h2>
                   </div>
                 </div>
                 <div className="min-w-[180px] flex-1 sm:max-w-[240px]">
-                  <div className="flex items-center justify-between text-[12px] font-extrabold text-ink/55">
+                  <div className="flex items-center justify-between text-[12px] font-extrabold text-ink/65">
                     <span>Освоено {done} из {list.length}</span>
                     <span>{Math.round((done / Math.max(1, list.length)) * 100)}%</span>
                   </div>
@@ -244,7 +244,7 @@ export function GrammarPage() {
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="mt-9 grid gap-3.5 rounded-[28px] border border-dashed border-ink/15 bg-white/50 p-5 sm:grid-cols-3 sm:p-6"
+        className="mt-9 grid gap-3.5 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:grid-cols-3 sm:p-6"
       >
         {[
           { icon: BookOpenCheck, title: '1. Короткая теория', text: 'Одно объяснение без терминов и наглядная схема-конструктор.' },
@@ -259,7 +259,7 @@ export function GrammarPage() {
               </span>
               <div>
                 <p className="text-[13.5px] font-extrabold text-ink">{s.title}</p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/55">{s.text}</p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/65">{s.text}</p>
               </div>
             </div>
           );
@@ -287,22 +287,22 @@ function RuleCard({ rule, progress }: { rule: GrammarRule; progress: { completed
             </Badge>
           </div>
           {completed ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-mint/12 px-2.5 py-1 text-[11px] font-extrabold text-[#15805a] dark:text-[#A9C9DE]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-silver/12 px-2.5 py-1 text-[11px] font-extrabold text-silver ">
               <CheckCircle2 size={12} /> Освоено
             </span>
           ) : attempted ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sun/25 px-2.5 py-1 text-[11px] font-extrabold text-[#8a6200] dark:text-[#D5DEEE]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/25 px-2.5 py-1 text-[11px] font-extrabold text-accent ">
               <Circle size={12} /> В процессе
             </span>
           ) : (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink/[0.05] px-2.5 py-1 text-[11px] font-extrabold text-ink/45">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink/[0.05] px-2.5 py-1 text-[11px] font-extrabold text-ink/60">
               <Circle size={12} /> Не начато
             </span>
           )}
         </div>
 
         <h3 className="mt-3.5 font-display text-[17px] font-semibold leading-snug text-ink">{rule.title}</h3>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-ink/55">{rule.tagline}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-ink/65">{rule.tagline}</p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           {rule.scheme.slice(0, 4).map((token, i) => (
@@ -310,16 +310,16 @@ function RuleCard({ rule, progress }: { rule: GrammarRule; progress: { completed
               {token}
             </span>
           ))}
-          {rule.scheme.length > 4 && <span className="px-1 py-1 text-[11.5px] font-bold text-ink/35">…</span>}
+          {rule.scheme.length > 4 && <span className="px-1 py-1 text-[11.5px] font-bold text-ink/65">…</span>}
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="text-[12px] font-bold text-ink/45">
+          <span className="text-[12px] font-bold text-ink/60">
             {attempted ? `Лучший результат: ${progress?.bestScore ?? 0} / ${rule.exercises.length}` : '5 упражнений с разбором'}
           </span>
           <span className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-night px-3.5 text-[12.5px] font-extrabold text-white transition-transform duration-200 group-hover:translate-x-0.5">
             {completed ? 'Повторить' : attempted ? 'Продолжить' : 'Начать'}
-            <ArrowRight size={14} className="text-lime" />
+            <ArrowRight size={14} className="text-accent" />
           </span>
         </div>
       </Link>

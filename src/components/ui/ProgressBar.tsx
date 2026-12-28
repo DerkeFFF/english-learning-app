@@ -5,13 +5,13 @@ type Tone = 'ink' | 'lime' | 'violet' | 'coral' | 'sky' | 'mint' | 'white' | 'su
 
 const TONES: Record<Tone, string> = {
   ink: 'bg-ink',
-  lime: 'bg-lime',
-  violet: 'bg-violet',
-  coral: 'bg-coral',
-  sky: 'bg-sky',
-  mint: 'bg-mint',
+  lime: 'bg-accent',
+  violet: 'bg-silver',
+  coral: 'bg-ember',
+  sky: 'bg-silver',
+  mint: 'bg-silver',
   white: 'bg-surface',
-  sun: 'bg-sun',
+  sun: 'bg-accent',
 };
 
 export function ProgressBar({

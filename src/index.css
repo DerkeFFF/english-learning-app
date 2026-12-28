@@ -2,47 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Палитра светлой темы (по умолчанию). Тёмная — класс `dark` на <html>. */
+/*
+ * Dark Glassmorphism: матовый чёрный/графитовый фон, стеклянные карточки,
+ * строгий монохром с песочным акцентом. Единственная тема приложения.
+ */
 @layer base {
   :root {
-    color-scheme: light;
-    --ink: 21 22 28;
-    --night: 21 22 28;
-    --night-800: 29 31 40;
-    --paper: 245 242 235;
-    --cream: 252 250 246;
-    --surface: 255 255 255;
-    --lime: 201 242 107;
-    --violet: 108 92 231;
-    --coral: 255 122 89;
-    --mint: 43 196 138;
-    --sun: 255 200 87;
-    --sky: 59 158 255;
-    --glow-a: 201 242 107;
-    --glow-a-alpha: 0.22;
-    --glow-b: 108 92 231;
-    --glow-b-alpha: 0.06;
-  }
-
-  /* Графит с приглушённым сверху и полуночно-синим внизу. Остальные цвета — почти серебряные. */
-  :root.dark {
     color-scheme: dark;
-    --ink: 226 231 240;
-    --night: 20 22 27;
-    --night-800: 34 37 45;
-    --paper: 14 15 18;
-    --cream: 21 23 28;
-    --surface: 27 29 35;
-    --lime: 214 220 230;
-    --violet: 160 168 182;
-    --coral: 170 176 188;
-    --mint: 182 190 202;
-    --sun: 196 202 212;
-    --sky: 190 198 210;
-    --glow-a: 84 92 100;
-    --glow-a-alpha: 0.28;
-    --glow-b: 36 40 48;
-    --glow-b-alpha: 0.7;
+    --ink: 245 245 247;      /* #F5F5F7 — заголовки и основной текст */
+    --night: 11 11 12;       /* #0B0B0C — текст на песочном акценте */
+    --night-800: 24 24 27;   /* #18181B */
+    --paper: 11 11 12;       /* #0B0B0C — фон страницы */
+    --cream: 17 17 19;       /* #111113 — модальные окна */
+    --surface: 24 24 27;     /* #18181B — база стеклянных карточек */
+    --accent: 184 163 137;   /* #B8A389 — тёплый песочный акцент */
+    --silver: 212 212 216;   /* #D4D4D8 — нейтральные метки */
+    --ember: 201 139 122;    /* #C98B7A — приглушённый терракот для ошибок */
   }
 
   html {
@@ -52,9 +27,12 @@
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
+    background-color: rgb(var(--paper));
     background-image:
-      radial-gradient(1100px 620px at 18% -10%, rgb(var(--glow-a) / var(--glow-a-alpha)), transparent 62%),
-      linear-gradient(180deg, transparent 0%, rgb(var(--glow-b) / var(--glow-b-alpha)) 100%);
+      radial-gradient(820px 500px at 86% 6%, rgb(var(--accent) / 0.12), transparent 64%),
+      radial-gradient(680px 440px at 8% 36%, rgb(255 255 255 / 0.04), transparent 62%),
+      radial-gradient(760px 480px at 70% 112%, rgb(184 163 137 / 0.07), transparent 60%),
+      linear-gradient(180deg, #111113 0%, #0b0b0c 62%, #0b0b0c 100%);
     background-repeat: no-repeat;
     background-size: 100% 100%;
     min-height: 100vh;
@@ -62,12 +40,26 @@
   }
 
   ::selection {
-    background: rgb(var(--lime));
+    background: rgb(var(--accent));
     color: rgb(var(--night));
   }
 
+  /* Единые цвета рамок, колец и плейсхолдеров вместо дефолтных серых/синих Tailwind. */
+  *,
+  ::before,
+  ::after {
+    border-color: rgb(255 255 255 / 0.14);
+    --tw-ring-color: rgb(var(--accent) / 0.5);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #71717a;
+    opacity: 1;
+  }
+
   :focus-visible {
-    outline: 2px solid rgb(var(--lime));
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 2px;
   }
 
@@ -80,7 +72,7 @@
   }
 
   input[type='range'] {
-    accent-color: rgb(var(--lime));
+    accent-color: rgb(var(--accent));
   }
 
   .fluenta-range {
@@ -96,40 +88,53 @@
     width: 22px;
     height: 22px;
     border-radius: 999px;
-    background: rgb(var(--lime));
+    background: rgb(var(--accent));
     border: 3px solid rgb(var(--night));
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
   .fluenta-range::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 999px;
-    background: rgb(var(--lime));
+    background: rgb(var(--accent));
     border: 3px solid rgb(var(--night));
   }
 
-  /* Тонкий скроллбар для десктопа */
+  /* Тонкий скроллбар */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--ink) / 0.22) transparent;
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   *::-webkit-scrollbar-thumb {
-    background: rgb(var(--ink) / 0.2);
+    background: rgb(255 255 255 / 0.18);
     border-radius: 999px;
   }
 }
 
 @layer components {
+  /* Стеклянная карточка: полупрозрачный графит, матовое размытие, светлая кромка с бликом. */
   .card {
-    @apply rounded-3xl border border-ink/[0.06] bg-surface shadow-card;
+    @apply rounded-[20px] border border-white/[0.14] shadow-card;
+    background-color: rgb(24 24 27 / 0.65);
+    background-image:
+      radial-gradient(420px 200px at 92% -10%, rgb(255 255 255 / 0.07), transparent 70%),
+      linear-gradient(150deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 55%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    backdrop-filter: blur(16px) saturate(120%);
+    transition: border-color 0.3s ease;
+  }
+
+  button.card:hover,
+  a.card:hover {
+    border-color: rgb(var(--accent) / 0.4);
   }
 
   .field {
-    @apply w-full rounded-2xl border border-ink/10 bg-surface px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink/40 focus:ring-4 focus:ring-lime/40;
+    @apply w-full rounded-2xl border border-white/[0.14] bg-white/[0.04] px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-[#71717A] focus:border-accent/60 focus:ring-4 focus:ring-accent/20;
   }
 
   .chip {
@@ -137,7 +142,7 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink/45;
+    @apply text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#A1A1AA];
   }
 
   .no-scrollbar {
@@ -147,56 +152,6 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-}
-
-/*
- * Тёмная тема: матовое стекло. Размытие (backdrop-filter) оставлено только у шапки,
- * сайдбара и нижней панели — на карточках оно давало лаги при скролле.
- */
-.dark .card,
-.dark .bg-surface {
-  background-color: rgb(var(--surface) / 0.6);
-}
-
-.dark .card {
-  background-image:
-    radial-gradient(420px 200px at 92% -10%, rgb(255 255 255 / 0.09), transparent 70%),
-    radial-gradient(360px 220px at -10% 110%, rgb(var(--lime) / 0.05), transparent 70%),
-    linear-gradient(145deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02) 45%, rgb(0 0 0 / 0.2));
-  border-color: rgb(255 255 255 / 0.1);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.2),
-    inset 0 -1px 0 rgb(255 255 255 / 0.03),
-    0 28px 60px -34px rgb(0 0 0 / 0.85);
-  transition: border-color 0.3s ease;
-}
-
-.dark button.card:hover,
-.dark a.card:hover {
-  border-color: rgb(var(--lime) / 0.35);
-}
-
-.dark .field {
-  background-color: rgb(var(--surface) / 0.55);
-  border-color: rgb(255 255 255 / 0.1);
-}
-
-.dark .bg-cream {
-  background-color: rgb(var(--cream) / 0.92);
-}
-
-.dark .bg-night {
-  background-color: rgb(var(--night) / 0.85);
-}
-
-/* Полупрозрачные «белые» подложки (варианты ответов, выделения) должны быть тёмными. */
-.dark .bg-white\/40,
-.dark .bg-white\/50,
-.dark .bg-white\/60,
-.dark .bg-white\/70,
-.dark .bg-white\/80,
-.dark .bg-white\/90 {
-  background-color: rgb(var(--surface) / 0.9);
 }
 
 @layer utilities {
@@ -221,7 +176,7 @@
   }
 }
 
-/* Плавающие элементы двигаются только по вертикали: без наклона и «кривизны». */
+/* Плавающие элементы двигаются только по вертикали. */
 @keyframes floaty {
   0%,
   100% {

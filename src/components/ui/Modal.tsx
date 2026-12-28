@@ -64,7 +64,7 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             className={cx(
-              'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl bg-cream shadow-lift sm:rounded-4xl',
+              'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-white/15 bg-cream/90 shadow-lift backdrop-blur-2xl sm:rounded-4xl',
               SIZES[size],
             )}
             initial={{ opacity: 0, y: 34, scale: 0.97 }}
@@ -76,7 +76,7 @@ export function Modal({
               <div className="flex items-start justify-between gap-4 border-b border-ink/[0.06] px-5 pb-4 pt-5 sm:px-7 sm:pt-6">
                 <div className="min-w-0">
                   {title && <h2 className="font-display text-lg font-semibold leading-snug text-ink sm:text-xl">{title}</h2>}
-                  {subtitle && <p className="mt-1.5 text-sm leading-relaxed text-ink/55">{subtitle}</p>}
+                  {subtitle && <p className="mt-1.5 text-sm leading-relaxed text-ink/65">{subtitle}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {headerExtra}

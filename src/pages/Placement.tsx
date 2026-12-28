@@ -175,25 +175,25 @@ export function PlacementPage() {
       <div className="relative min-h-screen overflow-hidden bg-night text-white">
         <div
           className="pointer-events-none absolute -left-32 -top-32 h-[440px] w-[440px] rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(214,220,230,0.55) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(229,229,229,0.55) 0%, transparent 65%)' }}
           aria-hidden
         />
         <div
           className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, rgba(160,168,182,0.8) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(184,163,137,0.8) 0%, transparent 65%)' }}
           aria-hidden
         />
         <div className="relative z-10 mx-auto w-full max-w-3xl px-5 py-8 sm:py-12">
           <button
             type="button"
             onClick={() => navigate(exitTarget)}
-            className="inline-flex items-center gap-2 text-[13px] font-bold text-white/50 transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-[13px] font-bold text-white/65 transition-colors hover:text-white"
           >
             <ArrowLeft size={16} /> {isRetake ? 'В настройки' : 'На главную'}
           </button>
 
           <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mt-8">
-            <motion.p variants={fadeUp} className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">
+            <motion.p variants={fadeUp} className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">
               {wantsRetake || isRetake ? 'Повторная диагностика' : 'Первый шаг'}
             </motion.p>
             <motion.h1
@@ -214,7 +214,7 @@ export function PlacementPage() {
               >
                 <span>Текущий уровень:</span>
                 <Badge tone={LEVEL_TONES[state.placement.level]}>{state.placement.level}</Badge>
-                <span className="text-white/40">
+                <span className="text-white/60">
                   от {formatDateRu(state.placement.date)} · {state.placement.score}%
                 </span>
               </motion.div>
@@ -229,11 +229,11 @@ export function PlacementPage() {
                     variants={fadeUp}
                     className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-4"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime text-night">
+                    <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-night">
                       <Icon size={19} />
                     </span>
                     <h3 className="mt-3.5 font-display text-[15px] font-semibold">{b.label}</h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/50">{b.text}</p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/65">{b.text}</p>
                   </motion.div>
                 );
               })}
@@ -241,19 +241,19 @@ export function PlacementPage() {
 
             <motion.div
               variants={fadeUp}
-              className="mt-6 flex flex-col gap-2.5 rounded-3xl border border-lime/20 bg-lime/[0.07] p-5 text-[13.5px] leading-relaxed text-white/70"
+              className="mt-6 flex flex-col gap-2.5 rounded-3xl border border-accent/20 bg-accent/[0.07] p-5 text-[13.5px] leading-relaxed text-white/70"
             >
               <p className="flex items-start gap-2.5">
-                <Lightbulb size={17} className="mt-0.5 shrink-0 text-lime" />
+                <Lightbulb size={17} className="mt-0.5 shrink-0 text-accent" />
                 Отвечайте честно и не пользуйтесь словарём — так результат будет полезным, а план — точным.
               </p>
               <p className="flex items-start gap-2.5">
-                <Volume2 size={17} className="mt-0.5 shrink-0 text-lime" />
+                <Volume2 size={17} className="mt-0.5 shrink-0 text-accent" />
                 В блоке аудирования фразы звучат через синтез речи браузера. Включите звук; фразу можно прослушать
                 повторно или медленнее.
               </p>
               <p className="flex items-start gap-2.5">
-                <Clock size={17} className="mt-0.5 shrink-0 text-lime" />В среднем тест занимает около 5 минут.
+                <Clock size={17} className="mt-0.5 shrink-0 text-accent" />В среднем тест занимает около 5 минут.
                 Прервать и вернуться можно в любой момент — прогресс теста не сохраняется.
               </p>
             </motion.div>
@@ -289,25 +289,25 @@ export function PlacementPage() {
             {/* Герой */}
             <motion.section
               variants={fadeUp}
-              className="relative overflow-hidden rounded-[32px] bg-night p-6 text-white shadow-lift sm:p-9"
+              className="relative overflow-hidden rounded-[32px] border border-white/10 bg-night/75 p-6 text-white shadow-lift backdrop-blur-xl sm:p-9"
             >
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
-                style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
+                style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
                 aria-hidden
               />
               <div className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_0.75fr]">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">
                     {isRetake ? 'Новый результат теста' : 'Ваш стартовый уровень'}
                   </p>
                   <div className="mt-4 flex flex-wrap items-end gap-x-5 gap-y-2">
-                    <span className="font-display text-[76px] font-semibold leading-[0.85] tracking-tight text-lime sm:text-[96px]">
+                    <span className="font-display text-[76px] font-semibold leading-[0.85] tracking-tight text-accent sm:text-[96px]">
                       {result.level}
                     </span>
                     <div className="pb-1">
                       <p className="font-display text-xl font-semibold sm:text-2xl">{meta.title}</p>
-                      <p className="mt-1 text-[13px] font-semibold text-white/50">
+                      <p className="mt-1 text-[13px] font-semibold text-white/65">
                         {meta.words} · {meta.exam === '—' ? 'готовимся к экзамену позже' : meta.exam}
                       </p>
                     </div>
@@ -315,15 +315,15 @@ export function PlacementPage() {
                   <p className="mt-5 max-w-xl text-[14.5px] leading-relaxed text-white/70">{result.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/70">
-                      <CheckCircle2 size={14} className="text-lime" />
+                      <CheckCircle2 size={14} className="text-accent" />
                       Верно {result.correct} из {result.total}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/70">
-                      <Target size={14} className="text-lime" />
+                      <Target size={14} className="text-accent" />
                       Сильная сторона: {SKILL_SHORT[result.strongest]}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/70">
-                      <Lightbulb size={14} className="text-lime" />
+                      <Lightbulb size={14} className="text-accent" />
                       Точка роста: {SKILL_SHORT[result.weakest]}
                     </span>
                   </div>
@@ -333,11 +333,11 @@ export function PlacementPage() {
                     value={result.score}
                     size={164}
                     stroke={12}
-                    color="rgb(var(--lime))"
+                    color="rgb(var(--accent))"
                     track="rgba(255,255,255,0.12)"
                   >
                     <span className="font-display text-[34px] font-semibold leading-none text-white">{result.score}%</span>
-                    <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
+                    <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/60">
                       взвешенный балл
                     </span>
                   </RingProgress>
@@ -359,13 +359,13 @@ export function PlacementPage() {
                       <div key={skill}>
                         <div className="flex items-baseline justify-between gap-3">
                           <span className="text-[13.5px] font-extrabold text-ink">{SKILL_LABELS[skill]}</span>
-                          <span className="text-[12.5px] font-bold text-ink/45">
+                          <span className="text-[12.5px] font-bold text-ink/60">
                             {counts.correct} / {counts.total} · {value}%
                           </span>
                         </div>
                         <ProgressBar value={value} tone={tone} className="mt-2.5 h-2.5" delay={0.15} />
                         {skill === result.weakest && (
-                          <p className="mt-1.5 text-[11.5px] font-bold text-coral">
+                          <p className="mt-1.5 text-[11.5px] font-bold text-ember">
                             С этого навыка начнём — план уже делает на него упор.
                           </p>
                         )}
@@ -400,9 +400,9 @@ export function PlacementPage() {
                     const Icon = item.icon;
                     return (
                       <div key={item.label} className="rounded-2xl bg-paper p-3.5">
-                        <Icon size={17} className="text-ink/45" />
+                        <Icon size={17} className="text-ink/60" />
                         <p className="mt-2.5 font-display text-[19px] font-semibold leading-none text-ink">{item.value}</p>
-                        <p className="mt-1.5 text-[11.5px] font-bold text-ink/45">{item.label}</p>
+                        <p className="mt-1.5 text-[11.5px] font-bold text-ink/60">{item.label}</p>
                       </div>
                     );
                   })}
@@ -413,14 +413,14 @@ export function PlacementPage() {
                 <ul className="mt-4 space-y-2">
                   {plan.focus.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-[13px] font-semibold leading-snug text-ink/75">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                       {f}
                     </li>
                   ))}
                 </ul>
 
                 <div className="mt-5 flex items-center gap-2 rounded-2xl bg-paper px-4 py-3 text-[12.5px] font-semibold text-ink/60">
-                  <CalendarDays size={16} className="shrink-0 text-ink/45" />
+                  <CalendarDays size={16} className="shrink-0 text-ink/60" />
                   {plan.daysPerWeek} {plural(plan.daysPerWeek, 'день', 'дня', 'дней')} в неделю · цель{' '}
                   {result.level === 'C1' ? 'C1 (шлифуем мастерство)' : `следующего уровня ${plan.targetLevel}`} ·{' '}
                   {plan.milestones.length} {plural(plan.milestones.length, 'этап', 'этапа', 'этапов')} в плане.
@@ -448,7 +448,7 @@ export function PlacementPage() {
               </motion.section>
             </div>
 
-            <p className="pb-4 text-center text-[12px] font-semibold text-ink/35">
+            <p className="pb-4 text-center text-[12px] font-semibold text-ink/65">
               План и уровень всегда можно изменить в разделах «Мой план» и «Настройки».
             </p>
           </motion.div>
@@ -463,7 +463,7 @@ export function PlacementPage() {
       <div className="flex min-h-screen items-center justify-center bg-paper px-4">
         <div className="card max-w-md p-8 text-center">
           <h1 className="font-display text-xl font-semibold">Не удалось загрузить вопрос</h1>
-          <p className="mt-2 text-sm text-ink/55">Попробуйте начать тест заново.</p>
+          <p className="mt-2 text-sm text-ink/65">Попробуйте начать тест заново.</p>
           <Button className="mt-5" onClick={retry}>
             К началу теста
           </Button>
@@ -495,8 +495,8 @@ export function PlacementPage() {
           >
             <X size={15} /> Выйти
           </button>
-          <span className="text-[12.5px] font-extrabold text-ink/55">
-            Вопрос {step.index + 1} <span className="text-ink/30">/ {step.total}</span>
+          <span className="text-[12.5px] font-extrabold text-ink/65">
+            Вопрос {step.index + 1} <span className="text-ink/65">/ {step.total}</span>
           </span>
         </div>
 
@@ -509,11 +509,11 @@ export function PlacementPage() {
             {BLOCK_LABELS[step.block]} · {step.blockIndex + 1} из {step.blockTotal}
           </Badge>
           <div className="flex items-center gap-1.5" title="Адаптивная сложность вопроса">
-            <span className="text-[11px] font-extrabold uppercase tracking-wide text-ink/35">Сложность</span>
+            <span className="text-[11px] font-extrabold uppercase tracking-wide text-ink/65">Сложность</span>
             {[1, 2, 3, 4, 5].map((n) => (
               <span
                 key={n}
-                className={cx('h-1.5 w-4 rounded-full', n <= step.targetLevel ? 'bg-violet' : 'bg-ink/10')}
+                className={cx('h-1.5 w-4 rounded-full', n <= step.targetLevel ? 'bg-silver' : 'bg-ink/10')}
               />
             ))}
           </div>
@@ -531,7 +531,7 @@ export function PlacementPage() {
               className="card p-5 sm:p-7"
             >
               {isListening && (
-                <div className="mb-5 rounded-3xl bg-night p-5 text-white sm:p-6">
+                <div className="mb-5 rounded-3xl border border-white/10 bg-night/75 p-5 text-white backdrop-blur-xl sm:p-6">
                   <div className="flex flex-col items-center gap-4 text-center">
                     <button
                       type="button"
@@ -540,9 +540,9 @@ export function PlacementPage() {
                         speak(question.audioText ?? question.question);
                       }}
                       disabled={!supported}
-                      className="group inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-[14px] font-extrabold text-night shadow-lime transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="group inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-[14px] font-extrabold text-night shadow-accent transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <span className="relative grid h-9 w-9 place-items-center rounded-full bg-night text-lime">
+                      <span className="relative grid h-9 w-9 place-items-center rounded-full bg-night text-accent">
                         <Volume2 size={18} />
                       </span>
                       Прослушать фразу
@@ -593,18 +593,18 @@ export function PlacementPage() {
                       onClick={() => choose(idx)}
                       className={cx(
                         'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14.5px] font-semibold leading-snug transition-colors duration-200',
-                        showCorrect && 'border-emerald-500 bg-emerald-500/10 text-ink font-bold dark:border-emerald-400/70 dark:bg-emerald-400/15',
-                        showWrong && 'border-rose-400 bg-rose-50 text-rose-800 line-through decoration-rose-500/70 dark:border-rose-400/60 dark:bg-rose-500/15 dark:text-rose-200',
+                        showCorrect && 'border-silver bg-silver/10 text-ink font-bold  ',
+                        showWrong && 'border-ember bg-ember/10 text-ember line-through decoration-ember/70   ',
                         !pending && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-                        pending && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/55',
+                        pending && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/65',
                       )}
                     >
                       <span
                         className={cx(
                           'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
-                          showCorrect && 'bg-mint text-white',
-                          showWrong && 'bg-rose-400 text-white',
-                          !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/55'),
+                          showCorrect && 'bg-silver text-night',
+                          showWrong && 'bg-ember text-night',
+                          !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/65'),
                         )}
                       >
                         {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
@@ -625,10 +625,10 @@ export function PlacementPage() {
                     transition={{ duration: 0.25 }}
                     className={cx(
                       'mt-5 rounded-2xl border px-4 py-3.5',
-                      isCorrectAnswer ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
+                      isCorrectAnswer ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
                     )}
                   >
-                    <p className={cx('text-[13.5px] font-extrabold', isCorrectAnswer ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
+                    <p className={cx('text-[13.5px] font-extrabold', isCorrectAnswer ? 'text-silver ' : 'text-ember ')}>
                       {isCorrectAnswer ? 'Верно! Идём дальше.' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                     </p>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">{question.explanation}</p>
@@ -641,7 +641,7 @@ export function PlacementPage() {
 
         {/* Нижняя панель */}
         <div className="mt-5 flex items-center justify-between gap-3 pb-2">
-          <p className="hidden text-[12px] font-semibold text-ink/35 sm:block">
+          <p className="hidden text-[12px] font-semibold text-ink/65 sm:block">
             {pending ? 'Прочитайте разбор и продолжайте' : 'Выберите один вариант ответа'}
           </p>
           <Button

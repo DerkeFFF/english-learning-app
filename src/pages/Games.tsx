@@ -58,8 +58,8 @@ const MODES: ModeInfo[] = [
     short: 'Картинка → перевод',
     description: 'Смотрите на образ и выбирайте правильный перевод из четырёх вариантов. Отлично работает для базы и для закрепления абстрактных слов.',
     icon: ImageIcon,
-    accent: 'from-[#FFE3D8] to-[#FFC9B5]',
-    iconBg: 'bg-coral text-white',
+    accent: 'from-[#34302D] to-[#2A2624]',
+    iconBg: 'bg-ember text-night',
     bullets: ['10 вопросов', '4 варианта перевода', 'озвучка после ответа'],
   },
   {
@@ -68,8 +68,8 @@ const MODES: ModeInfo[] = [
     short: 'Собери слово',
     description: 'Видите перевод и образ — собирайте английское слово по буквам. Тренирует орфографию и активное вспоминание.',
     icon: Puzzle,
-    accent: 'from-[#E9E3FF] to-[#CFC4FF]',
-    iconBg: 'bg-violet text-white',
+    accent: 'from-[#2C2C33] to-[#222229]',
+    iconBg: 'bg-silver text-night',
     bullets: ['10 слов', 'подсказка следующей буквы', 'только одиночные слова'],
   },
   {
@@ -78,8 +78,8 @@ const MODES: ModeInfo[] = [
     short: 'Слушай и выбирай',
     description: 'Слушайте слово в выбранном голосе (US / UK, женский / мужской) и выбирайте, что прозвучало. Можно замедлить до 0.6x.',
     icon: Headphones,
-    accent: 'from-[#D9ECFF] to-[#B7DBFF]',
-    iconBg: 'bg-sky text-white',
+    accent: 'from-[#2B2D31] to-[#232528]',
+    iconBg: 'bg-silver text-night',
     bullets: ['10 слов', 'повтор и скорость 0.6x', 'выбранный голос из настроек'],
   },
 ];
@@ -260,13 +260,13 @@ function GameRound({
   if (total === 0 || (mode === 'listening' && !supported)) {
     return (
       <div className="card mx-auto max-w-xl p-8 text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-3xl bg-ink/[0.05] text-ink/45">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-3xl bg-ink/[0.05] text-ink/60">
           {mode === 'listening' ? <Volume2 size={24} /> : <Gamepad2 size={24} />}
         </span>
         <h2 className="mt-4 font-display text-xl font-semibold text-ink">
           {mode === 'listening' && !supported ? 'Синтез речи недоступен' : 'Пока мало слов для этого режима'}
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-ink/55">
+        <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-ink/65">
           {mode === 'listening' && !supported
             ? 'Этот браузер не поддерживает Web Speech API. Попробуйте открыть приложение в Chrome, Edge или Safari — либо потренируйтесь в других режимах.'
             : 'Добавьте несколько слов в словарь или выберите другой режим игры.'}
@@ -293,23 +293,23 @@ function GameRound({
           <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
-              style={{ background: 'radial-gradient(circle, #C9F22B 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
               <div className="text-center sm:text-left">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Раунд завершён</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Раунд завершён</p>
                 <h2 className="mt-2 font-display text-[28px] font-semibold leading-tight sm:text-[34px]">
                   {percent >= 90 ? 'Блестяще!' : percent >= 70 ? 'Отличный результат!' : percent >= 50 ? 'Хорошая работа!' : 'Есть над чем поработать'}
                 </h2>
                 <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-white/60">
                   Правильных ответов: <b className="text-white">{correct}</b> из {total}. За раунд начислено{' '}
-                  <b className="text-lime">+{xp} XP</b>. Ошибки — это карта того, что стоит повторить.
+                  <b className="text-accent">+{xp} XP</b>. Ошибки — это карта того, что стоит повторить.
                 </p>
               </div>
-              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
+              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
                 <span className="font-display text-[30px] font-semibold leading-none text-white">{percent}%</span>
-                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/45">точность</span>
+                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/60">точность</span>
               </RingProgress>
             </div>
           </div>
@@ -324,7 +324,7 @@ function GameRound({
                       <WordVisual word={w} size="xs" className="shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[14px] font-extrabold text-ink">{w.word}</p>
-                        <p className="truncate text-[12.5px] font-semibold text-ink/55">{w.translation}</p>
+                        <p className="truncate text-[12.5px] font-semibold text-ink/65">{w.translation}</p>
                       </div>
                       <Badge tone={LEVEL_TONES[w.level] ?? 'neutral'}>{w.level}</Badge>
                       <SpeakButton text={w.word} size="sm" variant="soft" />
@@ -333,11 +333,11 @@ function GameRound({
                 </ul>
               </div>
             ) : (
-              <div className="flex items-center gap-3 rounded-2xl bg-mint/10 p-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-mint text-white">
+              <div className="flex items-center gap-3 rounded-2xl bg-silver/10 p-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-silver text-night">
                   <Trophy size={19} />
                 </span>
-                <p className="text-[13.5px] font-bold leading-snug text-[#11684a] dark:text-[#A9C9DE]">
+                <p className="text-[13.5px] font-bold leading-snug text-silver ">
                   Ни одной ошибки за раунд — все слова в полном порядке. Попробуйте другой режим или ускорьте темп!
                 </p>
               </div>
@@ -374,15 +374,15 @@ function GameRound({
         >
           <X size={15} /> Выйти
         </button>
-        <div className="flex items-center gap-2 text-[12.5px] font-extrabold text-ink/55">
-          <ModeIcon size={15} className="text-ink/40" />
+        <div className="flex items-center gap-2 text-[12.5px] font-extrabold text-ink/65">
+          <ModeIcon size={15} className="text-ink/65" />
           <span className="truncate">{info.short}</span>
-          <span className="text-ink/25">·</span>
+          <span className="text-ink/65">·</span>
           <span className="shrink-0">
             {index + 1} / {total}
           </span>
         </div>
-        <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-lime/60 px-3 text-[12.5px] font-extrabold text-ink">
+        <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-accent/60 px-3 text-[12.5px] font-extrabold text-ink">
           <Target size={14} /> {correct}
         </span>
       </div>
@@ -422,16 +422,16 @@ function GameRound({
                     onClick={() => choose(idx)}
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14px] font-bold leading-snug transition-colors',
-                      showCorrect && 'border-emerald-500 bg-emerald-500/10 text-ink font-bold dark:border-emerald-400/70 dark:bg-emerald-400/15',
-                      showWrong && 'border-rose-400 bg-rose-50 text-rose-800 line-through decoration-rose-500/70 dark:border-rose-400/60 dark:bg-rose-500/15 dark:text-rose-200',
+                      showCorrect && 'border-silver bg-silver/10 text-ink font-bold  ',
+                      showWrong && 'border-ember bg-ember/10 text-ember line-through decoration-ember/70   ',
                       !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-                      answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/55',
+                      answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/65',
                     )}
                   >
                     <span
                       className={cx(
                         'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
-                        showCorrect ? 'bg-mint text-white' : showWrong ? 'bg-rose-400 text-white' : 'bg-ink/[0.06] text-ink/55',
+                        showCorrect ? 'bg-silver text-night' : showWrong ? 'bg-ember text-night' : 'bg-ink/[0.06] text-ink/65',
                       )}
                     >
                       {OPTION_LETTERS[idx]}
@@ -454,7 +454,7 @@ function GameRound({
             <div className="mt-5 flex flex-col items-center gap-3">
               <div
                 className="flex h-24 w-24 items-center justify-center rounded-3xl text-[56px] shadow-soft"
-                style={{ background: 'linear-gradient(135deg, #E9E2FF 0%, #C4B5FD 100%)' }}
+                style={{ background: 'linear-gradient(135deg, #2C2C33 0%, #3A3A42 100%)' }}
                 aria-hidden
               >
                 {letterQ.word.emoji || '📘'}
@@ -463,7 +463,7 @@ function GameRound({
                 {letterQ.word.translation}
               </p>
               {letterQ.word.definition && (
-                <p className="max-w-lg text-center text-[13px] font-medium leading-relaxed text-ink/55">
+                <p className="max-w-lg text-center text-[13px] font-medium leading-relaxed text-ink/65">
                   {letterQ.word.definition}
                 </p>
               )}
@@ -487,11 +487,11 @@ function GameRound({
                     key={pos}
                     className={cx(
                       'grid h-11 w-9 place-items-center rounded-xl border-2 font-display text-[18px] font-semibold transition-colors sm:h-13 sm:w-11 sm:text-[21px]',
-                      char && letterStatus === 'correct' && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#A9C9DE]',
-                      char && letterStatus === 'wrong' && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-300',
+                      char && letterStatus === 'correct' && 'border-silver bg-silver/15 text-silver ',
+                      char && letterStatus === 'wrong' && 'border-ember/20 bg-ember/10  text-ember ',
                       char && letterStatus === 'idle' && 'border-ink bg-surface text-ink shadow-soft',
-                      isHintSlot && 'border-dashed border-violet/50 bg-violet/[0.05] text-violet/60',
-                      !char && !isHintSlot && 'border-ink/[0.12] bg-white/50 text-transparent',
+                      isHintSlot && 'border-dashed border-silver/50 bg-silver/[0.05] text-silver/60',
+                      !char && !isHintSlot && 'border-white/15 bg-white/[0.04] text-transparent',
                     )}
                   >
                     {char ?? (isHintSlot ? letterQ.target[pos] : '·')}
@@ -501,7 +501,7 @@ function GameRound({
             </div>
 
             {letterStatus === 'wrong' && (
-              <p className="mt-3 text-center text-[12.5px] font-extrabold text-rose-600 dark:text-rose-300" role="status">
+              <p className="mt-3 text-center text-[12.5px] font-extrabold text-ember " role="status">
                 Не то слово — буквы сброшены, попробуйте ещё раз.
               </p>
             )}
@@ -565,7 +565,7 @@ function GameRound({
             <h2 className="text-center font-display text-[20px] font-semibold leading-snug text-ink sm:text-[23px]">
               Какое слово вы услышали?
             </h2>
-            <div className="mt-5 rounded-3xl bg-night p-5 text-white sm:p-6">
+            <div className="mt-5 rounded-3xl border border-white/10 bg-night/75 p-5 text-white backdrop-blur-xl sm:p-6">
               <div className="flex flex-col items-center gap-3.5 text-center">
                 <button
                   type="button"
@@ -573,9 +573,9 @@ function GameRound({
                     playSound('click');
                     speak(choiceQ.word.word);
                   }}
-                  className="group inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-[14px] font-extrabold text-night shadow-lime transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-accent px-5 py-3 text-[14px] font-extrabold text-night shadow-accent transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
                 >
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-night text-lime">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-night text-accent">
                     <Volume2 size={18} />
                   </span>
                   Прослушать слово
@@ -596,7 +596,7 @@ function GameRound({
                     Медленнее · 0.8x
                   </button>
                 </div>
-                <p className="text-[11.5px] font-semibold text-white/40">
+                <p className="text-[11.5px] font-semibold text-white/60">
                   Голос и скорость озвучки меняются в настройках
                 </p>
               </div>
@@ -618,16 +618,16 @@ function GameRound({
                     onClick={() => choose(idx)}
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-extrabold leading-snug transition-colors',
-                      showCorrect && 'border-emerald-500 bg-emerald-500/10 text-ink font-bold dark:border-emerald-400/70 dark:bg-emerald-400/15',
-                      showWrong && 'border-rose-400 bg-rose-50 text-rose-800 line-through decoration-rose-500/70 dark:border-rose-400/60 dark:bg-rose-500/15 dark:text-rose-200',
+                      showCorrect && 'border-silver bg-silver/10 text-ink font-bold  ',
+                      showWrong && 'border-ember bg-ember/10 text-ember line-through decoration-ember/70   ',
                       !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-                      answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/55',
+                      answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/65',
                     )}
                   >
                     <span
                       className={cx(
                         'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
-                        showCorrect ? 'bg-mint text-white' : showWrong ? 'bg-rose-400 text-white' : 'bg-ink/[0.06] text-ink/55',
+                        showCorrect ? 'bg-silver text-night' : showWrong ? 'bg-ember text-night' : 'bg-ink/[0.06] text-ink/65',
                       )}
                     >
                       {OPTION_LETTERS[idx]}
@@ -677,15 +677,15 @@ function AnswerFeedback({
       <div
         className={cx(
           'flex items-center gap-3 rounded-2xl border px-4 py-3.5',
-          isCorrect ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
+          isCorrect ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
         )}
       >
         <WordVisual word={word} size="xs" className="shrink-0" />
         <div className="min-w-0 flex-1">
-          <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
+          <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-silver ' : 'text-ember ')}>
             {isCorrect ? 'Верно!' : 'Не угадали. Правильный ответ:'}{' '}
             <span className="text-ink">{word.word}</span>
-            <span className="font-bold text-ink/50"> — {word.translation}</span>
+            <span className="font-bold text-ink/65"> — {word.translation}</span>
           </p>
           {word.examples[0] && (
             <p className="mt-1 text-[12.5px] font-medium leading-snug text-ink/60">{word.examples[0].en}</p>
@@ -777,9 +777,9 @@ export function GamesPage() {
       {/* ── Общая статистика ─────────────────────────────────────────────── */}
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-6 grid grid-cols-3 gap-3">
         {[
-          { label: 'Раундов сыграно', value: sessions, icon: Gamepad2, tone: 'bg-night text-lime' },
-          { label: 'Точность ответов', value: `${accuracy}%`, icon: Target, tone: 'bg-lime/50 text-ink' },
-          { label: 'Верных ответов', value: correct, icon: Trophy, tone: 'bg-sun/30 text-[#8a6200] dark:text-[#D5DEEE]' },
+          { label: 'Раундов сыграно', value: sessions, icon: Gamepad2, tone: 'bg-night text-accent' },
+          { label: 'Точность ответов', value: `${accuracy}%`, icon: Target, tone: 'bg-accent/50 text-ink' },
+          { label: 'Верных ответов', value: correct, icon: Trophy, tone: 'bg-accent/30 text-accent ' },
         ].map((s) => {
           const Icon = s.icon;
           return (
@@ -789,7 +789,7 @@ export function GamesPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-display text-[22px] font-semibold leading-none text-ink">{s.value}</p>
-                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/45">{s.label}</p>
+                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/60">{s.label}</p>
               </div>
             </motion.div>
           );
@@ -836,12 +836,12 @@ export function GamesPage() {
                 <ul className="mt-4 space-y-1.5">
                   {m.bullets.map((b) => (
                     <li key={b} className="flex items-center gap-2 text-[12.5px] font-bold text-ink/60">
-                      <span className="h-1.5 w-1.5 rounded-full bg-lime ring-2 ring-lime/30" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent ring-2 ring-accent/30" />
                       {b}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-4 flex items-center gap-2 text-[12px] font-bold text-ink/40">
+                <div className="mt-4 flex items-center gap-2 text-[12px] font-bold text-ink/65">
                   <Timer size={14} /> ≈ 2 минуты · {ROUND_SIZE} заданий
                 </div>
                 <div className="mt-auto pt-5">
@@ -867,15 +867,15 @@ export function GamesPage() {
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-ink/15 bg-white/50 p-5 sm:flex-row sm:items-center sm:p-6"
+        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6"
       >
         <div className="flex items-start gap-3.5">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-violet/12 text-violet">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-silver/12 text-silver">
             <Lightbulb size={20} />
           </span>
           <div>
             <p className="text-[14px] font-extrabold text-ink">Игры берут слова из вашего словаря — и встроенные, и добавленные вами</p>
-            <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink/55">
+            <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-ink/65">
               Сначала в раунд попадают слова, которые вы уже начали учить, затем — подходящие по уровню. За верные ответы
               начисляется XP, а серия активных дней сохраняется. Ошибки в конце раунда собираются в список «Стоит повторить».
             </p>

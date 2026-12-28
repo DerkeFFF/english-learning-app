@@ -58,20 +58,20 @@ export function ExamSpeaking() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="relative mb-5 overflow-hidden rounded-[30px] bg-night p-5 text-white shadow-card sm:p-7"
+        className="relative mb-5 overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-5 text-white shadow-card backdrop-blur-xl sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-night">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-night">
               <Mic size={22} />
             </span>
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Speaking-банк</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Speaking-банк</p>
               <h2 className="mt-1.5 text-balance font-display text-[21px] font-semibold leading-snug sm:text-[25px]">
                 {SPEAKING_PHRASES.length} готовых фраз, которые звучат естественно
               </h2>
@@ -82,10 +82,10 @@ export function ExamSpeaking() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.05] px-4 py-3">
-            <Sparkles size={18} className="text-lime" />
+            <Sparkles size={18} className="text-accent" />
             <div>
               <p className="font-display text-[22px] font-semibold leading-none">{totalPracticed}</p>
-              <p className="mt-1 text-[11.5px] font-bold text-white/50">фраз отработано всего</p>
+              <p className="mt-1 text-[11.5px] font-bold text-white/65">фраз отработано всего</p>
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function ExamSpeaking() {
               <span
                 className={cx(
                   'rounded-full px-1.5 py-0.5 text-[10.5px] font-extrabold',
-                  active ? 'bg-white/15 text-white/80' : 'bg-ink/[0.06] text-ink/45',
+                  active ? 'bg-white/15 text-white/80' : 'bg-ink/[0.06] text-ink/60',
                 )}
               >
                 {count}
@@ -141,7 +141,7 @@ export function ExamSpeaking() {
                   {p.part}
                 </Badge>
                 {done && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-mint/12 px-2.5 py-1 text-[11px] font-extrabold text-[#15805a] dark:text-[#A9C9DE]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-silver/12 px-2.5 py-1 text-[11px] font-extrabold text-silver ">
                     <CheckCircle2 size={12} /> Отработано
                   </span>
                 )}
@@ -154,7 +154,7 @@ export function ExamSpeaking() {
                 <SpeakButton text={p.phrase} size="sm" variant="soft" className="shrink-0" />
               </div>
               <p className="mt-1.5 text-[14px] font-extrabold text-ink/60">{p.ru}</p>
-              <p className="mt-2.5 text-[13px] leading-relaxed text-ink/55">{p.use}</p>
+              <p className="mt-2.5 text-[13px] leading-relaxed text-ink/65">{p.use}</p>
 
               <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-paper p-3.5">
                 <p className="min-w-0 flex-1 text-[13.5px] font-semibold italic leading-relaxed text-ink/75">
@@ -164,7 +164,7 @@ export function ExamSpeaking() {
               </div>
 
               <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-                <span className="text-[12px] font-semibold text-ink/40">Повторите вслух 2–3 раза</span>
+                <span className="text-[12px] font-semibold text-ink/65">Повторите вслух 2–3 раза</span>
                 <Button
                   size="sm"
                   variant={done ? 'soft' : 'primary'}
@@ -185,7 +185,7 @@ export function ExamSpeaking() {
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="mt-6 text-center text-[12.5px] font-semibold leading-relaxed text-ink/45"
+        className="mt-6 text-center text-[12.5px] font-semibold leading-relaxed text-ink/60"
       >
         За каждую отработанную фразу начисляется +3 XP. Отметка сохраняется в статистике экзамена, а сама фраза снова
         доступна для практики.
