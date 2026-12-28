@@ -82,7 +82,7 @@ export function FlipCard({
         </div>
 
         {/* ── Оборотная сторона ───────────────────────────────────────── */}
-        <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-cream/85 shadow-card backdrop-blur-xl">
+        <div className="backface-hidden rotate-y-180 card absolute inset-0 flex flex-col overflow-hidden rounded-[28px]">
           <div className="flex items-center justify-between gap-2 border-b border-ink/[0.06] px-5 py-3.5">
             <div className="flex min-w-0 items-center gap-2">
               <span className="truncate font-display text-base font-semibold text-ink">{word.word}</span>

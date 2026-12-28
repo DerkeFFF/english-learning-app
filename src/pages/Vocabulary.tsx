@@ -279,7 +279,7 @@ export function VocabularyPage() {
                   <button
                     type="button"
                     onClick={() => setDetailId(w.id)}
-                    className="card group flex h-full w-full flex-col p-3 text-left transition-colors duration-200 hover:border-ink/15 sm:p-3.5"
+                    className="card card-flat group flex h-full w-full flex-col p-3 text-left transition-colors duration-200 hover:border-ink/15 sm:p-3.5"
                   >
                     <WordVisual word={w} size="sm" className="h-24 sm:h-28" />
                     <div className="mt-3 flex items-start justify-between gap-2">

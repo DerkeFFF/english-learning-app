@@ -9,17 +9,17 @@ type Size = 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 const VARIANTS: Record<Variant, string> = {
   /* Основная кнопка: светлое стекло с белым текстом. */
   primary:
-    'border border-white/25 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
+    'border border-white/25 bg-white/[0.12] text-white hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
   /* Главный акцент: тёплый песок с тёмным текстом. */
   lime: 'border border-accent/60 bg-accent text-night shadow-accent hover:border-accent/90 hover:bg-accent/90 hover:shadow-[0_0_28px_rgb(var(--accent)/0.28)]',
   outline:
-    'border border-white/[0.14] bg-white/[0.04] text-ink backdrop-blur-md hover:border-white/30 hover:bg-white/[0.10]',
+    'border border-white/[0.16] bg-white/[0.05] text-ink hover:border-white/[0.32] hover:bg-white/[0.10]',
   ghost: 'bg-transparent text-ink hover:bg-white/[0.08]',
   soft: 'border border-white/10 bg-white/[0.06] text-ink hover:border-white/20 hover:bg-white/[0.12]',
   violet: 'border border-accent/30 bg-accent/15 text-accent hover:border-accent/50 hover:bg-accent/25',
   danger: 'border border-ember/30 bg-ember/10 text-ember hover:border-ember/50 hover:bg-ember/20',
   white:
-    'border border-white/25 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
+    'border border-white/25 bg-white/[0.12] text-white hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
 };
 
 const SIZES: Record<Size, string> = {

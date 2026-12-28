@@ -53,7 +53,7 @@ export function Modal({
           transition={{ duration: 0.2 }}
         >
           <div
-            className="absolute inset-0 bg-night/55 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-night/70"
             onClick={() => {
               playSound('click');
               onClose();
@@ -64,7 +64,7 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             className={cx(
-              'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-white/15 bg-cream/90 shadow-lift backdrop-blur-2xl sm:rounded-4xl',
+              'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-white/15 bg-cream/90 shadow-lift sm:rounded-4xl',
               SIZES[size],
             )}
             initial={{ opacity: 0, y: 34, scale: 0.97 }}

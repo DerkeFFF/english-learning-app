@@ -128,7 +128,7 @@ export function DashboardPage() {
         <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">
           <motion.section
             variants={fadeUp}
-            className="relative overflow-hidden rounded-[32px] border border-white/10 bg-night/75 p-6 text-white shadow-card backdrop-blur-xl sm:p-8"
+            className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-white sm:p-8"
           >
             <div
               className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-25"
@@ -489,7 +489,7 @@ export function DashboardPage() {
               initial="hidden"
               whileInView="show"
               viewport={viewportOnce}
-              className="relative overflow-hidden rounded-[28px] border border-white/10 bg-night/75 p-6 text-white shadow-card backdrop-blur-xl"
+              className="glass-panel relative overflow-hidden rounded-[28px] p-6 text-white"
             >
               <div
                 className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full opacity-25"

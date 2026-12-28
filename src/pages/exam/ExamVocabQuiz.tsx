@@ -191,7 +191,7 @@ export function ExamVocabQuiz() {
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="card p-5 sm:p-7"
         >
-          <div className="rounded-3xl border border-white/10 bg-night/75 p-5 text-white backdrop-blur-xl sm:p-6">
+          <div className="glass-panel rounded-3xl p-5 text-white sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <Badge tone="dark">AWL · академическое слово</Badge>

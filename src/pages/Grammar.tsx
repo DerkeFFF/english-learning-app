@@ -116,7 +116,7 @@ export function GrammarPage() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="relative mb-6 overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-5 text-white shadow-card backdrop-blur-xl sm:p-7"
+        className="glass-panel relative mb-6 overflow-hidden rounded-[30px] p-5 text-white sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
@@ -277,7 +277,7 @@ function RuleCard({ rule, progress }: { rule: GrammarRule; progress: { completed
     <motion.article variants={listItem} className="h-full">
       <Link
         to={`/grammar/${rule.id}`}
-        className="card group flex h-full flex-col p-5 transition-colors duration-200 hover:border-ink/15"
+        className="card card-flat group flex h-full flex-col p-5 transition-colors duration-200 hover:border-ink/15"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">

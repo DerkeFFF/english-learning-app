@@ -17,7 +17,7 @@ const ICON = {
 
 const VARIANTS = {
   soft: 'bg-white/[0.06] text-ink hover:bg-white/[0.12]',
-  glass: 'border border-white/20 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.20]',
+  glass: 'border border-white/25 bg-white/[0.14] text-white hover:border-white/45 hover:bg-white/[0.22]',
   dark: 'border border-accent/60 bg-accent text-night hover:border-accent/90 hover:bg-accent/90',
   outline: 'border border-white/[0.14] bg-white/[0.04] text-ink hover:border-white/30',
 };

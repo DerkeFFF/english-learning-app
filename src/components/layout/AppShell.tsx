@@ -112,10 +112,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         )}
       >
         {active && (
-          <motion.span
-            layoutId={onNavigate ? undefined : 'sidebar-active'}
-            className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-accent"
-          />
+          <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-accent" />
         )}
         <Icon size={18} className={active ? 'text-accent' : 'text-white/60 group-hover:text-white/80'} />
         {item.label}
@@ -220,7 +217,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen">
       {/* ── Десктопный сайдбар ─────────────────────────────────────────── */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-white/10 bg-night/80 px-4 py-5 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-white/10 bg-night/55 px-4 py-5 backdrop-blur-md lg:flex">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20"
           style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -241,9 +238,9 @@ export function AppShell() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="absolute inset-0 bg-night/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} aria-hidden />
+            <div className="absolute inset-0 bg-night/70" onClick={() => setDrawerOpen(false)} aria-hidden />
             <motion.aside
-              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-white/10 bg-night/85 px-4 py-5 shadow-lift backdrop-blur-xl"
+              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-white/10 bg-night/80 px-4 py-5 shadow-lift backdrop-blur-md"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
@@ -271,7 +268,7 @@ export function AppShell() {
 
       <div className="lg:pl-[264px]">
         {/* ── Шапка ────────────────────────────────────────────────────── */}
-        <header className="sticky top-0 z-40 border-b border-ink/[0.06] bg-paper/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-paper/65 backdrop-blur-md">
           <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
@@ -352,24 +349,17 @@ export function AppShell() {
             isStudy ? 'pb-16' : 'pb-28 lg:pb-14',
           )}
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={location.pathname}
-              variants={pageTransition}
-              initial="hidden"
-              animate="show"
-              exit="exit"
-            >
-              {outlet}
-            </motion.div>
-          </AnimatePresence>
+          {/* Без exit-анимации и режима «wait»: новая страница появляется сразу и мягко проявляется. */}
+          <motion.div key={location.pathname} variants={pageTransition} initial="hidden" animate="show">
+            {outlet}
+          </motion.div>
         </main>
       </div>
 
       {/* ── Мобильная нижняя навигация ─────────────────────────────────── */}
       {!isStudy && (
         <nav
-          className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ink/[0.07] bg-cream/95 backdrop-blur-xl lg:hidden"
+          className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-cream/75 backdrop-blur-md lg:hidden"
           aria-label="Основная навигация"
         >
           <div className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-1.5">

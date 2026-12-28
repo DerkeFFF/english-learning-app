@@ -58,7 +58,7 @@ export function ExamSpeaking() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="relative mb-5 overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-5 text-white shadow-card backdrop-blur-xl sm:p-7"
+        className="glass-panel relative mb-5 overflow-hidden rounded-[30px] p-5 text-white sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"

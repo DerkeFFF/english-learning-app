@@ -182,7 +182,7 @@ export function PlanPage() {
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr] xl:items-start">
         <div className="space-y-5">
           {/* ── Оценка ────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="relative overflow-hidden rounded-[30px] border border-white/10 bg-night/75 p-6 text-white shadow-card backdrop-blur-xl sm:p-8">
+          <motion.section variants={fadeUp} className="glass-panel relative overflow-hidden rounded-[30px] p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}

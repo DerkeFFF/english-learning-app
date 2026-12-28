@@ -139,12 +139,7 @@ export function WordVisual({
             </span>
           )}
           <span
-            className={cx(
-              'relative z-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]',
-              EMOJI_CLASS[size],
-              size !== 'xs' && 'motion-safe:animate-[floaty_5s_ease-in-out_infinite]',
-            )}
-            style={{ animationDuration: `${4.5 + (word.word.length % 5) * 0.35}s` }}
+            className={cx('relative z-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]', EMOJI_CLASS[size])}
             role="img"
             aria-label={word.translation}
           >
@@ -154,7 +149,7 @@ export function WordVisual({
       )}
 
       {showImage && resolved.credit && size !== 'xs' && (
-        <span className="pointer-events-none absolute bottom-2 left-2 max-w-[75%] truncate rounded-full bg-night/55 px-2 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-sm">
+        <span className="pointer-events-none absolute bottom-2 left-2 max-w-[75%] truncate rounded-full bg-night/75 px-2 py-0.5 text-[10px] font-semibold text-white/90">
           {resolved.credit}
         </span>
       )}
@@ -166,10 +161,10 @@ export function WordVisual({
           disabled={searching}
           title="Найти фотографию в открытом каталоге Openverse"
           className={cx(
-            'absolute right-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold shadow-soft backdrop-blur-sm transition-colors',
+            'absolute right-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold shadow-soft transition-colors',
             resolved.source === 'openverse'
-              ? 'bg-night/70 text-white hover:bg-night/85'
-              : 'border border-white/20 bg-white/[0.12] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.20]',
+              ? 'bg-night/80 text-white hover:bg-night/95'
+              : 'border border-white/25 bg-white/[0.18] text-white hover:border-white/45 hover:bg-white/[0.28]',
           )}
         >
           {searching ? <Loader2 size={12} className="animate-spin" /> : <Search size={12} />}

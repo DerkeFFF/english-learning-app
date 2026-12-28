@@ -565,7 +565,7 @@ function GameRound({
             <h2 className="text-center font-display text-[20px] font-semibold leading-snug text-ink sm:text-[23px]">
               Какое слово вы услышали?
             </h2>
-            <div className="mt-5 rounded-3xl border border-white/10 bg-night/75 p-5 text-white backdrop-blur-xl sm:p-6">
+            <div className="glass-panel mt-5 rounded-3xl p-5 text-white sm:p-6">
               <div className="flex flex-col items-center gap-3.5 text-center">
                 <button
                   type="button"

@@ -29,10 +29,10 @@
     @apply bg-paper font-sans text-ink antialiased;
     background-color: rgb(var(--paper));
     background-image:
-      radial-gradient(820px 500px at 86% 6%, rgb(var(--accent) / 0.12), transparent 64%),
-      radial-gradient(680px 440px at 8% 36%, rgb(255 255 255 / 0.04), transparent 62%),
-      radial-gradient(760px 480px at 70% 112%, rgb(184 163 137 / 0.07), transparent 60%),
-      linear-gradient(180deg, #111113 0%, #0b0b0c 62%, #0b0b0c 100%);
+      radial-gradient(900px 560px at 84% 4%, rgb(var(--accent) / 0.22), transparent 62%),
+      radial-gradient(720px 480px at 4% 38%, rgb(var(--silver) / 0.08), transparent 60%),
+      radial-gradient(860px 540px at 72% 108%, rgb(var(--accent) / 0.14), transparent 60%),
+      linear-gradient(180deg, #141416 0%, #0c0c0d 56%, #0b0b0c 100%);
     background-repeat: no-repeat;
     background-size: 100% 100%;
     min-height: 100vh;
@@ -116,21 +116,59 @@
 }
 
 @layer components {
-  /* Стеклянная карточка: полупрозрачный графит, матовое размытие, светлая кромка с бликом. */
+  /*
+   * Стеклянная карточка: прозрачный графит, лёгкое матовое размытие, светлая кромка и блик.
+   * Фон намеренно полупрозрачный (0.42), чтобы сквозь стекло читались тёплые блики фона.
+   */
   .card {
-    @apply rounded-[20px] border border-white/[0.14] shadow-card;
-    background-color: rgb(24 24 27 / 0.65);
+    @apply rounded-[20px] border border-white/[0.16];
+    background-color: rgb(30 30 34 / 0.42);
     background-image:
-      radial-gradient(420px 200px at 92% -10%, rgb(255 255 255 / 0.07), transparent 70%),
-      linear-gradient(150deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 55%);
-    -webkit-backdrop-filter: blur(16px) saturate(120%);
-    backdrop-filter: blur(16px) saturate(120%);
-    transition: border-color 0.3s ease;
+      radial-gradient(420px 220px at 92% -10%, rgb(255 255 255 / 0.13), transparent 70%),
+      linear-gradient(150deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0.02) 46%, rgb(255 255 255 / 0) 72%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.2),
+      0 10px 36px -12px rgb(0 0 0 / 0.55);
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+
+  /* Вариант без размытия — для длинных сеток и списков: визуально то же стекло, но дешевле при скролле. */
+  .card-flat {
+    background-color: rgb(30 30 34 / 0.5);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   button.card:hover,
   a.card:hover {
-    border-color: rgb(var(--accent) / 0.4);
+    border-color: rgb(var(--accent) / 0.45);
+    background-color: rgb(44 44 50 / 0.46);
+  }
+
+  /* Крупные стеклянные панели (цель дня, hero-блоки, CTA). */
+  .glass-panel {
+    border: 1px solid rgb(255 255 255 / 0.15);
+    background-color: rgb(20 20 24 / 0.44);
+    background-image:
+      radial-gradient(560px 280px at 88% -16%, rgb(var(--accent) / 0.18), transparent 68%),
+      linear-gradient(150deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.02) 48%, rgb(255 255 255 / 0) 76%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.2),
+      0 18px 48px -20px rgb(0 0 0 / 0.6);
+  }
+
+  /* Фолбэк для браузеров без backdrop-filter: делаем подложку плотнее, чтобы текст оставался читаемым. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card,
+    .glass-panel {
+      background-color: rgb(24 24 28 / 0.82);
+    }
   }
 
   .field {
@@ -173,17 +211,6 @@
   }
   .safe-bottom {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  }
-}
-
-/* Плавающие элементы двигаются только по вертикали. */
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
   }
 }
 

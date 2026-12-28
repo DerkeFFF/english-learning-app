@@ -289,7 +289,7 @@ export function PlacementPage() {
             {/* Герой */}
             <motion.section
               variants={fadeUp}
-              className="relative overflow-hidden rounded-[32px] border border-white/10 bg-night/75 p-6 text-white shadow-lift backdrop-blur-xl sm:p-9"
+              className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-white sm:p-9"
             >
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
@@ -531,7 +531,7 @@ export function PlacementPage() {
               className="card p-5 sm:p-7"
             >
               {isListening && (
-                <div className="mb-5 rounded-3xl border border-white/10 bg-night/75 p-5 text-white backdrop-blur-xl sm:p-6">
+                <div className="glass-panel mb-5 rounded-3xl p-5 text-white sm:p-6">
                   <div className="flex flex-col items-center gap-4 text-center">
                     <button
                       type="button"

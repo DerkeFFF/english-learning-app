@@ -184,17 +184,13 @@ export function WelcomePage() {
             </motion.div>
           </motion.div>
 
-          {/* Мокап карточек */}
+          {/* Мокап карточек: статичный, без бесконечных анимаций — не нагружает процессор */}
           <div className="relative mx-auto h-[420px] w-full max-w-[440px] sm:h-[450px]" aria-hidden>
             <div
               className="absolute inset-8 rounded-full opacity-30 blur-3xl"
               style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
             />
-            <motion.div
-              className="absolute left-0 top-6 w-[230px] rounded-[28px] border border-white/10 bg-cream/85 p-3 text-ink backdrop-blur-xl shadow-lift sm:w-[250px]"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-            >
+            <div className="card absolute left-0 top-6 w-[230px] rounded-[28px] p-3 text-ink sm:w-[250px]">
               <div
                 className="flex aspect-[16/11] items-center justify-center rounded-2xl text-[76px]"
                 style={{ background: 'linear-gradient(135deg, #34302D 0%, #2A2624 100%)' }}
@@ -208,13 +204,9 @@ export function WelcomePage() {
                   A1
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="absolute right-0 top-0 w-[196px] rounded-3xl border border-accent/25 bg-night-800/85 p-4 shadow-lift backdrop-blur-xl sm:w-[214px]"
-              animate={{ y: [0, -14, 0] }}
-              transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-            >
+            <div className="card absolute right-0 top-0 w-[196px] rounded-3xl border-accent/30 p-4 sm:w-[214px]">
               <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/60">Результат теста</p>
               <div className="mt-2.5 flex items-end gap-2">
                 <span className="font-display text-[42px] font-semibold leading-none text-accent">B1</span>
@@ -237,13 +229,9 @@ export function WelcomePage() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="absolute bottom-2 right-2 w-[236px] rounded-3xl border border-white/10 bg-surface p-4 text-ink shadow-lift sm:right-4 sm:w-[252px]"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.1 }}
-            >
+            <div className="card absolute bottom-2 right-2 w-[236px] rounded-3xl p-4 text-ink sm:right-4 sm:w-[252px]">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink/65">Цель на сегодня</p>
@@ -253,18 +241,14 @@ export function WelcomePage() {
                   75%
                 </div>
               </div>
-              <div className="mt-3 flex items-center gap-2 rounded-2xl bg-paper px-3 py-2 text-[12px] font-bold text-ink/65">
+              <div className="mt-3 flex items-center gap-2 rounded-2xl bg-paper/70 px-3 py-2 text-[12px] font-bold text-ink/70">
                 <span className="text-base">🔥</span> Серия: 12 дней подряд
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="absolute bottom-16 left-0 rounded-2xl border border-white/10 bg-silver px-4 py-3 text-[12px] font-extrabold shadow-lift sm:bottom-20"
-              animate={{ y: [0, 9, 0] }}
-              transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-            >
+            <div className="absolute bottom-16 left-0 rounded-2xl border border-white/10 bg-silver px-4 py-3 text-[12px] font-extrabold text-night shadow-lift sm:bottom-20">
               +20 XP · правило освоено
-            </motion.div>
+            </div>
           </div>
         </section>
 
@@ -419,7 +403,7 @@ export function WelcomePage() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative mt-20 overflow-hidden rounded-[32px] border border-white/15 bg-white/[0.05] p-7 text-white backdrop-blur-xl sm:p-10"
+          className="glass-panel relative mt-20 overflow-hidden rounded-[32px] p-7 text-white sm:p-10"
         >
           <div
             className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-40"
