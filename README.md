@@ -6,6 +6,8 @@
 
 [![Deploy](https://github.com/DerkeFFF/english-learning-app/actions/workflows/deploy.yml/badge.svg)](https://github.com/DerkeFFF/english-learning-app/actions/workflows/deploy.yml)
 
+![Fluenta — обзор](docs/screenshots/dashboard.webp)
+
 ## Возможности
 
 - **Адаптивный стартовый тест** — 18 вопросов в трёх блоках (лексика, грамматика, контекст и аудирование). Сложность меняется после каждого ответа. В конце — уровень CEFR, карта навыков и объяснение, как считался результат.
@@ -19,6 +21,15 @@
 - **Звук и анимации** — мягкие UI-звуки на Web Audio API (включаются после первого действия пользователя, выключаются кнопкой Mute), анимации Framer Motion только через `transform` и `opacity`.
 - **Резервная копия** — экспорт и импорт всех данных в JSON, сброс.
 - **Dark Glassmorphism** — глубокий графитовый фон `#0B0B0C`, полупрозрачные стеклянные карточки с размытием, тонкие светлые границы и тёплый песочно-бежевый акцент `#B8A389`. Единая тёмная тема без синих и зелёных оттенков.
+
+## Скриншоты
+
+| | |
+|---|---|
+| ![Стартовый экран](docs/screenshots/welcome.webp) **Стартовый экран** | ![Учёба и модули](docs/screenshots/learn.webp) **Учёба и модули** |
+| ![Словарь](docs/screenshots/vocabulary.webp) **Словарь** | ![Урок грамматики](docs/screenshots/grammar-lesson.webp) **Урок грамматики** |
+| ![Мини-игры](docs/screenshots/games.webp) **Мини-игры** | ![Подготовка к IELTS и TOEFL](docs/screenshots/exam.webp) **Подготовка к IELTS / TOEFL** |
+| ![Мой план](docs/screenshots/plan.webp) **Мой план** | ![Настройки](docs/screenshots/settings.webp) **Настройки и данные** |
 
 ## Честно о контенте
 
@@ -63,6 +74,7 @@ src/
   pages/                  экраны (Welcome, Placement, Dashboard, Learn, Study,
                           Vocabulary, Games, Grammar, Exam, Plan, Settings)
 .github/workflows/deploy.yml   сборка и деплой на GitHub Pages
+docs/screenshots/              скриншоты интерфейса для README
 ```
 
 ## Как добавить слова
