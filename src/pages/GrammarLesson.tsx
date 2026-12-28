@@ -408,10 +408,10 @@ function LessonRunner({
                         onClick={() => choose(idx)}
                         className={cx(
                           'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
-                          showCorrect && 'border-mint bg-mint/10 text-ink',
-                          showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300',
+                          showCorrect && 'border-emerald-500 bg-emerald-500/10 text-ink font-bold dark:border-emerald-400/70 dark:bg-emerald-400/15',
+                          showWrong && 'border-rose-400 bg-rose-50 text-rose-800 line-through decoration-rose-500/70 dark:border-rose-400/60 dark:bg-rose-500/15 dark:text-rose-200',
                           !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
-                          answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
+                          answered && !showCorrect && !showWrong && 'border-ink/[0.08] bg-surface text-ink/55',
                         )}
                       >
                         <span

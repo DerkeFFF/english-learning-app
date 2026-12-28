@@ -1,5 +1,6 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { BackgroundOrbs } from './components/BackgroundOrbs';
 import { ProgressProvider, useProgress } from './store/ProgressContext';
 import { DashboardPage } from './pages/Dashboard';
 import { ExamPage } from './pages/Exam';
@@ -24,6 +25,7 @@ export function App() {
   return (
     <ProgressProvider>
       <HashRouter>
+        <BackgroundOrbs />
         <Routes>
           <Route path="/welcome" element={<WelcomePage />} />
           <Route path="/placement" element={<PlacementPage />} />

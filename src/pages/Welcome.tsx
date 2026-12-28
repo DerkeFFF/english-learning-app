@@ -419,7 +419,7 @@ export function WelcomePage() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative mt-20 overflow-hidden rounded-[32px] bg-lime p-7 text-night sm:p-10"
+          className="relative mt-20 overflow-hidden rounded-[32px] bg-[#0F1B38] p-7 text-white sm:p-10"
         >
           <div
             className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-40"
@@ -428,16 +428,16 @@ export function WelcomePage() {
           />
           <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-night/60">Старт занимает 5 минут</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white/55">Старт занимает 5 минут</p>
               <h2 className="mt-2.5 text-balance font-display text-[26px] font-semibold leading-tight tracking-tight sm:text-[34px]">
                 Узнайте свой уровень и получите план уже сегодня
               </h2>
-              <p className="mt-3 text-[14px] font-medium leading-relaxed text-night/75">
+              <p className="mt-3 text-[14px] font-medium leading-relaxed text-white/70">
                 Никаких регистраций и подписок. Ответьте на 18 вопросов — Fluenta соберёт персональную программу
                 и откроет первый урок.
               </p>
             </div>
-            <Button size="lg" variant="primary" onClick={() => navigate('/placement')} iconRight={<ArrowRight size={18} />} className="shrink-0">
+            <Button size="lg" variant="lime" accent onClick={() => navigate('/placement')} iconRight={<ArrowRight size={18} />} className="shrink-0">
               Начать тест
             </Button>
           </div>
