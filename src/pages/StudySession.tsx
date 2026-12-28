@@ -147,7 +147,7 @@ function StudyRunner({
     return (
       <div className="mx-auto max-w-xl">
         <motion.div variants={fadeUp} initial="hidden" animate="show" className="card p-7 text-center sm:p-9">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-lime text-ink">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-lime text-night">
             <CheckCircle2 size={30} />
           </span>
           <h1 className="mt-5 font-display text-[24px] font-semibold leading-snug text-ink">
@@ -179,7 +179,7 @@ function StudyRunner({
     return (
       <div className="mx-auto max-w-2xl">
         <motion.div variants={staggerContainer} initial="hidden" animate="show" className="card overflow-hidden">
-          <div className="relative overflow-hidden bg-ink p-6 text-center text-white sm:p-8">
+          <div className="relative overflow-hidden bg-night p-6 text-center text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
@@ -187,7 +187,7 @@ function StudyRunner({
             />
             <motion.span
               variants={fadeUp}
-              className="relative mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-lime text-ink"
+              className="relative mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-lime text-night"
             >
               <PartyPopper size={28} />
             </motion.span>
@@ -206,8 +206,8 @@ function StudyRunner({
               {[
                 { value: summary.newDone, label: plural(summary.newDone, 'новое слово', 'новых слова', 'новых слов'), tone: 'bg-lime/40 text-ink' },
                 { value: summary.reviewDone, label: plural(summary.reviewDone, 'повторение', 'повторения', 'повторений'), tone: 'bg-violet/12 text-violet' },
-                { value: summary.again, label: 'оценок «Снова»', tone: 'bg-coral/12 text-[#b3442a]' },
-                { value: `+${summary.xp}`, label: 'XP за сессию', tone: 'bg-sun/25 text-[#8a6200]' },
+                { value: summary.again, label: 'оценок «Снова»', tone: 'bg-coral/12 text-[#b3442a] dark:text-[#FF9A80]' },
+                { value: `+${summary.xp}`, label: 'XP за сессию', tone: 'bg-sun/25 text-[#8a6200] dark:text-[#FFD166]' },
               ].map((item) => (
                 <div key={item.label} className={cx('rounded-2xl p-3.5 text-center', item.tone)}>
                   <p className="font-display text-[24px] font-semibold leading-none">{item.value}</p>
@@ -254,7 +254,7 @@ function StudyRunner({
         <button
           type="button"
           onClick={() => navigate(backTarget)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3.5 text-[12.5px] font-bold text-ink/60 transition-colors hover:text-ink"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-surface px-3.5 text-[12.5px] font-bold text-ink/60 transition-colors hover:text-ink"
         >
           <X size={15} /> Завершить
         </button>
@@ -289,8 +289,9 @@ function StudyRunner({
             {!flipped ? (
               <div>
                 <Button
-                  size="lg"
+                  size="xl"
                   variant="primary"
+                  accent
                   full
                   onClick={() => {
                     playSound('flip');
@@ -349,19 +350,19 @@ function StudyRunner({
           <p className="eyebrow">Как отвечать</p>
           <ul className="mt-3 space-y-3 text-[12.5px] font-semibold leading-relaxed text-ink/60">
             <li className="flex items-start gap-2">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-rose-100 text-[10px] font-extrabold text-rose-600">1</span>
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-rose-100 dark:bg-rose-500/15 text-[10px] font-extrabold text-rose-600 dark:text-rose-300">1</span>
               <span><b className="text-ink">Снова</b> — не вспомнили. Карточка вернётся через 10 минут в этой же сессии.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-amber-100 text-[10px] font-extrabold text-amber-700">2</span>
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-amber-100 dark:bg-amber-500/15 text-[10px] font-extrabold text-amber-700 dark:text-amber-300">2</span>
               <span><b className="text-ink">Трудно</b> — вспомнили с усилием. Небольшой шаг вперёд.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-emerald-100 text-[10px] font-extrabold text-emerald-700">3</span>
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-emerald-100 dark:bg-emerald-500/15 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">3</span>
               <span><b className="text-ink">Хорошо</b> — обычное уверенное вспоминание.</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-sky-100 text-[10px] font-extrabold text-sky-700">4</span>
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-sky-100 dark:bg-sky-500/15 text-[10px] font-extrabold text-sky-700 dark:text-sky-300">4</span>
               <span><b className="text-ink">Легко</b> — знаете слово твёрдо. Интервал вырастет сильнее.</span>
             </li>
           </ul>

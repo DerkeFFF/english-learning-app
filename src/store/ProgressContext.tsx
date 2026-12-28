@@ -74,6 +74,7 @@ interface ProgressContextValue {
 const ProgressContext = createContext<ProgressContextValue | null>(null);
 
 const DEFAULT_SETTINGS: AppSettings = {
+  theme: 'dark',
   activeProfile: 'us-female',
   voiceURI: null,
   rate: 1,
@@ -148,6 +149,9 @@ export function normalizeState(raw: unknown): AppState | null {
     rate: VALID_RATES.includes(Number(rawSettings.rate))
       ? (Number(rawSettings.rate) as AppSettings['rate'])
       : base.settings.rate,
+    theme: ['light', 'dark', 'system'].includes(rawSettings.theme ?? '')
+      ? (rawSettings.theme as AppSettings['theme'])
+      : base.settings.theme,
     muted: Boolean(rawSettings.muted),
     ttsProvider: ['browser', 'openai', 'elevenlabs'].includes(rawSettings.ttsProvider ?? '')
       ? (rawSettings.ttsProvider as AppSettings['ttsProvider'])
@@ -238,6 +242,20 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [celebration, setCelebration] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
   const celebrationTimer = useRef<number | undefined>(undefined);
+
+  const themePref = state.settings.theme;
+  useEffect(() => {
+    const root = document.documentElement;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const dark = themePref === 'dark' || (themePref === 'system' && media.matches);
+      root.classList.toggle('dark', dark);
+    };
+    apply();
+    if (themePref !== 'system') return undefined;
+    media.addEventListener('change', apply);
+    return () => media.removeEventListener('change', apply);
+  }, [themePref]);
 
   useEffect(() => {
     stateRef.current = state;

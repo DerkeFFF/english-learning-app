@@ -109,7 +109,7 @@ export function ExamWriting() {
     return (
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mx-auto max-w-2xl">
         <motion.div variants={fadeUp} className="card overflow-hidden">
-          <div className="relative overflow-hidden bg-ink p-6 text-white sm:p-8">
+          <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
@@ -165,10 +165,10 @@ export function ExamWriting() {
           </h2>
         </div>
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] font-extrabold text-ink/55">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-[12px] font-extrabold text-ink/55">
             <Trophy size={13} className="text-[#e0a400]" /> Лучший: {best ? `${best}%` : '—'}
           </span>
-          <span className="rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-extrabold text-lime">
+          <span className="rounded-full bg-night px-3.5 py-1.5 text-[12.5px] font-extrabold text-lime">
             {index + 1} / {total}
           </span>
         </div>
@@ -219,8 +219,8 @@ export function ExamWriting() {
                   className={cx(
                     'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
                     showCorrect && 'border-mint bg-mint/10 text-ink',
-                    showWrong && 'border-rose-300 bg-rose-50 text-rose-800',
-                    !answered && 'border-ink/[0.07] bg-white text-ink hover:border-ink/25 hover:bg-cream',
+                    showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                    !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                     answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                   )}
                 >
@@ -229,7 +229,7 @@ export function ExamWriting() {
                       'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
                       showCorrect && 'bg-mint text-white',
                       showWrong && 'bg-rose-400 text-white',
-                      !showCorrect && !showWrong && (chosen ? 'bg-ink text-white' : 'bg-ink/[0.06] text-ink/55'),
+                      !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/55'),
                     )}
                   >
                     {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
@@ -253,7 +253,7 @@ export function ExamWriting() {
                 )}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a]' : 'text-[#b3442a]')}>
+                  <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
                     {isCorrect ? 'Верно! Именно так пишут на высокий балл.' : 'Не самый академичный вариант.'}
                   </p>
                   <Badge tone={isCorrect ? 'mint' : 'neutral'}>{q.band}</Badge>

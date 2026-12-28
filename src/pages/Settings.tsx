@@ -10,7 +10,9 @@ import {
   RotateCcw,
   Play,
   Mic,
+  Moon,
   ShieldCheck,
+  Sun,
   Trash2,
   CheckCircle2,
 } from 'lucide-react';
@@ -27,7 +29,13 @@ import { PROFILE_MAP, VOICE_PROFILES, voiceShortLabel } from '../lib/speech';
 import { playSound } from '../lib/sound';
 import { cx, downloadTextFile, plural, todayKey } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
-import type { AppSettings, SpeechRate, VoiceProfileId } from '../types';
+import type { AppSettings, SpeechRate, ThemeMode, VoiceProfileId } from '../types';
+
+const THEMES: Array<{ value: ThemeMode; label: string }> = [
+  { value: 'dark', label: 'Тёмная' },
+  { value: 'light', label: 'Светлая' },
+  { value: 'system', label: 'Системная' },
+];
 
 const RATES: Array<{ value: SpeechRate; label: string }> = [
   { value: 0.6, label: '0.6x' },
@@ -48,6 +56,8 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const { state, setSettings, resetAll, exportBackup, importBackup } = useProgress();
   const { settings, placement } = state;
+  const systemDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemDark);
   const { voices, speak, stop, activeVoice, supported } = useSpeech();
 
   const [importMsg, setImportMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -113,6 +123,28 @@ export function SettingsPage() {
 
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr] xl:items-start">
         <div className="space-y-5">
+          {/* ── Тема ──────────────────────────────────────────────────────── */}
+          <motion.section variants={fadeUp} className="card flex flex-col gap-5 p-5 sm:p-7">
+            <div className="flex items-start gap-3.5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-night text-lime">
+                {isDark ? <Moon size={19} /> : <Sun size={19} />}
+              </span>
+              <div>
+                <p className="font-display text-[16px] font-semibold text-ink">Тема оформления</p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/55">
+                  Тёмная — графитовые поверхности с полуночно-синими панелями и голубыми акцентами. Светлая — бумажный фон
+                  и лаймовые акценты.
+                </p>
+              </div>
+            </div>
+            <Segmented
+              ariaLabel="Тема оформления"
+              className="w-full"
+              options={THEMES.map((t) => ({ value: t.value, label: t.label }))}
+              value={settings.theme}
+              onChange={(value) => setSettings({ theme: value })}
+            />
+          </motion.section>
           {/* ── Голос ─────────────────────────────────────────────────────── */}
           <motion.section variants={fadeUp} className="card p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -139,10 +171,10 @@ export function SettingsPage() {
                     }}
                     className={cx(
                       'flex items-start gap-3.5 rounded-2xl border-2 p-4 text-left transition-colors duration-200',
-                      active ? 'border-ink bg-ink text-white' : 'border-transparent bg-paper text-ink hover:border-ink/15',
+                      active ? 'border-ink bg-night text-white' : 'border-transparent bg-paper text-ink hover:border-ink/15',
                     )}
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white text-[22px] shadow-soft">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface text-[22px] shadow-soft">
                       {p.flag}
                     </span>
                     <span className="min-w-0">
@@ -179,12 +211,12 @@ export function SettingsPage() {
                   ))}
                 </select>
                 {supported && englishVoices.length === 0 && (
-                  <p className="mt-2 text-[12px] font-semibold text-amber-700">
+                  <p className="mt-2 text-[12px] font-semibold text-amber-700 dark:text-amber-300">
                     Английские голоса ещё не загружены. Попробуйте обновить страницу или проверьте настройки системы.
                   </p>
                 )}
                 {!supported && (
-                  <p className="mt-2 text-[12px] font-semibold text-rose-700">
+                  <p className="mt-2 text-[12px] font-semibold text-rose-700 dark:text-rose-300">
                     Этот браузер не поддерживает Web Speech API. Попробуйте Chrome, Edge или Safari.
                   </p>
                 )}
@@ -222,7 +254,7 @@ export function SettingsPage() {
           {/* ── Звук ──────────────────────────────────────────────────────── */}
           <motion.section variants={fadeUp} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div className="flex items-start gap-3.5">
-              <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/50' : 'bg-lime text-ink')}>
+              <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/50' : 'bg-lime text-night')}>
                 {settings.muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
               </span>
               <div>
@@ -263,7 +295,7 @@ export function SettingsPage() {
             {settings.ttsProvider !== 'browser' && (
               <div className="mt-5 space-y-4 rounded-3xl bg-paper p-4 sm:p-5">
                 <div className="flex items-start gap-2.5 text-[12.5px] font-semibold leading-relaxed text-ink/60">
-                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#15805a]" />
+                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#15805a] dark:text-[#6EE7B7]" />
                   Поля хранятся в localStorage вашего браузера. Не публикуйте резервную копию с ключами.
                 </div>
 
@@ -279,7 +311,7 @@ export function SettingsPage() {
                           onClick={() => setSettings({ openaiVoice: v })}
                           className={cx(
                             'rounded-full px-3.5 py-1.5 text-[12.5px] font-extrabold capitalize transition-colors',
-                            settings.openaiVoice === v ? 'bg-ink text-lime' : 'bg-white text-ink/60 hover:text-ink',
+                            settings.openaiVoice === v ? 'bg-night text-lime' : 'bg-surface text-ink/60 hover:text-ink',
                           )}
                         >
                           {v}
@@ -370,7 +402,7 @@ export function SettingsPage() {
                 role="status"
                 className={cx(
                   'mt-3 flex items-start gap-2 rounded-2xl px-3.5 py-3 text-[12.5px] font-bold leading-snug',
-                  importMsg.ok ? 'bg-mint/10 text-[#15805a]' : 'bg-rose-50 text-rose-700',
+                  importMsg.ok ? 'bg-mint/10 text-[#15805a] dark:text-[#6EE7B7]' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300',
                 )}
               >
                 {importMsg.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0" /> : <AlertTriangle size={15} className="mt-0.5 shrink-0" />}
@@ -379,8 +411,8 @@ export function SettingsPage() {
             )}
           </motion.section>
 
-          <motion.section variants={fadeUp} className="rounded-[26px] border border-rose-200 bg-rose-50/60 p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-rose-700">
+          <motion.section variants={fadeUp} className="rounded-[26px] border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15/60 p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300">
               <Trash2 size={16} />
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Опасная зона</p>
             </div>

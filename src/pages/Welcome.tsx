@@ -24,7 +24,7 @@ import { plural } from '../lib/utils';
 const FEATURES = [
   {
     icon: Gauge,
-    tone: 'bg-lime text-ink',
+    tone: 'bg-lime text-night',
     title: 'Адаптивный старт',
     text: '18 вопросов в трёх блоках: лексика, грамматика и контекст с аудированием. Сложность подстраивается под каждый ответ, а в конце — точный уровень CEFR и карта пробелов.',
     tag: '≈ 5 минут',
@@ -52,7 +52,7 @@ const FEATURES = [
   },
   {
     icon: BookOpenCheck,
-    tone: 'bg-sun text-ink',
+    tone: 'bg-sun text-night',
     title: 'Грамматика без воды',
     text: 'Короткое объяснение, наглядная схема, живые примеры и ровно 5 интерактивных упражнений с разбором каждой ошибки. Никаких простыней текста.',
     tag: '5 упражнений',
@@ -96,7 +96,7 @@ export function WelcomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-ink text-white">
+    <div className="relative min-h-screen overflow-hidden bg-night text-white">
       {/* Декоративный фон: только статичные слои и лёгкие transform-анимации */}
       <div
         className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full opacity-40"
@@ -121,7 +121,7 @@ export function WelcomePage() {
         {/* ── Шапка ──────────────────────────────────────────────────────── */}
         <header className="flex items-center justify-between">
           <div className="inline-flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime font-display text-xl font-bold text-ink shadow-lime">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime font-display text-xl font-bold text-night shadow-lime">
               F
             </span>
             <span className="font-display text-xl font-semibold tracking-tight">fluenta</span>
@@ -167,7 +167,7 @@ export function WelcomePage() {
               Весь прогресс хранится локально в вашем браузере.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button size="lg" variant="lime" onClick={() => navigate('/placement')} iconRight={<ArrowRight size={18} />}>
+              <Button size="xl" variant="lime" accent onClick={() => navigate('/placement')} iconRight={<ArrowRight size={18} />}>
                 Пройти стартовый тест
               </Button>
               <Button
@@ -199,7 +199,7 @@ export function WelcomePage() {
               style={{ background: 'radial-gradient(circle, #6C5CE7 0%, transparent 70%)' }}
             />
             <motion.div
-              className="absolute left-0 top-6 w-[230px] rotate-[-6deg] rounded-[28px] border border-white/10 bg-cream p-3 text-ink shadow-lift sm:w-[250px]"
+              className="absolute left-0 top-6 w-[230px] rounded-[28px] border border-white/10 bg-cream p-3 text-ink shadow-lift sm:w-[250px]"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
             >
@@ -219,7 +219,7 @@ export function WelcomePage() {
             </motion.div>
 
             <motion.div
-              className="absolute right-0 top-0 w-[196px] rotate-[5deg] rounded-3xl border border-lime/25 bg-ink-800 p-4 shadow-lift sm:w-[214px]"
+              className="absolute right-0 top-0 w-[196px] rounded-3xl border border-lime/25 bg-night-800 p-4 shadow-lift sm:w-[214px]"
               animate={{ y: [0, -14, 0] }}
               transition={{ duration: 6.2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
             >
@@ -248,7 +248,7 @@ export function WelcomePage() {
             </motion.div>
 
             <motion.div
-              className="absolute bottom-2 right-2 w-[236px] rotate-[3deg] rounded-3xl border border-white/10 bg-white p-4 text-ink shadow-lift sm:right-4 sm:w-[252px]"
+              className="absolute bottom-2 right-2 w-[236px] rounded-3xl border border-white/10 bg-surface p-4 text-ink shadow-lift sm:right-4 sm:w-[252px]"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.1 }}
             >
@@ -267,8 +267,8 @@ export function WelcomePage() {
             </motion.div>
 
             <motion.div
-              className="absolute bottom-16 left-0 -rotate-[4deg] rounded-2xl border border-white/10 bg-violet px-4 py-3 text-[12px] font-extrabold shadow-lift sm:bottom-20"
-              animate={{ y: [0, 9, 0], rotate: [-4, -2, -4] }}
+              className="absolute bottom-16 left-0 rounded-2xl border border-white/10 bg-violet px-4 py-3 text-[12px] font-extrabold shadow-lift sm:bottom-20"
+              animate={{ y: [0, 9, 0] }}
               transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
             >
               +20 XP · правило освоено
@@ -427,7 +427,7 @@ export function WelcomePage() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative mt-20 overflow-hidden rounded-[32px] bg-lime p-7 text-ink sm:p-10"
+          className="relative mt-20 overflow-hidden rounded-[32px] bg-lime p-7 text-night sm:p-10"
         >
           <div
             className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-40"

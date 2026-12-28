@@ -47,7 +47,7 @@ export function Segmented<T extends string>({
             className={cx(
               'inline-flex shrink-0 items-center gap-1.5 rounded-xl font-bold transition-colors duration-200',
               size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-[13px]',
-              active ? 'bg-ink text-white shadow-soft' : 'text-ink/55 hover:bg-white/70 hover:text-ink',
+              active ? 'bg-night text-white shadow-soft' : 'text-ink/55 hover:bg-white/70 hover:text-ink',
             )}
           >
             {opt.label}

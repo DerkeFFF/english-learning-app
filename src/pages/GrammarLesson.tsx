@@ -155,7 +155,7 @@ function LessonRunner({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/grammar"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/10 bg-white px-4 text-[13px] font-bold text-ink/65 transition-colors hover:text-ink"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-ink/10 bg-surface px-4 text-[13px] font-bold text-ink/65 transition-colors hover:text-ink"
         >
           <ArrowLeft size={16} /> Все правила
         </Link>
@@ -170,7 +170,7 @@ function LessonRunner({
 
       {/* ── Теория ───────────────────────────────────────────────────────── */}
       <motion.article variants={staggerContainer} initial="hidden" animate="show" className="card mt-4 overflow-hidden">
-        <div className="relative overflow-hidden bg-ink p-6 text-white sm:p-8">
+        <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
           <div
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
             style={{ background: 'radial-gradient(circle, #6C5CE7 0%, transparent 70%)' }}
@@ -216,10 +216,10 @@ function LessonRunner({
                     className={cx(
                       'rounded-xl px-3 py-2 font-display text-[14px] font-semibold leading-none sm:text-[16px]',
                       i === 0
-                        ? 'bg-ink text-lime'
+                        ? 'bg-night text-lime'
                         : /[.!?]$/.test(token)
-                          ? 'bg-white text-ink/60'
-                          : 'bg-white text-ink shadow-soft',
+                          ? 'bg-surface text-ink/60'
+                          : 'bg-surface text-ink shadow-soft',
                     )}
                   >
                     {token}
@@ -237,7 +237,7 @@ function LessonRunner({
             <p className="eyebrow">Примеры</p>
             <ul className="mt-3 space-y-2.5">
               {rule.examples.map((ex, i) => (
-                <li key={i} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 shadow-soft sm:p-4">
+                <li key={i} className="flex items-start gap-3 rounded-2xl bg-surface p-3.5 shadow-soft sm:p-4">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-lime/50 text-[11px] font-extrabold text-ink">
                     {i + 1}
                   </span>
@@ -256,11 +256,11 @@ function LessonRunner({
             variants={fadeUp}
             className="flex items-start gap-3 rounded-3xl border border-sun/60 bg-sun/20 p-4 sm:p-5"
           >
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-sun text-ink">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-sun text-night">
               <Lightbulb size={18} />
             </span>
             <div>
-              <p className="text-[13px] font-extrabold uppercase tracking-wide text-[#6b4d00]">Запомните</p>
+              <p className="text-[13px] font-extrabold uppercase tracking-wide text-[#6b4d00] dark:text-[#FFD166]">Запомните</p>
               <p className="mt-1 text-[14px] font-medium leading-relaxed text-ink/80">{rule.tip}</p>
             </div>
           </motion.aside>
@@ -285,7 +285,7 @@ function LessonRunner({
             transition={{ duration: 0.4, ease: EASE_OUT }}
             className="card overflow-hidden"
           >
-            <div className="relative overflow-hidden bg-ink p-6 text-white sm:p-8">
+            <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
                 style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
@@ -323,7 +323,7 @@ function LessonRunner({
                     key={i}
                     className={cx(
                       'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-extrabold',
-                      ok ? 'bg-mint/12 text-[#15805a]' : 'bg-coral/12 text-[#b3442a]',
+                      ok ? 'bg-mint/12 text-[#15805a] dark:text-[#6EE7B7]' : 'bg-coral/12 text-[#b3442a] dark:text-[#FF9A80]',
                     )}
                   >
                     {ok ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
@@ -362,7 +362,7 @@ function LessonRunner({
                 <span className="text-[12.5px] font-extrabold text-ink/50">
                   Верно: {correctCount} из {answers.length}
                 </span>
-                <span className="rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-extrabold text-lime">
+                <span className="rounded-full bg-night px-3.5 py-1.5 text-[12.5px] font-extrabold text-lime">
                   {index + 1} / {total}
                 </span>
               </div>
@@ -409,8 +409,8 @@ function LessonRunner({
                         className={cx(
                           'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
                           showCorrect && 'border-mint bg-mint/10 text-ink',
-                          showWrong && 'border-rose-300 bg-rose-50 text-rose-800',
-                          !answered && 'border-ink/[0.07] bg-white text-ink hover:border-ink/25 hover:bg-cream',
+                          showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                          !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                           answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                         )}
                       >
@@ -419,7 +419,7 @@ function LessonRunner({
                             'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
                             showCorrect && 'bg-mint text-white',
                             showWrong && 'bg-rose-400 text-white',
-                            !showCorrect && !showWrong && (chosen ? 'bg-ink text-white' : 'bg-ink/[0.06] text-ink/55'),
+                            !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/55'),
                           )}
                         >
                           {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
@@ -442,7 +442,7 @@ function LessonRunner({
                         isCorrect ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
                       )}
                     >
-                      <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a]' : 'text-[#b3442a]')}>
+                      <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
                         {isCorrect ? 'Верно!' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                       </p>
                       <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/70">{exercise.explanation}</p>

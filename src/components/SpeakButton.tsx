@@ -17,9 +17,9 @@ const ICON = {
 
 const VARIANTS = {
   soft: 'bg-ink/[0.06] text-ink hover:bg-ink/[0.12]',
-  glass: 'bg-white/90 text-ink shadow-soft hover:bg-white',
-  dark: 'bg-lime text-ink hover:bg-[#d6f78a]',
-  outline: 'border border-ink/10 bg-white text-ink hover:border-ink/25',
+  glass: 'bg-white/90 text-ink shadow-soft hover:bg-surface',
+  dark: 'bg-lime text-night hover:bg-[#d6f78a]',
+  outline: 'border border-ink/10 bg-surface text-ink hover:border-ink/25',
 };
 
 export function SpeakButton({

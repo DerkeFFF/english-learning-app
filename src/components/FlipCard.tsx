@@ -58,7 +58,7 @@ export function FlipCard({
         className="preserve-3d relative h-[440px] w-full cursor-pointer outline-none sm:h-[470px]"
       >
         {/* ── Лицевая сторона ─────────────────────────────────────────── */}
-        <div className="backface-hidden absolute inset-0 flex flex-col rounded-[28px] border border-ink/[0.06] bg-white p-3 shadow-card">
+        <div className="backface-hidden absolute inset-0 flex flex-col rounded-[28px] border border-ink/[0.06] bg-surface p-3 shadow-card">
           <div className="min-h-0 flex-1">
             <WordVisual word={word} size="fill" />
           </div>
@@ -101,7 +101,7 @@ export function FlipCard({
             </p>
 
             {advanced && word.definition && (
-              <div className="mt-4 rounded-2xl bg-white p-3.5 shadow-soft">
+              <div className="mt-4 rounded-2xl bg-surface p-3.5 shadow-soft">
                 <p className="eyebrow mb-1 flex items-center gap-1.5">
                   <BookOpen size={12} /> Definition
                 </p>
@@ -141,7 +141,7 @@ export function FlipCard({
 
             {!advanced && word.tip && (
               <p className="mt-4 flex items-start gap-2 rounded-2xl bg-sun/20 p-3 text-[12.5px] font-medium leading-relaxed text-ink/75">
-                <Lightbulb size={15} className="mt-0.5 shrink-0 text-[#a37900]" />
+                <Lightbulb size={15} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#FFD166]" />
                 {word.tip}
               </p>
             )}

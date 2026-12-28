@@ -7,9 +7,11 @@ import {
   LayoutDashboard,
   Library,
   Menu,
+  Moon,
   Settings as SettingsIcon,
   SpellCheck,
   Star,
+  Sun,
   Target,
   Volume2,
   VolumeX,
@@ -35,6 +37,8 @@ interface NavItem {
   end?: boolean;
   also?: string[];
 }
+
+const MotionNavLink = motion(NavLink);
 
 const NAV_MAIN: NavItem[] = [
   { to: '/', label: 'Обзор', short: 'Обзор', icon: LayoutDashboard, end: true },
@@ -69,12 +73,12 @@ function isItemActive(item: NavItem, pathname: string): boolean {
 function Logo({ onClick, compact = false }: { onClick?: () => void; compact?: boolean }) {
   return (
     <Link to="/" onClick={onClick} className="group inline-flex items-center gap-2.5" aria-label="Fluenta — на главную">
-      <span className="grid h-9 w-9 place-items-center rounded-2xl bg-lime font-display text-lg font-bold text-ink shadow-lime transition-transform duration-200 group-hover:-rotate-6">
+      <span className="grid h-9 w-9 place-items-center rounded-2xl bg-lime font-display text-lg font-bold text-night shadow-lime transition-transform duration-200 group-hover:-rotate-6">
         F
       </span>
       <span className={cx('font-display font-semibold tracking-tight', compact ? 'text-ink' : 'text-white')}>
         <span className="text-[19px] leading-none">fluenta</span>
-        <span className={cx('mt-0.5 block text-[9px] font-sans font-bold uppercase tracking-[0.22em]', compact ? 'text-ink/40' : 'text-white/35')}>
+        <span className={cx('mt-0.5 block whitespace-nowrap text-[9px] font-sans font-bold uppercase tracking-[0.22em]', compact ? 'text-ink/40' : 'text-white/35')}>
           english studio
         </span>
       </span>
@@ -92,7 +96,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
     const active = isItemActive(item, location.pathname);
     const Icon = item.icon;
     return (
-      <NavLink
+      <MotionNavLink
         key={item.to}
         to={item.to}
         end={item.end}
@@ -101,8 +105,11 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           onNavigate?.();
         }}
         aria-current={active ? 'page' : undefined}
+        whileHover={{ scale: 1.035 }}
+        whileTap={{ scale: 0.97 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 26 }}
         className={cx(
-          'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-bold transition-colors duration-200',
+          'group relative flex origin-left items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-bold transition-colors duration-200',
           active ? 'bg-white/[0.09] text-white' : 'text-white/55 hover:bg-white/[0.05] hover:text-white',
         )}
       >
@@ -114,7 +121,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         )}
         <Icon size={18} className={active ? 'text-lime' : 'text-white/45 group-hover:text-white/80'} />
         {item.label}
-      </NavLink>
+      </MotionNavLink>
     );
   };
 
@@ -192,6 +199,8 @@ export function AppShell() {
   const lvl = levelFromXp(state.activity);
   const xpNow = todayXp(state.activity);
   const muted = state.settings.muted;
+  const systemDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = state.settings.theme === 'dark' || (state.settings.theme === 'system' && systemDark);
   const activeItem = ALL_NAV.find((item) => isItemActive(item, location.pathname));
 
   useEffect(() => {
@@ -215,7 +224,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen">
       {/* ── Десктопный сайдбар ─────────────────────────────────────────── */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden bg-ink px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden bg-night px-4 py-5 lg:flex">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20"
           style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
@@ -236,9 +245,9 @@ export function AppShell() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} aria-hidden />
+            <div className="absolute inset-0 bg-night/60 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} aria-hidden />
             <motion.aside
-              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden bg-ink px-4 py-5 shadow-lift"
+              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden bg-night px-4 py-5 shadow-lift"
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
@@ -277,7 +286,7 @@ export function AppShell() {
                   unlockAudio();
                   setDrawerOpen(true);
                 }}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-ink/10 bg-white text-ink transition-colors hover:border-ink/25 lg:hidden"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-ink/10 bg-surface text-ink transition-colors hover:border-ink/25 lg:hidden"
               >
                 <Menu size={19} />
               </button>
@@ -293,7 +302,7 @@ export function AppShell() {
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <span
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/[0.07] bg-white px-2.5 text-[12.5px] font-extrabold text-ink sm:px-3"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/[0.07] bg-surface px-2.5 text-[12.5px] font-extrabold text-ink sm:px-3"
                 title="Серия дней подряд"
               >
                 <Flame size={15} className={streak > 0 ? 'text-coral' : 'text-ink/25'} />
@@ -301,7 +310,7 @@ export function AppShell() {
                 <span className="hidden text-ink/40 sm:inline">дн.</span>
               </span>
               <span
-                className="hidden h-9 items-center gap-1.5 rounded-full border border-ink/[0.07] bg-white px-3 text-[12.5px] font-extrabold text-ink md:inline-flex"
+                className="hidden h-9 items-center gap-1.5 rounded-full border border-ink/[0.07] bg-surface px-3 text-[12.5px] font-extrabold text-ink md:inline-flex"
                 title={`Уровень ${lvl.level}: ${lvl.into} из ${lvl.need} XP до следующего. Всего ${total} XP`}
               >
                 <Star size={15} className="text-[#e0a400]" />
@@ -321,12 +330,25 @@ export function AppShell() {
                 className={cx(
                   'inline-flex h-10 items-center gap-1.5 rounded-full border px-2.5 text-[12.5px] font-extrabold transition-colors sm:px-3.5',
                   muted
-                    ? 'border-ink/10 bg-white text-ink/45 hover:text-ink'
-                    : 'border-ink bg-ink text-white hover:bg-ink-800',
+                    ? 'border-ink/10 bg-surface text-ink/45 hover:text-ink'
+                    : 'border-ink bg-night text-white hover:bg-night-800',
                 )}
               >
                 {muted ? <VolumeX size={17} /> : <Volume2 size={17} className="text-lime" />}
                 <span className="hidden sm:inline">{muted ? 'Unmute' : 'Mute'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  unlockAudio();
+                  playSound('click');
+                  setSettings({ theme: isDark ? 'light' : 'dark' });
+                }}
+                aria-label={isDark ? 'Светлая тема' : 'Тёмная тема'}
+                title={isDark ? 'Светлая тема' : 'Тёмная тема'}
+                className="grid h-10 w-10 place-items-center rounded-full border border-ink/10 bg-surface text-ink transition-colors hover:border-ink/25"
+              >
+                {isDark ? <Sun size={17} className="text-lime" /> : <Moon size={17} />}
               </button>
             </div>
           </div>
@@ -334,7 +356,7 @@ export function AppShell() {
 
         {storageError && (
           <div className="mx-auto w-full max-w-[1280px] px-4 pt-4 sm:px-6 lg:px-10">
-            <p className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
+            <p className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15 px-4 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
               {storageError}
             </p>
           </div>
@@ -386,7 +408,7 @@ export function AppShell() {
                   <span
                     className={cx(
                       'grid h-8 w-12 place-items-center rounded-xl transition-colors',
-                      active ? 'bg-lime text-ink' : 'text-ink/45',
+                      active ? 'bg-lime text-night' : 'text-ink/45',
                     )}
                   >
                     <Icon size={18} />

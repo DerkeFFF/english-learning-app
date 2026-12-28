@@ -172,7 +172,7 @@ export function PlacementPage() {
   // ── Экран 1: инструкция ────────────────────────────────────────────────
   if (phase === 'intro') {
     return (
-      <div className="relative min-h-screen overflow-hidden bg-ink text-white">
+      <div className="relative min-h-screen overflow-hidden bg-night text-white">
         <div
           className="pointer-events-none absolute -left-32 -top-32 h-[440px] w-[440px] rounded-full opacity-30"
           style={{ background: 'radial-gradient(circle, rgba(201,242,107,0.55) 0%, transparent 65%)' }}
@@ -229,7 +229,7 @@ export function PlacementPage() {
                     variants={fadeUp}
                     className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-4"
                   >
-                    <span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime text-ink">
+                    <span className="grid h-10 w-10 place-items-center rounded-2xl bg-lime text-night">
                       <Icon size={19} />
                     </span>
                     <h3 className="mt-3.5 font-display text-[15px] font-semibold">{b.label}</h3>
@@ -259,7 +259,7 @@ export function PlacementPage() {
             </motion.div>
 
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" variant="lime" onClick={startTest} iconRight={<ArrowRight size={18} />}>
+              <Button size="xl" variant="lime" accent onClick={startTest} iconRight={<ArrowRight size={18} />}>
                 Начать тест
               </Button>
               <Button
@@ -289,7 +289,7 @@ export function PlacementPage() {
             {/* Герой */}
             <motion.section
               variants={fadeUp}
-              className="relative overflow-hidden rounded-[32px] bg-ink p-6 text-white shadow-lift sm:p-9"
+              className="relative overflow-hidden rounded-[32px] bg-night p-6 text-white shadow-lift sm:p-9"
             >
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
@@ -491,7 +491,7 @@ export function PlacementPage() {
               stop();
               navigate(exitTarget);
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3.5 text-[12.5px] font-bold text-ink/60 transition-colors hover:text-ink"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-surface px-3.5 text-[12.5px] font-bold text-ink/60 transition-colors hover:text-ink"
           >
             <X size={15} /> Выйти
           </button>
@@ -531,7 +531,7 @@ export function PlacementPage() {
               className="card p-5 sm:p-7"
             >
               {isListening && (
-                <div className="mb-5 rounded-3xl bg-ink p-5 text-white sm:p-6">
+                <div className="mb-5 rounded-3xl bg-night p-5 text-white sm:p-6">
                   <div className="flex flex-col items-center gap-4 text-center">
                     <button
                       type="button"
@@ -540,9 +540,9 @@ export function PlacementPage() {
                         speak(question.audioText ?? question.question);
                       }}
                       disabled={!supported}
-                      className="group inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-[14px] font-extrabold text-ink shadow-lime transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="group inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-[14px] font-extrabold text-night shadow-lime transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <span className="relative grid h-9 w-9 place-items-center rounded-full bg-ink text-lime">
+                      <span className="relative grid h-9 w-9 place-items-center rounded-full bg-night text-lime">
                         <Volume2 size={18} />
                       </span>
                       Прослушать фразу
@@ -594,8 +594,8 @@ export function PlacementPage() {
                       className={cx(
                         'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14.5px] font-semibold leading-snug transition-colors duration-200',
                         showCorrect && 'border-mint bg-mint/10 text-ink',
-                        showWrong && 'border-rose-300 bg-rose-50 text-rose-800',
-                        !pending && 'border-ink/[0.07] bg-white text-ink hover:border-ink/25 hover:bg-cream',
+                        showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                        !pending && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                         pending && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                       )}
                     >
@@ -604,7 +604,7 @@ export function PlacementPage() {
                           'grid h-8 w-8 shrink-0 place-items-center rounded-xl text-[12.5px] font-extrabold',
                           showCorrect && 'bg-mint text-white',
                           showWrong && 'bg-rose-400 text-white',
-                          !showCorrect && !showWrong && (chosen ? 'bg-ink text-white' : 'bg-ink/[0.06] text-ink/55'),
+                          !showCorrect && !showWrong && (chosen ? 'bg-night text-white' : 'bg-ink/[0.06] text-ink/55'),
                         )}
                       >
                         {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
@@ -628,7 +628,7 @@ export function PlacementPage() {
                       isCorrectAnswer ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
                     )}
                   >
-                    <p className={cx('text-[13.5px] font-extrabold', isCorrectAnswer ? 'text-[#15805a]' : 'text-[#b3442a]')}>
+                    <p className={cx('text-[13.5px] font-extrabold', isCorrectAnswer ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
                       {isCorrectAnswer ? 'Верно! Идём дальше.' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                     </p>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">{question.explanation}</p>

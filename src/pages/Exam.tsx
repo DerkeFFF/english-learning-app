@@ -99,7 +99,7 @@ export function ExamPage() {
                   active ? 'border-ink/20 ring-2 ring-lime' : 'hover:border-ink/15',
                 )}
               >
-                <span className={cx('grid h-9 w-9 place-items-center rounded-xl', active ? 'bg-ink text-lime' : 'bg-ink/[0.06] text-ink/60')}>
+                <span className={cx('grid h-9 w-9 place-items-center rounded-xl', active ? 'bg-night text-lime' : 'bg-ink/[0.06] text-ink/60')}>
                   <t.icon size={17} />
                 </span>
                 <span className="font-display text-[19px] font-semibold leading-none text-ink">{c.value}</span>
@@ -111,7 +111,7 @@ export function ExamPage() {
 
         <motion.div variants={fadeUp} className="card flex flex-col justify-between gap-4 p-5">
           <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-coral/15 text-[#c94d30]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-coral/15 text-[#c94d30] dark:text-[#FF9A80]">
               <GraduationCap size={19} />
             </span>
             <div className="space-y-2.5">

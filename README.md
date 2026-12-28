@@ -2,7 +2,9 @@
 
 Статическое одностраничное приложение (SPA) для самостоятельного изучения английского: от A1–A2 до B2–C1 и подготовки к IELTS Academic и TOEFL iBT. Работает полностью в браузере: без регистрации, без сервера, без API-ключей.
 
-**Демо:** `https://<username>.github.io/english-learning-app/`
+**🌐 Открыть сайт: [derkefff.github.io/english-learning-app](https://derkefff.github.io/english-learning-app/)**
+
+[![Deploy](https://github.com/DerkeFFF/english-learning-app/actions/workflows/deploy.yml/badge.svg)](https://github.com/DerkeFFF/english-learning-app/actions/workflows/deploy.yml)
 
 ## Возможности
 
@@ -16,6 +18,7 @@
 - **Дашборд** — серия дней, цель дня, опыт и уровень, активность за неделю.
 - **Звук и анимации** — мягкие UI-звуки на Web Audio API (включаются после первого действия пользователя, выключаются кнопкой Mute), анимации Framer Motion только через `transform` и `opacity`.
 - **Резервная копия** — экспорт и импорт всех данных в JSON, сброс.
+- **Тёмная тема** — графитовые поверхности, полуночно-синие панели и светло-голубые акценты. Переключается кнопкой в шапке или в настройках (тёмная / светлая / системная).
 
 ## Честно о контенте
 

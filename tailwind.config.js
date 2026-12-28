@@ -1,34 +1,38 @@
 /** @type {import('tailwindcss').Config} */
+// Цвета-токены читаются из CSS-переменных (см. src/index.css): класс `dark` на <html> переключает палитру.
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        ink: {
-          DEFAULT: '#15161C',
-          800: '#1D1F28',
-          700: '#282B37',
-          600: '#3A3E4D',
+        ink: token('ink'),
+        night: {
+          DEFAULT: token('night'),
+          800: token('night-800'),
         },
-        paper: '#F5F2EB',
-        cream: '#FCFAF6',
-        lime: '#C9F26B',
-        violet: '#6C5CE7',
+        paper: token('paper'),
+        cream: token('cream'),
+        surface: token('surface'),
+        lime: token('lime'),
+        violet: token('violet'),
         coral: '#FF7A59',
         sky: '#3B9EFF',
         mint: '#2BC48A',
         sun: '#FFC857',
-        muted: '#74716A',
       },
       fontFamily: {
         sans: ['Manrope', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['Unbounded', 'Manrope', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 10px 40px -18px rgba(21, 22, 28, 0.22)',
-        card: '0 1px 0 0 rgba(21,22,28,0.04), 0 18px 45px -28px rgba(21,22,28,0.28)',
-        lift: '0 24px 60px -24px rgba(21, 22, 28, 0.35)',
-        lime: '0 12px 30px -12px rgba(160, 214, 54, 0.65)',
+        soft: '0 10px 40px -18px rgba(0, 0, 0, 0.22)',
+        card: '0 1px 0 0 rgba(255,255,255,0.03), 0 18px 45px -28px rgba(0,0,0,0.28)',
+        lift: '0 24px 60px -24px rgba(0, 0, 0, 0.35)',
+        lime: '0 12px 30px -12px rgb(var(--lime) / 0.65)',
+        accent: '0 0 0 1px rgb(var(--lime) / 0.55), 0 14px 34px -16px rgb(var(--lime) / 0.55)',
       },
       borderRadius: {
         '4xl': '2rem',

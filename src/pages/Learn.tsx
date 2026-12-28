@@ -95,7 +95,7 @@ export function LearnPage() {
         variants={fadeUp}
         initial="hidden"
         animate="show"
-        className="relative mb-7 overflow-hidden rounded-[30px] bg-ink p-5 text-white shadow-card sm:p-7"
+        className="relative mb-7 overflow-hidden rounded-[30px] bg-night p-5 text-white shadow-card sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
@@ -104,7 +104,7 @@ export function LearnPage() {
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-lime text-night">
               <Sparkles size={22} />
             </span>
             <div>
@@ -136,7 +136,7 @@ export function LearnPage() {
           </div>
           <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col">
             {hasSmart ? (
-              <Button variant="lime" size="lg" onClick={() => navigate('/study')} icon={<Play size={17} />}>
+              <Button variant="lime" size="xl" accent onClick={() => navigate('/study')} icon={<Play size={18} />}>
                 Начать занятие
               </Button>
             ) : (
@@ -175,7 +175,7 @@ export function LearnPage() {
                 aria-pressed={active}
                 className={cx(
                   'flex min-w-[190px] shrink-0 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition-colors duration-200',
-                  active ? 'border-ink bg-ink text-white' : 'border-transparent bg-white text-ink hover:border-ink/15',
+                  active ? 'border-ink bg-night text-white' : 'border-transparent bg-surface text-ink hover:border-ink/15',
                 )}
               >
                 <span
@@ -197,7 +197,7 @@ export function LearnPage() {
                   <span
                     className={cx(
                       'ml-auto hidden shrink-0 rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wide sm:inline',
-                      active ? 'bg-lime text-ink' : 'bg-lime/50 text-ink',
+                      active ? 'bg-lime text-night' : 'bg-lime/50 text-night',
                     )}
                   >
                     Вам
@@ -250,7 +250,7 @@ export function LearnPage() {
             <button
               type="button"
               onClick={() => navigate(`/grammar?stage=${stageId}`)}
-              className="mt-3 flex w-full items-center justify-between gap-2 rounded-xl bg-white px-3 py-2.5 text-left text-[12.5px] font-extrabold text-ink shadow-soft transition-colors hover:bg-cream"
+              className="mt-3 flex w-full items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2.5 text-left text-[12.5px] font-extrabold text-ink shadow-soft transition-colors hover:bg-cream"
             >
               <span className="inline-flex items-center gap-2">
                 <SpellCheck size={15} className="text-violet" />
@@ -335,7 +335,7 @@ export function LearnPage() {
                   <span className="text-ink/50">
                     {counts.learned} / {counts.total} {plural(counts.total, 'слово', 'слова', 'слов')}
                   </span>
-                  <span className={complete ? 'text-[#15805a]' : 'text-ink/55'}>{counts.percent}%</span>
+                  <span className={complete ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-ink/55'}>{counts.percent}%</span>
                 </div>
                 <ProgressBar
                   value={counts.percent}
@@ -345,7 +345,7 @@ export function LearnPage() {
               </div>
 
               {locked && !complete && (
-                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-sun/20 px-3 py-2.5 text-[12px] font-semibold leading-snug text-[#6b4d00]">
+                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-sun/20 px-3 py-2.5 text-[12px] font-semibold leading-snug text-[#6b4d00] dark:text-[#FFD166]">
                   <Lock size={14} className="mt-0.5 shrink-0" />
                   <span>
                     Рекомендуем после {mod.unlockPercent}% этапа (сейчас {stageProg.percent}%). Можно открыть и раньше —
@@ -452,7 +452,7 @@ export function LearnPage() {
 function WordRow({ word, card, now }: { word: Word; card: SrsCard | undefined; now: number }) {
   const status = wordStatus(card, now);
   return (
-    <li className="flex items-center gap-3 rounded-2xl bg-white p-2.5 pr-3 shadow-soft">
+    <li className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 pr-3 shadow-soft">
       <WordVisual word={word} size="xs" className="shrink-0" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">

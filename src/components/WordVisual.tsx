@@ -154,7 +154,7 @@ export function WordVisual({
       )}
 
       {showImage && resolved.credit && size !== 'xs' && (
-        <span className="pointer-events-none absolute bottom-2 left-2 max-w-[75%] truncate rounded-full bg-ink/55 px-2 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-sm">
+        <span className="pointer-events-none absolute bottom-2 left-2 max-w-[75%] truncate rounded-full bg-night/55 px-2 py-0.5 text-[10px] font-semibold text-white/90 backdrop-blur-sm">
           {resolved.credit}
         </span>
       )}
@@ -168,8 +168,8 @@ export function WordVisual({
           className={cx(
             'absolute right-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold shadow-soft backdrop-blur-sm transition-colors',
             resolved.source === 'openverse'
-              ? 'bg-ink/70 text-white hover:bg-ink/85'
-              : 'bg-white/90 text-ink hover:bg-white',
+              ? 'bg-night/70 text-white hover:bg-night/85'
+              : 'bg-white/90 text-ink hover:bg-surface',
           )}
         >
           {searching ? <Loader2 size={12} className="animate-spin" /> : <Search size={12} />}
@@ -180,7 +180,7 @@ export function WordVisual({
       {note && (
         <span
           role="status"
-          className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-xl bg-ink/85 px-2.5 py-1.5 text-center text-[11px] font-bold text-white shadow-soft"
+          className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-xl bg-night/85 px-2.5 py-1.5 text-center text-[11px] font-bold text-white shadow-soft"
         >
           {note}
         </span>

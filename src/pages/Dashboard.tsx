@@ -46,11 +46,11 @@ import { cx, plural, todayKey } from '../lib/utils';
 import { effectiveStreak, useProgress } from '../store/ProgressContext';
 
 const QUICK_ACTIONS = [
-  { to: '/learn', label: 'Карточки и модули', note: 'SM-2 повторения', icon: Layers, tone: 'bg-lime text-ink' },
+  { to: '/learn', label: 'Карточки и модули', note: 'SM-2 повторения', icon: Layers, tone: 'bg-lime text-night' },
   { to: '/games', label: 'Мини-игры', note: '3 режима', icon: Gamepad2, tone: 'bg-violet text-white' },
   { to: '/grammar', label: 'Грамматика', note: 'Правила и упражнения', icon: SpellCheck, tone: 'bg-sky text-white' },
   { to: '/exam', label: 'IELTS / TOEFL', note: 'AWL · Reading · Writing', icon: GraduationCap, tone: 'bg-coral text-white' },
-  { to: '/vocabulary', label: 'Словарь', note: 'Поиск и свои слова', icon: Library, tone: 'bg-sun text-ink' },
+  { to: '/vocabulary', label: 'Словарь', note: 'Поиск и свои слова', icon: Library, tone: 'bg-sun text-night' },
   { to: '/plan', label: 'Мой план', note: 'Нагрузка и цель', icon: Target, tone: 'bg-mint text-white' },
 ];
 
@@ -111,10 +111,11 @@ export function DashboardPage() {
         }
         actions={
           <Button
-            size="lg"
+            size="xl"
             variant="primary"
+            accent
             onClick={() => navigate('/study')}
-            icon={goal.complete ? <Play size={17} /> : <BookOpen size={17} />}
+            icon={goal.complete ? <Play size={18} /> : <BookOpen size={18} />}
             iconRight={<ArrowRight size={17} />}
           >
             {goal.complete ? 'Позаниматься ещё' : 'Продолжить учёбу'}
@@ -127,7 +128,7 @@ export function DashboardPage() {
         <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">
           <motion.section
             variants={fadeUp}
-            className="relative overflow-hidden rounded-[32px] bg-ink p-6 text-white shadow-card sm:p-8"
+            className="relative overflow-hidden rounded-[32px] bg-night p-6 text-white shadow-card sm:p-8"
           >
             <div
               className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-25"
@@ -139,7 +140,7 @@ export function DashboardPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">Цель на сегодня</p>
                   {goal.complete && (
-                    <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-ink">
+                    <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-night">
                       Выполнено 🎉
                     </span>
                   )}
@@ -165,10 +166,9 @@ export function DashboardPage() {
                     {
                       icon: RotateCcw,
                       label: 'Повторения',
-                      value:
-                        goal.reviewComplete && goal.reviewDone < goal.reviewTarget
-                          ? `всё повторено${goal.reviewDue === 0 ? ' (на сегодня)' : ''}`
-                          : `${Math.min(goal.reviewDone, goal.reviewTarget)} / ${goal.reviewTarget}`,
+                      value: goal.reviewComplete
+                        ? 'готово'
+                        : `${Math.min(goal.reviewDone, goal.reviewTarget)} / ${goal.reviewTarget}`,
                       pct: Math.min(100, (goal.reviewDone / goal.reviewTarget) * 100),
                       tone: 'violet' as const,
                       done: goal.reviewComplete,
@@ -204,9 +204,10 @@ export function DashboardPage() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Button
                     variant="lime"
-                    size="md"
+                    size="xl"
+                    accent
                     onClick={() => navigate('/study')}
-                    iconRight={<ArrowRight size={16} />}
+                    iconRight={<ArrowRight size={18} />}
                   >
                     {canStudy ? 'Продолжить занятие' : 'Повторить сверх плана'}
                   </Button>
@@ -282,7 +283,7 @@ export function DashboardPage() {
             },
             {
               icon: Star,
-              tone: 'bg-sun/25 text-[#b07f00]',
+              tone: 'bg-sun/25 text-[#b07f00] dark:text-[#FFD166]',
               value: `Lv ${lvl.level}`,
               unit: `${xpToday > 0 ? `+${xpToday} XP` : `${total} XP`}`,
               label: 'Уровень и опыт',
@@ -299,7 +300,7 @@ export function DashboardPage() {
             },
             {
               icon: SpellCheck,
-              tone: 'bg-mint/15 text-[#15805a]',
+              tone: 'bg-mint/15 text-[#15805a] dark:text-[#6EE7B7]',
               value: `${rulesDone}`,
               unit: `из ${GRAMMAR_RULES.length}`,
               label: 'Правил освоено',
@@ -368,7 +369,7 @@ export function DashboardPage() {
                         day.isToday
                           ? 'bg-lime'
                           : day.studied
-                            ? 'bg-ink'
+                            ? 'bg-night'
                             : 'bg-ink/[0.08]',
                       )}
                       title={`${day.short}: ${day.xp} XP`}
@@ -439,10 +440,10 @@ export function DashboardPage() {
 
             {placement && (
               <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-bold text-ink/55">
-                <span className="rounded-full bg-mint/12 px-2.5 py-1 text-[#15805a]">
+                <span className="rounded-full bg-mint/12 px-2.5 py-1 text-[#15805a] dark:text-[#6EE7B7]">
                   Сильно: {SKILL_SHORT[placement.strongest]}
                 </span>
-                <span className="rounded-full bg-coral/12 px-2.5 py-1 text-[#b3442a]">
+                <span className="rounded-full bg-coral/12 px-2.5 py-1 text-[#b3442a] dark:text-[#FF9A80]">
                   Расти: {SKILL_SHORT[placement.weakest]}
                 </span>
               </div>
@@ -488,7 +489,7 @@ export function DashboardPage() {
               initial="hidden"
               whileInView="show"
               viewport={viewportOnce}
-              className="relative overflow-hidden rounded-[28px] bg-ink p-6 text-white shadow-card"
+              className="relative overflow-hidden rounded-[28px] bg-night p-6 text-white shadow-card"
             >
               <div
                 className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full opacity-25"

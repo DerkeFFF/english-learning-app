@@ -165,9 +165,9 @@ export function VocabularyPage() {
       {/* ── Сводка ──────────────────────────────────────────────────────── */}
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: 'Всего в словаре', value: counts.total, icon: BookOpen, tone: 'bg-ink text-lime' },
-          { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-mint/15 text-[#15805a]' },
-          { label: 'В изучении', value: counts.learning, icon: Layers, tone: 'bg-sun/25 text-[#8a6200]' },
+          { label: 'Всего в словаре', value: counts.total, icon: BookOpen, tone: 'bg-night text-lime' },
+          { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-mint/15 text-[#15805a] dark:text-[#6EE7B7]' },
+          { label: 'В изучении', value: counts.learning, icon: Layers, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#FFD166]' },
           { label: 'Ещё не начато', value: counts.fresh, icon: Sparkles, tone: 'bg-violet/12 text-violet' },
         ].map((s) => {
           const Icon = s.icon;
@@ -178,7 +178,7 @@ export function VocabularyPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-display text-[22px] font-semibold leading-none text-ink">{s.value}</p>
-                <p className="mt-1 truncate text-[11.5px] font-bold text-ink/45">{s.label}</p>
+                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/45">{s.label}</p>
               </div>
             </motion.div>
           );
@@ -412,7 +412,7 @@ function WordDetail({
             {word.examples[0] && <SpeakButton text={word.examples[0].en} label="Пример" variant="soft" size="md" />}
           </div>
 
-          <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-white p-3.5 shadow-soft">
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-surface p-3.5 shadow-soft">
             <CalendarClock size={17} className="mt-0.5 shrink-0 text-ink/40" />
             <div className="min-w-0 text-[12.5px] leading-relaxed text-ink/65">
               <p className="font-extrabold text-ink">{cardStatusText(card, now)}</p>
@@ -429,7 +429,7 @@ function WordDetail({
       </div>
 
       {advanced && word.definition && (
-        <section className="mt-5 rounded-2xl bg-white p-4 shadow-soft">
+        <section className="mt-5 rounded-2xl bg-surface p-4 shadow-soft">
           <p className="eyebrow">Definition</p>
           <p className="mt-1.5 text-[14px] font-medium leading-relaxed text-ink/80">{word.definition}</p>
         </section>
@@ -439,7 +439,7 @@ function WordDetail({
         <p className="eyebrow mb-2.5">Примеры</p>
         <ul className="space-y-2.5">
           {word.examples.map((ex, i) => (
-            <li key={i} className="flex items-start gap-3 rounded-2xl bg-white p-3.5 shadow-soft">
+            <li key={i} className="flex items-start gap-3 rounded-2xl bg-surface p-3.5 shadow-soft">
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-bold leading-snug text-ink">{ex.en}</p>
                 <p className="mt-1 text-[12.5px] leading-snug text-ink/50">{ex.ru}</p>
@@ -468,7 +468,7 @@ function WordDetail({
           <p className="eyebrow mb-2">Коллокации</p>
           <div className="flex flex-wrap gap-1.5">
             {word.collocations.map((c) => (
-              <span key={c} className="rounded-full bg-white px-3 py-1.5 text-[12.5px] font-bold text-ink/70 shadow-soft">
+              <span key={c} className="rounded-full bg-surface px-3 py-1.5 text-[12.5px] font-bold text-ink/70 shadow-soft">
                 {c}
               </span>
             ))}
@@ -478,13 +478,13 @@ function WordDetail({
 
       {word.tip && (
         <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-sun/20 p-4 text-[13px] font-medium leading-relaxed text-ink/75">
-          <Sparkles size={16} className="mt-0.5 shrink-0 text-[#a37900]" />
+          <Sparkles size={16} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#FFD166]" />
           {word.tip}
         </p>
       )}
 
       {/* Своя картинка */}
-      <section className="mt-6 rounded-3xl border border-ink/[0.07] bg-white p-4 shadow-soft sm:p-5">
+      <section className="mt-6 rounded-3xl border border-ink/[0.07] bg-surface p-4 shadow-soft sm:p-5">
         <div className="flex items-center gap-2">
           <ImagePlus size={17} className="text-ink/50" />
           <h3 className="text-[14px] font-extrabold text-ink">Своё изображение для карточки</h3>
@@ -521,7 +521,7 @@ function WordDetail({
           </div>
         </div>
         {saved && (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#15805a]">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#15805a] dark:text-[#6EE7B7]">
             <CheckCircle2 size={14} /> Ссылка сохранена — карточка обновилась
           </p>
         )}
@@ -533,9 +533,9 @@ function WordDetail({
       </section>
 
       {isCustom && (
-        <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-rose-200 bg-rose-50/70 p-4">
+        <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15/70 p-4">
           <div>
-            <p className="text-[13.5px] font-extrabold text-rose-800">Это ваше слово</p>
+            <p className="text-[13.5px] font-extrabold text-rose-800 dark:text-rose-300">Это ваше слово</p>
             <p className="mt-0.5 text-[12.5px] font-medium text-rose-700/70">
               Удаление уберёт слово из словаря, игр и сессий вместе с его прогрессом.
             </p>
@@ -712,7 +712,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
       </label>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-[13px] font-bold text-rose-700">
+        <p role="alert" className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15 px-4 py-3 text-[13px] font-bold text-rose-700 dark:text-rose-300">
           {error}
         </p>
       )}

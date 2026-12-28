@@ -111,7 +111,10 @@ export interface StudyPlan {
 export type VoiceProfileId = 'us-female' | 'us-male' | 'uk-female' | 'uk-male';
 export type SpeechRate = 0.6 | 0.8 | 1 | 1.25;
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 export interface AppSettings {
+  theme: ThemeMode;
   activeProfile: VoiceProfileId;
   voiceURI: string | null;
   rate: SpeechRate;

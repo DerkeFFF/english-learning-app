@@ -44,14 +44,14 @@ export function ExamReading() {
                 aria-pressed={active}
                 className={cx(
                   'flex w-[230px] shrink-0 flex-col rounded-2xl border-2 p-3.5 text-left transition-colors duration-200 sm:w-[250px]',
-                  active ? 'border-ink bg-ink text-white' : 'border-transparent bg-white text-ink hover:border-ink/15',
+                  active ? 'border-ink bg-night text-white' : 'border-transparent bg-surface text-ink hover:border-ink/15',
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={cx(
                       'rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide',
-                      active ? 'bg-lime text-ink' : 'bg-coral/15 text-[#b3442a]',
+                      active ? 'bg-lime text-night' : 'bg-coral/15 text-[#b3442a] dark:text-[#FF9A80]',
                     )}
                   >
                     {p.exam}
@@ -237,9 +237,9 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                     'mx-0.5 inline-flex min-w-[92px] max-w-full items-center justify-center gap-1 rounded-xl border-2 px-2.5 py-0.5 align-baseline text-[14.5px] font-extrabold leading-snug transition-colors duration-150',
                     !value && isActive && 'border-violet bg-violet/[0.07] text-violet',
                     !value && !isActive && 'border-dashed border-ink/25 bg-paper text-ink/35 hover:border-ink/45',
-                    value && !checked && 'border-ink bg-ink text-lime',
-                    value && checked && res?.correct && 'border-mint bg-mint/15 text-[#11684a]',
-                    value && checked && !res?.correct && 'border-rose-300 bg-rose-50 text-rose-700 line-through decoration-rose-400/60',
+                    value && !checked && 'border-ink bg-night text-lime',
+                    value && checked && res?.correct && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#6EE7B7]',
+                    value && checked && !res?.correct && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through decoration-rose-400/60',
                   )}
                 >
                   {value ? (
@@ -333,7 +333,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                     'rounded-xl border-2 px-3 py-2 text-[13px] font-extrabold leading-none transition-colors',
                     used
                       ? 'border-ink/[0.06] bg-paper text-ink/30'
-                      : 'border-ink/10 bg-white text-ink shadow-soft hover:border-ink/35',
+                      : 'border-ink/10 bg-surface text-ink shadow-soft hover:border-ink/35',
                     checked && 'cursor-default',
                   )}
                 >
@@ -376,7 +376,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                     checked
                       ? res?.correct
                         ? 'bg-mint/[0.09]'
-                        : 'bg-rose-50'
+                        : 'bg-rose-50 dark:bg-rose-500/15'
                       : activeBlank === i
                         ? 'bg-violet/[0.08]'
                         : 'bg-paper',
@@ -389,7 +389,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                         ? res?.correct
                           ? 'bg-mint text-white'
                           : 'bg-rose-400 text-white'
-                        : 'bg-ink text-lime',
+                        : 'bg-night text-lime',
                     )}
                   >
                     {i + 1}
@@ -402,8 +402,8 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                           <>Верно: {b.answer}</>
                         ) : (
                           <>
-                            Ваш ответ: <span className="text-rose-600 line-through">{res?.given}</span> · Верно:{' '}
-                            <span className="text-[#11684a]">{b.answer}</span>
+                            Ваш ответ: <span className="text-rose-600 dark:text-rose-300 line-through">{res?.given}</span> · Верно:{' '}
+                            <span className="text-[#11684a] dark:text-[#6EE7B7]">{b.answer}</span>
                           </>
                         )}
                       </span>

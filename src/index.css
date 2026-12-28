@@ -2,7 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Палитра светлой темы (по умолчанию). Тёмная — класс `dark` на <html>. */
 @layer base {
+  :root {
+    color-scheme: light;
+    --ink: 21 22 28;
+    --night: 21 22 28;
+    --night-800: 29 31 40;
+    --paper: 245 242 235;
+    --cream: 252 250 246;
+    --surface: 255 255 255;
+    --lime: 201 242 107;
+    --violet: 108 92 231;
+    --glow-a: 201 242 107;
+    --glow-a-alpha: 0.22;
+    --glow-b: 108 92 231;
+    --glow-b-alpha: 0.08;
+    --dot: 21 22 28;
+    --dot-alpha: 0.045;
+  }
+
+  /* Graphite / dark silver с акцентами глубокого полуночного синего и светло-голубого. */
+  :root.dark {
+    color-scheme: dark;
+    --ink: 226 231 240;
+    --night: 14 24 46;
+    --night-800: 24 38 70;
+    --paper: 16 18 24;
+    --cream: 23 26 34;
+    --surface: 28 32 42;
+    --lime: 125 190 255;
+    --violet: 139 124 255;
+    --glow-a: 125 190 255;
+    --glow-a-alpha: 0.12;
+    --glow-b: 30 58 138;
+    --glow-b-alpha: 0.38;
+    --dot: 226 231 240;
+    --dot-alpha: 0.035;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
@@ -11,22 +49,23 @@
   body {
     @apply bg-paper font-sans text-ink antialiased;
     background-image:
-      radial-gradient(rgba(21, 22, 28, 0.045) 1px, transparent 1px),
-      radial-gradient(1200px 600px at 85% -10%, rgba(201, 242, 107, 0.22), transparent 60%),
-      radial-gradient(900px 500px at 0% 100%, rgba(108, 92, 231, 0.08), transparent 60%);
+      radial-gradient(rgb(var(--dot) / var(--dot-alpha)) 1px, transparent 1px),
+      radial-gradient(1200px 600px at 85% -10%, rgb(var(--glow-a) / var(--glow-a-alpha)), transparent 60%),
+      radial-gradient(900px 500px at 0% 100%, rgb(var(--glow-b) / var(--glow-b-alpha)), transparent 60%);
     background-size: 22px 22px, auto, auto;
     background-attachment: fixed;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 
   ::selection {
-    background: #c9f26b;
-    color: #15161c;
+    background: rgb(var(--lime));
+    color: rgb(var(--night));
   }
 
   :focus-visible {
-    outline: 2px solid #6c5ce7;
+    outline: 2px solid rgb(var(--lime));
     outline-offset: 2px;
   }
 
@@ -39,7 +78,7 @@
   }
 
   input[type='range'] {
-    accent-color: #15161c;
+    accent-color: rgb(var(--lime));
   }
 
   .fluenta-range {
@@ -55,40 +94,40 @@
     width: 22px;
     height: 22px;
     border-radius: 999px;
-    background: #c9f26b;
-    border: 3px solid #15161c;
-    box-shadow: 0 4px 12px rgba(21, 22, 28, 0.2);
+    background: rgb(var(--lime));
+    border: 3px solid rgb(var(--night));
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
   .fluenta-range::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 999px;
-    background: #c9f26b;
-    border: 3px solid #15161c;
+    background: rgb(var(--lime));
+    border: 3px solid rgb(var(--night));
   }
 
   /* Тонкий скроллбар для десктопа */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(21, 22, 28, 0.22) transparent;
+    scrollbar-color: rgb(var(--ink) / 0.22) transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   *::-webkit-scrollbar-thumb {
-    background: rgba(21, 22, 28, 0.2);
+    background: rgb(var(--ink) / 0.2);
     border-radius: 999px;
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-3xl border border-ink/[0.06] bg-white shadow-card;
+    @apply rounded-3xl border border-ink/[0.06] bg-surface shadow-card;
   }
 
   .field {
-    @apply w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink/40 focus:ring-4 focus:ring-lime/40;
+    @apply w-full rounded-2xl border border-ink/10 bg-surface px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-ink/40 focus:ring-4 focus:ring-lime/40;
   }
 
   .chip {
@@ -130,13 +169,14 @@
   }
 }
 
+/* Плавающие элементы двигаются только по вертикали: без наклона и «кривизны». */
 @keyframes floaty {
   0%,
   100% {
-    transform: translateY(0) rotate(-2deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px) rotate(2deg);
+    transform: translateY(-6px);
   }
 }
 

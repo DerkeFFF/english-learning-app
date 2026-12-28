@@ -290,7 +290,7 @@ function GameRound({
     return (
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mx-auto max-w-2xl">
         <motion.div variants={fadeUp} className="card overflow-hidden">
-          <div className="relative overflow-hidden bg-ink p-6 text-white sm:p-8">
+          <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, #C9F22B 0%, transparent 70%)' }}
@@ -320,7 +320,7 @@ function GameRound({
                 <p className="eyebrow mb-3">Стоит повторить</p>
                 <ul className="space-y-2">
                   {wrongWords.map((w, i) => (
-                    <li key={`${w.id}-${i}`} className="flex items-center gap-3 rounded-2xl bg-white p-2.5 pr-3 shadow-soft">
+                    <li key={`${w.id}-${i}`} className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 pr-3 shadow-soft">
                       <WordVisual word={w} size="xs" className="shrink-0" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[14px] font-extrabold text-ink">{w.word}</p>
@@ -337,7 +337,7 @@ function GameRound({
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-mint text-white">
                   <Trophy size={19} />
                 </span>
-                <p className="text-[13.5px] font-bold leading-snug text-[#11684a]">
+                <p className="text-[13.5px] font-bold leading-snug text-[#11684a] dark:text-[#6EE7B7]">
                   Ни одной ошибки за раунд — все слова в полном порядке. Попробуйте другой режим или ускорьте темп!
                 </p>
               </div>
@@ -370,7 +370,7 @@ function GameRound({
         <button
           type="button"
           onClick={onExit}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-3.5 text-[12.5px] font-bold text-ink/60 transition-colors hover:text-ink"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-surface px-3.5 text-[12.5px] font-bold text-ink/60 transition-colors hover:text-ink"
         >
           <X size={15} /> Выйти
         </button>
@@ -423,8 +423,8 @@ function GameRound({
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14px] font-bold leading-snug transition-colors',
                       showCorrect && 'border-mint bg-mint/10 text-ink',
-                      showWrong && 'border-rose-300 bg-rose-50 text-rose-800',
-                      !answered && 'border-ink/[0.07] bg-white text-ink hover:border-ink/25 hover:bg-cream',
+                      showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                      !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                       answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                     )}
                   >
@@ -487,9 +487,9 @@ function GameRound({
                     key={pos}
                     className={cx(
                       'grid h-11 w-9 place-items-center rounded-xl border-2 font-display text-[18px] font-semibold transition-colors sm:h-13 sm:w-11 sm:text-[21px]',
-                      char && letterStatus === 'correct' && 'border-mint bg-mint/15 text-[#11684a]',
-                      char && letterStatus === 'wrong' && 'border-rose-300 bg-rose-50 text-rose-600',
-                      char && letterStatus === 'idle' && 'border-ink bg-white text-ink shadow-soft',
+                      char && letterStatus === 'correct' && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#6EE7B7]',
+                      char && letterStatus === 'wrong' && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300',
+                      char && letterStatus === 'idle' && 'border-ink bg-surface text-ink shadow-soft',
                       isHintSlot && 'border-dashed border-violet/50 bg-violet/[0.05] text-violet/60',
                       !char && !isHintSlot && 'border-ink/[0.12] bg-white/50 text-transparent',
                     )}
@@ -501,7 +501,7 @@ function GameRound({
             </div>
 
             {letterStatus === 'wrong' && (
-              <p className="mt-3 text-center text-[12.5px] font-extrabold text-rose-600" role="status">
+              <p className="mt-3 text-center text-[12.5px] font-extrabold text-rose-600 dark:text-rose-300" role="status">
                 Не то слово — буквы сброшены, попробуйте ещё раз.
               </p>
             )}
@@ -523,7 +523,7 @@ function GameRound({
                       'grid h-12 w-11 place-items-center rounded-2xl border-2 font-display text-[20px] font-semibold transition-colors sm:h-13 sm:w-12',
                       used
                         ? 'border-transparent bg-ink/[0.05] text-ink/20'
-                        : 'border-ink/10 bg-white text-ink shadow-soft hover:border-ink/30',
+                        : 'border-ink/10 bg-surface text-ink shadow-soft hover:border-ink/30',
                     )}
                     aria-label={`Буква ${ch}`}
                   >
@@ -565,7 +565,7 @@ function GameRound({
             <h2 className="text-center font-display text-[20px] font-semibold leading-snug text-ink sm:text-[23px]">
               Какое слово вы услышали?
             </h2>
-            <div className="mt-5 rounded-3xl bg-ink p-5 text-white sm:p-6">
+            <div className="mt-5 rounded-3xl bg-night p-5 text-white sm:p-6">
               <div className="flex flex-col items-center gap-3.5 text-center">
                 <button
                   type="button"
@@ -573,9 +573,9 @@ function GameRound({
                     playSound('click');
                     speak(choiceQ.word.word);
                   }}
-                  className="group inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-[14px] font-extrabold text-ink shadow-lime transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-lime px-5 py-3 text-[14px] font-extrabold text-night shadow-lime transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
                 >
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-lime">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-night text-lime">
                     <Volume2 size={18} />
                   </span>
                   Прослушать слово
@@ -619,8 +619,8 @@ function GameRound({
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-extrabold leading-snug transition-colors',
                       showCorrect && 'border-mint bg-mint/10 text-ink',
-                      showWrong && 'border-rose-300 bg-rose-50 text-rose-800',
-                      !answered && 'border-ink/[0.07] bg-white text-ink hover:border-ink/25 hover:bg-cream',
+                      showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                      !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                       answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                     )}
                   >
@@ -682,7 +682,7 @@ function AnswerFeedback({
       >
         <WordVisual word={word} size="xs" className="shrink-0" />
         <div className="min-w-0 flex-1">
-          <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a]' : 'text-[#b3442a]')}>
+          <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
             {isCorrect ? 'Верно!' : 'Не угадали. Правильный ответ:'}{' '}
             <span className="text-ink">{word.word}</span>
             <span className="font-bold text-ink/50"> — {word.translation}</span>
@@ -730,7 +730,7 @@ export function GamesPage() {
             <button
               type="button"
               onClick={() => setMode(null)}
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/10 bg-white px-4 text-[13px] font-bold text-ink/65 transition-colors hover:text-ink"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/10 bg-surface px-4 text-[13px] font-bold text-ink/65 transition-colors hover:text-ink"
             >
               <ArrowLeft size={16} /> Все игры
             </button>
@@ -777,9 +777,9 @@ export function GamesPage() {
       {/* ── Общая статистика ─────────────────────────────────────────────── */}
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-6 grid grid-cols-3 gap-3">
         {[
-          { label: 'Раундов сыграно', value: sessions, icon: Gamepad2, tone: 'bg-ink text-lime' },
+          { label: 'Раундов сыграно', value: sessions, icon: Gamepad2, tone: 'bg-night text-lime' },
           { label: 'Точность ответов', value: `${accuracy}%`, icon: Target, tone: 'bg-lime/50 text-ink' },
-          { label: 'Верных ответов', value: correct, icon: Trophy, tone: 'bg-sun/30 text-[#8a6200]' },
+          { label: 'Верных ответов', value: correct, icon: Trophy, tone: 'bg-sun/30 text-[#8a6200] dark:text-[#FFD166]' },
         ].map((s) => {
           const Icon = s.icon;
           return (
@@ -789,7 +789,7 @@ export function GamesPage() {
               </span>
               <div className="min-w-0">
                 <p className="font-display text-[22px] font-semibold leading-none text-ink">{s.value}</p>
-                <p className="mt-1 truncate text-[11.5px] font-bold text-ink/45">{s.label}</p>
+                <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/45">{s.label}</p>
               </div>
             </motion.div>
           );

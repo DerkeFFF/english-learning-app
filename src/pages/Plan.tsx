@@ -182,7 +182,7 @@ export function PlanPage() {
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr] xl:items-start">
         <div className="space-y-5">
           {/* ── Оценка ────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="relative overflow-hidden rounded-[30px] bg-ink p-6 text-white shadow-card sm:p-8">
+          <motion.section variants={fadeUp} className="relative overflow-hidden rounded-[30px] bg-night p-6 text-white shadow-card sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
               style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
@@ -276,7 +276,7 @@ export function PlanPage() {
                     }}
                     className={cx(
                       'h-11 rounded-2xl text-[14px] font-extrabold transition-colors',
-                      draft.daysPerWeek === d ? 'bg-ink text-lime' : 'bg-paper text-ink/60 hover:bg-ink/[0.07] hover:text-ink',
+                      draft.daysPerWeek === d ? 'bg-night text-lime' : 'bg-paper text-ink/60 hover:bg-ink/[0.07] hover:text-ink',
                     )}
                   >
                     {d}
@@ -308,7 +308,7 @@ export function PlanPage() {
                       }}
                       className={cx(
                         'rounded-2xl border-2 px-3 py-3 text-left transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40',
-                        active ? 'border-ink bg-ink text-white' : 'border-transparent bg-paper text-ink hover:border-ink/15',
+                        active ? 'border-ink bg-night text-white' : 'border-transparent bg-paper text-ink hover:border-ink/15',
                       )}
                     >
                       <span className="font-display text-[20px] font-semibold leading-none">{lv}</span>
@@ -455,10 +455,10 @@ export function PlanPage() {
                     aria-pressed={m.done}
                     className={cx(
                       'flex w-full items-start gap-3 rounded-2xl border px-3.5 py-3 text-left transition-colors',
-                      m.done ? 'border-mint/30 bg-mint/[0.07]' : 'border-ink/[0.07] bg-white hover:border-ink/20',
+                      m.done ? 'border-mint/30 bg-mint/[0.07]' : 'border-ink/[0.07] bg-surface hover:border-ink/20',
                     )}
                   >
-                    <span className={cx('mt-0.5 shrink-0', m.done ? 'text-[#15805a]' : 'text-ink/30')}>
+                    <span className={cx('mt-0.5 shrink-0', m.done ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-ink/30')}>
                       {m.done ? <CheckCircle2 size={18} /> : <Circle size={18} />}
                     </span>
                     <span
@@ -517,7 +517,7 @@ function SliderField({
         <label className="text-[13.5px] font-extrabold text-ink" htmlFor={`slider-${label}`}>
           {label}
         </label>
-        <span className="rounded-full bg-ink px-3 py-1 text-[13px] font-extrabold text-lime">{value}</span>
+        <span className="rounded-full bg-night px-3 py-1 text-[13px] font-extrabold text-lime">{value}</span>
       </div>
       <input
         id={`slider-${label}`}
@@ -528,7 +528,7 @@ function SliderField({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="fluenta-range mt-3.5 w-full"
-        style={{ background: `linear-gradient(to right, #15161C ${pct}%, rgba(21,22,28,0.1) ${pct}%)` }}
+        style={{ background: `linear-gradient(to right, rgb(var(--lime)) ${pct}%, rgb(var(--ink) / 0.12) ${pct}%)` }}
       />
       <p className="mt-2 text-[12px] font-semibold text-ink/45">{hint}</p>
     </div>

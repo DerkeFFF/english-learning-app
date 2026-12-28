@@ -128,10 +128,10 @@ export function formatInterval(days: number): string {
 }
 
 export const GRADE_META: Record<SrsGrade, { label: string; hint: string; className: string }> = {
-  again: { label: 'Снова', hint: 'через 10 минут', className: 'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100' },
-  hard: { label: 'Трудно', hint: 'небольшой шаг', className: 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100' },
-  good: { label: 'Хорошо', hint: 'по плану SM-2', className: 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' },
-  easy: { label: 'Легко', hint: 'уверенное знание', className: 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100' },
+  again: { label: 'Снова', hint: 'через 10 минут', className: 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:bg-rose-500/15' },
+  hard: { label: 'Трудно', hint: 'небольшой шаг', className: 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-200 hover:bg-amber-100 dark:bg-amber-500/15' },
+  good: { label: 'Хорошо', hint: 'по плану SM-2', className: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-500/15' },
+  easy: { label: 'Легко', hint: 'уверенное знание', className: 'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200 hover:bg-sky-100 dark:bg-sky-500/15' },
 };
 
 /** Прогноз интервала для кнопок оценки без изменения состояния. */

@@ -53,7 +53,7 @@ export function Modal({
           transition={{ duration: 0.2 }}
         >
           <div
-            className="absolute inset-0 bg-ink/55 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-night/55 backdrop-blur-[3px]"
             onClick={() => {
               playSound('click');
               onClose();
