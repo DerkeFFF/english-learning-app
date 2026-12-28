@@ -42,7 +42,7 @@ export function resolveImage(
 }
 
 const ILLUSTRATION_PALETTES = [
-  ['#DDF6A4', '#BDEB6B', '#15161C'],
+  ['#DDF6A4', '#BDEB6B', 'rgb(var(--night))'],
   ['#FFE0D4', '#FFB39E', '#5A2418'],
   ['#DCEBFF', '#A9CDFF', '#172C4F'],
   ['#E9E2FF', '#C4B5FD', '#2E2368'],

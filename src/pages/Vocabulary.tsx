@@ -166,8 +166,8 @@ export function VocabularyPage() {
       <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: 'Всего в словаре', value: counts.total, icon: BookOpen, tone: 'bg-night text-lime' },
-          { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-mint/15 text-[#15805a] dark:text-[#6EE7B7]' },
-          { label: 'В изучении', value: counts.learning, icon: Layers, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#FFD166]' },
+          { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-mint/15 text-[#15805a] dark:text-[#A9C9DE]' },
+          { label: 'В изучении', value: counts.learning, icon: Layers, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#D5DEEE]' },
           { label: 'Ещё не начато', value: counts.fresh, icon: Sparkles, tone: 'bg-violet/12 text-violet' },
         ].map((s) => {
           const Icon = s.icon;
@@ -478,7 +478,7 @@ function WordDetail({
 
       {word.tip && (
         <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-sun/20 p-4 text-[13px] font-medium leading-relaxed text-ink/75">
-          <Sparkles size={16} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#FFD166]" />
+          <Sparkles size={16} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#D5DEEE]" />
           {word.tip}
         </p>
       )}
@@ -521,7 +521,7 @@ function WordDetail({
           </div>
         </div>
         {saved && (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#15805a] dark:text-[#6EE7B7]">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#15805a] dark:text-[#A9C9DE]">
             <CheckCircle2 size={14} /> Ссылка сохранена — карточка обновилась
           </p>
         )}
@@ -533,7 +533,7 @@ function WordDetail({
       </section>
 
       {isCustom && (
-        <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15/70 p-4">
+        <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10/70 p-4">
           <div>
             <p className="text-[13.5px] font-extrabold text-rose-800 dark:text-rose-300">Это ваше слово</p>
             <p className="mt-0.5 text-[12.5px] font-medium text-rose-700/70">
@@ -712,7 +712,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
       </label>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15 px-4 py-3 text-[13px] font-bold text-rose-700 dark:text-rose-300">
+        <p role="alert" className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-[13px] font-bold text-rose-700 dark:text-rose-300">
           {error}
         </p>
       )}

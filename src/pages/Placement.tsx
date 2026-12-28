@@ -293,7 +293,7 @@ export function PlacementPage() {
             >
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
-                style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
+                style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
                 aria-hidden
               />
               <div className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_0.75fr]">
@@ -333,7 +333,7 @@ export function PlacementPage() {
                     value={result.score}
                     size={164}
                     stroke={12}
-                    color="#C9F26B"
+                    color="rgb(var(--lime))"
                     track="rgba(255,255,255,0.12)"
                   >
                     <span className="font-display text-[34px] font-semibold leading-none text-white">{result.score}%</span>
@@ -594,7 +594,7 @@ export function PlacementPage() {
                       className={cx(
                         'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14.5px] font-semibold leading-snug transition-colors duration-200',
                         showCorrect && 'border-mint bg-mint/10 text-ink',
-                        showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                        showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300',
                         !pending && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                         pending && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                       )}
@@ -628,7 +628,7 @@ export function PlacementPage() {
                       isCorrectAnswer ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
                     )}
                   >
-                    <p className={cx('text-[13.5px] font-extrabold', isCorrectAnswer ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
+                    <p className={cx('text-[13.5px] font-extrabold', isCorrectAnswer ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
                       {isCorrectAnswer ? 'Верно! Идём дальше.' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                     </p>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">{question.explanation}</p>

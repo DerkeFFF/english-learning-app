@@ -51,7 +51,7 @@ export function ExamReading() {
                   <span
                     className={cx(
                       'rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide',
-                      active ? 'bg-lime text-night' : 'bg-coral/15 text-[#b3442a] dark:text-[#FF9A80]',
+                      active ? 'bg-lime text-night' : 'bg-coral/15 text-[#b3442a] dark:text-[#C7D2E6]',
                     )}
                   >
                     {p.exam}
@@ -238,8 +238,8 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                     !value && isActive && 'border-violet bg-violet/[0.07] text-violet',
                     !value && !isActive && 'border-dashed border-ink/25 bg-paper text-ink/35 hover:border-ink/45',
                     value && !checked && 'border-ink bg-night text-lime',
-                    value && checked && res?.correct && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#6EE7B7]',
-                    value && checked && !res?.correct && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 line-through decoration-rose-400/60',
+                    value && checked && res?.correct && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#A9C9DE]',
+                    value && checked && !res?.correct && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 line-through decoration-rose-400/60',
                   )}
                 >
                   {value ? (
@@ -376,7 +376,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                     checked
                       ? res?.correct
                         ? 'bg-mint/[0.09]'
-                        : 'bg-rose-50 dark:bg-rose-500/15'
+                        : 'bg-rose-50 dark:bg-rose-500/10'
                       : activeBlank === i
                         ? 'bg-violet/[0.08]'
                         : 'bg-paper',
@@ -403,7 +403,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                         ) : (
                           <>
                             Ваш ответ: <span className="text-rose-600 dark:text-rose-300 line-through">{res?.given}</span> · Верно:{' '}
-                            <span className="text-[#11684a] dark:text-[#6EE7B7]">{b.answer}</span>
+                            <span className="text-[#11684a] dark:text-[#A9C9DE]">{b.answer}</span>
                           </>
                         )}
                       </span>

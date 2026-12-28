@@ -307,7 +307,7 @@ function GameRound({
                   <b className="text-lime">+{xp} XP</b>. Ошибки — это карта того, что стоит повторить.
                 </p>
               </div>
-              <RingProgress value={percent} size={132} stroke={11} color="#C9F26B" track="rgba(255,255,255,0.12)">
+              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
                 <span className="font-display text-[30px] font-semibold leading-none text-white">{percent}%</span>
                 <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/45">точность</span>
               </RingProgress>
@@ -337,7 +337,7 @@ function GameRound({
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-mint text-white">
                   <Trophy size={19} />
                 </span>
-                <p className="text-[13.5px] font-bold leading-snug text-[#11684a] dark:text-[#6EE7B7]">
+                <p className="text-[13.5px] font-bold leading-snug text-[#11684a] dark:text-[#A9C9DE]">
                   Ни одной ошибки за раунд — все слова в полном порядке. Попробуйте другой режим или ускорьте темп!
                 </p>
               </div>
@@ -423,7 +423,7 @@ function GameRound({
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14px] font-bold leading-snug transition-colors',
                       showCorrect && 'border-mint bg-mint/10 text-ink',
-                      showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                      showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300',
                       !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                       answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                     )}
@@ -487,8 +487,8 @@ function GameRound({
                     key={pos}
                     className={cx(
                       'grid h-11 w-9 place-items-center rounded-xl border-2 font-display text-[18px] font-semibold transition-colors sm:h-13 sm:w-11 sm:text-[21px]',
-                      char && letterStatus === 'correct' && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#6EE7B7]',
-                      char && letterStatus === 'wrong' && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300',
+                      char && letterStatus === 'correct' && 'border-mint bg-mint/15 text-[#11684a] dark:text-[#A9C9DE]',
+                      char && letterStatus === 'wrong' && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-300',
                       char && letterStatus === 'idle' && 'border-ink bg-surface text-ink shadow-soft',
                       isHintSlot && 'border-dashed border-violet/50 bg-violet/[0.05] text-violet/60',
                       !char && !isHintSlot && 'border-ink/[0.12] bg-white/50 text-transparent',
@@ -619,7 +619,7 @@ function GameRound({
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-extrabold leading-snug transition-colors',
                       showCorrect && 'border-mint bg-mint/10 text-ink',
-                      showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                      showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300',
                       !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                       answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                     )}
@@ -682,7 +682,7 @@ function AnswerFeedback({
       >
         <WordVisual word={word} size="xs" className="shrink-0" />
         <div className="min-w-0 flex-1">
-          <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
+          <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
             {isCorrect ? 'Верно!' : 'Не угадали. Правильный ответ:'}{' '}
             <span className="text-ink">{word.word}</span>
             <span className="font-bold text-ink/50"> — {word.translation}</span>
@@ -779,7 +779,7 @@ export function GamesPage() {
         {[
           { label: 'Раундов сыграно', value: sessions, icon: Gamepad2, tone: 'bg-night text-lime' },
           { label: 'Точность ответов', value: `${accuracy}%`, icon: Target, tone: 'bg-lime/50 text-ink' },
-          { label: 'Верных ответов', value: correct, icon: Trophy, tone: 'bg-sun/30 text-[#8a6200] dark:text-[#FFD166]' },
+          { label: 'Верных ответов', value: correct, icon: Trophy, tone: 'bg-sun/30 text-[#8a6200] dark:text-[#D5DEEE]' },
         ].map((s) => {
           const Icon = s.icon;
           return (

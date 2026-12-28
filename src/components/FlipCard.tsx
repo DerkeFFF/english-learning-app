@@ -141,7 +141,7 @@ export function FlipCard({
 
             {!advanced && word.tip && (
               <p className="mt-4 flex items-start gap-2 rounded-2xl bg-sun/20 p-3 text-[12.5px] font-medium leading-relaxed text-ink/75">
-                <Lightbulb size={15} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#FFD166]" />
+                <Lightbulb size={15} className="mt-0.5 shrink-0 text-[#a37900] dark:text-[#D5DEEE]" />
                 {word.tip}
               </p>
             )}

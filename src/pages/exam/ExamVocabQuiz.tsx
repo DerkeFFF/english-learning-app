@@ -108,7 +108,7 @@ export function ExamVocabQuiz() {
           <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
-              style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
@@ -123,7 +123,7 @@ export function ExamVocabQuiz() {
                   <b className="text-white">{Math.max(best, percent)}%</b>.
                 </p>
               </div>
-              <RingProgress value={percent} size={132} stroke={11} color="#C9F26B" track="rgba(255,255,255,0.12)">
+              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
                 <span className="font-display text-[30px] font-semibold leading-none text-white">{percent}%</span>
                 <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/45">результат</span>
               </RingProgress>
@@ -136,7 +136,7 @@ export function ExamVocabQuiz() {
                   <span
                     className={cx(
                       'grid h-8 w-8 shrink-0 place-items-center rounded-xl',
-                      answers[i] ? 'bg-mint/15 text-[#15805a] dark:text-[#6EE7B7]' : 'bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300',
+                      answers[i] ? 'bg-mint/15 text-[#15805a] dark:text-[#A9C9DE]' : 'bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-300',
                     )}
                   >
                     {answers[i] ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
@@ -226,7 +226,7 @@ export function ExamVocabQuiz() {
                   className={cx(
                     'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14.5px] font-bold leading-snug transition-colors duration-200',
                     showCorrect && 'border-mint bg-mint/10 text-ink',
-                    showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/15 text-rose-800 dark:text-rose-300',
+                    showWrong && 'border-rose-300 bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300',
                     !answered && 'border-ink/[0.07] bg-surface text-ink hover:border-ink/25 hover:bg-cream',
                     answered && !showCorrect && !showWrong && 'border-ink/[0.05] bg-white/60 text-ink/40',
                   )}
@@ -259,7 +259,7 @@ export function ExamVocabQuiz() {
                   isCorrect ? 'border-mint/40 bg-mint/[0.08]' : 'border-coral/40 bg-coral/[0.08]',
                 )}
               >
-                <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-[#b3442a] dark:text-[#FF9A80]')}>
+                <p className={cx('text-[13.5px] font-extrabold', isCorrect ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-[#b3442a] dark:text-[#C7D2E6]')}>
                   {isCorrect ? 'Верно!' : `Правильный перевод: ${q.translation}`}
                 </p>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">

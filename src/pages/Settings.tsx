@@ -295,7 +295,7 @@ export function SettingsPage() {
             {settings.ttsProvider !== 'browser' && (
               <div className="mt-5 space-y-4 rounded-3xl bg-paper p-4 sm:p-5">
                 <div className="flex items-start gap-2.5 text-[12.5px] font-semibold leading-relaxed text-ink/60">
-                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#15805a] dark:text-[#6EE7B7]" />
+                  <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#15805a] dark:text-[#A9C9DE]" />
                   Поля хранятся в localStorage вашего браузера. Не публикуйте резервную копию с ключами.
                 </div>
 
@@ -402,7 +402,7 @@ export function SettingsPage() {
                 role="status"
                 className={cx(
                   'mt-3 flex items-start gap-2 rounded-2xl px-3.5 py-3 text-[12.5px] font-bold leading-snug',
-                  importMsg.ok ? 'bg-mint/10 text-[#15805a] dark:text-[#6EE7B7]' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300',
+                  importMsg.ok ? 'bg-mint/10 text-[#15805a] dark:text-[#A9C9DE]' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300',
                 )}
               >
                 {importMsg.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0" /> : <AlertTriangle size={15} className="mt-0.5 shrink-0" />}
@@ -411,7 +411,7 @@ export function SettingsPage() {
             )}
           </motion.section>
 
-          <motion.section variants={fadeUp} className="rounded-[26px] border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15/60 p-5 sm:p-6">
+          <motion.section variants={fadeUp} className="rounded-[26px] border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10/60 p-5 sm:p-6">
             <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300">
               <Trash2 size={16} />
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Опасная зона</p>

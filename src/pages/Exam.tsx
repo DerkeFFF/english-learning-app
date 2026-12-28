@@ -111,7 +111,7 @@ export function ExamPage() {
 
         <motion.div variants={fadeUp} className="card flex flex-col justify-between gap-4 p-5">
           <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-coral/15 text-[#c94d30] dark:text-[#FF9A80]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-coral/15 text-[#c94d30] dark:text-[#C7D2E6]">
               <GraduationCap size={19} />
             </span>
             <div className="space-y-2.5">

@@ -99,7 +99,7 @@ export function LearnPage() {
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, #6C5CE7 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -335,7 +335,7 @@ export function LearnPage() {
                   <span className="text-ink/50">
                     {counts.learned} / {counts.total} {plural(counts.total, 'слово', 'слова', 'слов')}
                   </span>
-                  <span className={complete ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-ink/55'}>{counts.percent}%</span>
+                  <span className={complete ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-ink/55'}>{counts.percent}%</span>
                 </div>
                 <ProgressBar
                   value={counts.percent}
@@ -345,7 +345,7 @@ export function LearnPage() {
               </div>
 
               {locked && !complete && (
-                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-sun/20 px-3 py-2.5 text-[12px] font-semibold leading-snug text-[#6b4d00] dark:text-[#FFD166]">
+                <div className="mt-3 flex items-start gap-2 rounded-2xl bg-sun/20 px-3 py-2.5 text-[12px] font-semibold leading-snug text-[#6b4d00] dark:text-[#D5DEEE]">
                   <Lock size={14} className="mt-0.5 shrink-0" />
                   <span>
                     Рекомендуем после {mod.unlockPercent}% этапа (сейчас {stageProg.percent}%). Можно открыть и раньше —

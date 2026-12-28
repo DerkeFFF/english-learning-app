@@ -94,7 +94,7 @@ export function GrammarPage() {
           { label: 'Правил освоено', value: `${stats.completed} / ${stats.total}`, icon: BookOpenCheck, tone: 'bg-night text-lime' },
           { label: 'Общий прогресс', value: `${stats.percent}%`, icon: Target, tone: 'bg-lime/50 text-ink' },
           { label: 'Точность лучших попыток', value: stats.attempted ? `${stats.accuracy}%` : '—', icon: Sparkles, tone: 'bg-violet/12 text-violet' },
-          { label: 'Упражнений в базе', value: `${stats.totalExercises}`, icon: SpellCheck, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#FFD166]' },
+          { label: 'Упражнений в базе', value: `${stats.totalExercises}`, icon: SpellCheck, tone: 'bg-sun/25 text-[#8a6200] dark:text-[#D5DEEE]' },
         ].map((s) => {
           const Icon = s.icon;
           return (
@@ -120,7 +120,7 @@ export function GrammarPage() {
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -287,11 +287,11 @@ function RuleCard({ rule, progress }: { rule: GrammarRule; progress: { completed
             </Badge>
           </div>
           {completed ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-mint/12 px-2.5 py-1 text-[11px] font-extrabold text-[#15805a] dark:text-[#6EE7B7]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-mint/12 px-2.5 py-1 text-[11px] font-extrabold text-[#15805a] dark:text-[#A9C9DE]">
               <CheckCircle2 size={12} /> Освоено
             </span>
           ) : attempted ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sun/25 px-2.5 py-1 text-[11px] font-extrabold text-[#8a6200] dark:text-[#FFD166]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sun/25 px-2.5 py-1 text-[11px] font-extrabold text-[#8a6200] dark:text-[#D5DEEE]">
               <Circle size={12} /> В процессе
             </span>
           ) : (

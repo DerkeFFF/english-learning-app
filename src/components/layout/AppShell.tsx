@@ -146,7 +146,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="mt-5 rounded-3xl border border-white/[0.06] bg-white/[0.05] p-4">
         <div className="flex items-center gap-3.5">
-          <RingProgress value={goal.percent} size={62} stroke={6} color="#C9F26B" track="rgba(255,255,255,0.12)">
+          <RingProgress value={goal.percent} size={62} stroke={6} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
             <span className="font-display text-[15px] font-semibold text-white">{goal.percent}%</span>
           </RingProgress>
           <div className="min-w-0">
@@ -227,7 +227,7 @@ export function AppShell() {
       <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden bg-night px-4 py-5 lg:flex">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
           aria-hidden
         />
         <div className="relative flex h-full min-h-0 flex-col">
@@ -356,7 +356,7 @@ export function AppShell() {
 
         {storageError && (
           <div className="mx-auto w-full max-w-[1280px] px-4 pt-4 sm:px-6 lg:px-10">
-            <p className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/15 px-4 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
+            <p className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-700 dark:text-rose-300">
               {storageError}
             </p>
           </div>

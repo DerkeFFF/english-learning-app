@@ -6,12 +6,12 @@ export type BadgeTone = 'lime' | 'violet' | 'coral' | 'sky' | 'mint' | 'sun' | '
 const TONES: Record<BadgeTone, string> = {
   lime: 'bg-lime/35 text-ink',
   violet: 'bg-violet/12 text-violet',
-  coral: 'bg-coral/14 text-[#c94d30] dark:text-[#FF9A80]',
+  coral: 'bg-coral/14 text-[#c94d30] dark:text-[#C7D2E6]',
   sky: 'bg-sky/12 text-[#1a76cf] dark:text-[#7DBEFF]',
-  mint: 'bg-mint/14 text-[#15805a] dark:text-[#6EE7B7]',
-  sun: 'bg-sun/30 text-[#7a5600] dark:text-[#FFD166]',
+  mint: 'bg-mint/14 text-[#15805a] dark:text-[#A9C9DE]',
+  sun: 'bg-sun/30 text-[#7a5600] dark:text-[#D5DEEE]',
   neutral: 'bg-ink/[0.06] text-ink/65',
-  danger: 'bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300',
+  danger: 'bg-rose-100 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300',
   dark: 'bg-night text-white',
   outline: 'border border-ink/15 text-ink/65',
 };

@@ -14,10 +14,10 @@ export const LEVEL_META: Record<
   CEFR,
   { title: string; words: string; exam: string; color: string }
 > = {
-  A1: { title: 'Новичок', words: '≈ 500 базовых слов', exam: '—', color: '#2BC48A' },
-  A2: { title: 'Базовый', words: '≈ 1 000–1 500 слов', exam: '—', color: '#3B9EFF' },
-  B1: { title: 'Средний', words: '≈ 2 000–2 500 слов', exam: 'IELTS 4.5–5.5 · TOEFL 42–71', color: '#6C5CE7' },
-  B2: { title: 'Выше среднего', words: '≈ 3 500–4 000 слов', exam: 'IELTS 5.5–6.5 · TOEFL 72–94', color: '#FF7A59' },
+  A1: { title: 'Новичок', words: '≈ 500 базовых слов', exam: '—', color: 'rgb(var(--mint))' },
+  A2: { title: 'Базовый', words: '≈ 1 000–1 500 слов', exam: '—', color: 'rgb(var(--sky))' },
+  B1: { title: 'Средний', words: '≈ 2 000–2 500 слов', exam: 'IELTS 4.5–5.5 · TOEFL 42–71', color: 'rgb(var(--violet))' },
+  B2: { title: 'Выше среднего', words: '≈ 3 500–4 000 слов', exam: 'IELTS 5.5–6.5 · TOEFL 72–94', color: 'rgb(var(--coral))' },
   C1: { title: 'Продвинутый', words: '≈ 6 000–8 000 слов', exam: 'IELTS 7.0–8.0 · TOEFL 95–120', color: '#B7DC4D' },
 };
 

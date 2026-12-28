@@ -132,7 +132,7 @@ export function DashboardPage() {
           >
             <div
               className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-25"
-              style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
@@ -225,7 +225,7 @@ export function DashboardPage() {
               </div>
 
               <div className="flex shrink-0 items-center justify-center lg:pr-2">
-                <RingProgress value={goal.percent} size={156} stroke={12} color="#C9F26B" track="rgba(255,255,255,0.12)">
+                <RingProgress value={goal.percent} size={156} stroke={12} color="rgb(var(--lime))" track="rgba(255,255,255,0.12)">
                   <span className="font-display text-[34px] font-semibold leading-none text-white">{goal.percent}%</span>
                   <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/45">
                     дня
@@ -283,7 +283,7 @@ export function DashboardPage() {
             },
             {
               icon: Star,
-              tone: 'bg-sun/25 text-[#b07f00] dark:text-[#FFD166]',
+              tone: 'bg-sun/25 text-[#b07f00] dark:text-[#D5DEEE]',
               value: `Lv ${lvl.level}`,
               unit: `${xpToday > 0 ? `+${xpToday} XP` : `${total} XP`}`,
               label: 'Уровень и опыт',
@@ -300,7 +300,7 @@ export function DashboardPage() {
             },
             {
               icon: SpellCheck,
-              tone: 'bg-mint/15 text-[#15805a] dark:text-[#6EE7B7]',
+              tone: 'bg-mint/15 text-[#15805a] dark:text-[#A9C9DE]',
               value: `${rulesDone}`,
               unit: `из ${GRAMMAR_RULES.length}`,
               label: 'Правил освоено',
@@ -440,10 +440,10 @@ export function DashboardPage() {
 
             {placement && (
               <div className="mt-4 flex flex-wrap gap-2 text-[12px] font-bold text-ink/55">
-                <span className="rounded-full bg-mint/12 px-2.5 py-1 text-[#15805a] dark:text-[#6EE7B7]">
+                <span className="rounded-full bg-mint/12 px-2.5 py-1 text-[#15805a] dark:text-[#A9C9DE]">
                   Сильно: {SKILL_SHORT[placement.strongest]}
                 </span>
-                <span className="rounded-full bg-coral/12 px-2.5 py-1 text-[#b3442a] dark:text-[#FF9A80]">
+                <span className="rounded-full bg-coral/12 px-2.5 py-1 text-[#b3442a] dark:text-[#C7D2E6]">
                   Расти: {SKILL_SHORT[placement.weakest]}
                 </span>
               </div>
@@ -493,7 +493,7 @@ export function DashboardPage() {
             >
               <div
                 className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full opacity-25"
-                style={{ background: 'radial-gradient(circle, #6C5CE7 0%, transparent 70%)' }}
+                style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
                 aria-hidden
               />
               <div className="relative flex h-full flex-col">

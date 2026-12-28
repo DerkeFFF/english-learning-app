@@ -13,7 +13,7 @@ const VARIANTS: Record<Variant, string> = {
   ghost: 'bg-transparent text-ink hover:bg-ink/[0.05]',
   soft: 'bg-ink/[0.05] text-ink hover:bg-ink/[0.09]',
   violet: 'bg-violet text-white hover:bg-[#5b4bd8] shadow-soft',
-  danger: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:bg-rose-500/15',
+  danger: 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-100 dark:bg-rose-500/10',
   white: 'bg-surface text-ink hover:bg-white/90 shadow-soft',
 };
 

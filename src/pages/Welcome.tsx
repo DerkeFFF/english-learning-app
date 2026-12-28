@@ -108,14 +108,6 @@ export function WelcomePage() {
         style={{ background: 'radial-gradient(circle, rgba(108,92,231,0.75) 0%, transparent 65%)' }}
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
-        }}
-        aria-hidden
-      />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 pt-6 sm:px-8 lg:pt-8">
         {/* ── Шапка ──────────────────────────────────────────────────────── */}
@@ -196,7 +188,7 @@ export function WelcomePage() {
           <div className="relative mx-auto h-[420px] w-full max-w-[440px] sm:h-[450px]" aria-hidden>
             <div
               className="absolute inset-8 rounded-full opacity-30 blur-3xl"
-              style={{ background: 'radial-gradient(circle, #6C5CE7 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--violet)) 0%, transparent 70%)' }}
             />
             <motion.div
               className="absolute left-0 top-6 w-[230px] rounded-[28px] border border-white/10 bg-cream p-3 text-ink shadow-lift sm:w-[250px]"

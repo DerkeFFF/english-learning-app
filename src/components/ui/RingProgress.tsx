@@ -6,7 +6,7 @@ export function RingProgress({
   value,
   size = 120,
   stroke = 10,
-  color = '#C9F26B',
+  color = 'rgb(var(--lime))',
   track = 'rgba(255,255,255,0.14)',
   children,
   className,
@@ -35,13 +35,13 @@ export function RingProgress({
       aria-label={`Прогресс ${Math.round(p)}%`}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke={track} strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" style={{ stroke: track }} strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={color}
+          style={{ stroke: color }}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={`${dash} ${circumference - dash}`}

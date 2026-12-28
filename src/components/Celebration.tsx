@@ -3,7 +3,7 @@ import { PartyPopper } from 'lucide-react';
 import { useMemo } from 'react';
 import { playSound } from '../lib/sound';
 
-const COLORS = ['#C9F26B', '#6C5CE7', '#FF7A59', '#3B9EFF', '#2BC48A', '#FFC857', '#15161C', '#FFFFFF'];
+const COLORS = ['rgb(var(--lime))', 'rgb(var(--violet))', 'rgb(var(--coral))', 'rgb(var(--sky))', 'rgb(var(--mint))', 'rgb(var(--sun))', 'rgb(var(--night))', '#FFFFFF'];
 
 interface Piece {
   id: number;

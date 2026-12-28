@@ -185,7 +185,7 @@ export function PlanPage() {
           <motion.section variants={fadeUp} className="relative overflow-hidden rounded-[30px] bg-night p-6 text-white shadow-card sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
-              style={{ background: 'radial-gradient(circle, #C9F26B 0%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgb(var(--lime)) 0%, transparent 70%)' }}
               aria-hidden
             />
             <div className="relative">
@@ -458,7 +458,7 @@ export function PlanPage() {
                       m.done ? 'border-mint/30 bg-mint/[0.07]' : 'border-ink/[0.07] bg-surface hover:border-ink/20',
                     )}
                   >
-                    <span className={cx('mt-0.5 shrink-0', m.done ? 'text-[#15805a] dark:text-[#6EE7B7]' : 'text-ink/30')}>
+                    <span className={cx('mt-0.5 shrink-0', m.done ? 'text-[#15805a] dark:text-[#A9C9DE]' : 'text-ink/30')}>
                       {m.done ? <CheckCircle2 size={18} /> : <Circle size={18} />}
                     </span>
                     <span
