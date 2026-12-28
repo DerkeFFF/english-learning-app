@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   BookOpen,
   CalendarClock,
@@ -22,7 +21,6 @@ import { Segmented } from '../components/ui/Segmented';
 import { WordVisual } from '../components/WordVisual';
 import { CEFR_ORDER, MODULE_MAP } from '../data/stages';
 import { getAllWords } from '../data/words';
-import { fadeUp, listItem, staggerContainer } from '../lib/motion';
 import { completeness } from '../lib/stats';
 import { cx, plural } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
@@ -163,7 +161,7 @@ export function VocabularyPage() {
       />
 
       {/* ── Сводка ──────────────────────────────────────────────────────── */}
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: 'Всего в словаре', value: counts.total, icon: BookOpen, tone: 'bg-night text-accent' },
           { label: 'Изучено', value: counts.learned, icon: CheckCircle2, tone: 'bg-silver/15 text-silver ' },
@@ -172,7 +170,7 @@ export function VocabularyPage() {
         ].map((s) => {
           const Icon = s.icon;
           return (
-            <motion.div key={s.label} variants={fadeUp} className="card flex items-center gap-3 p-4">
+            <div key={s.label} className="card flex items-center gap-3 p-4">
               <span className={cx('grid h-10 w-10 shrink-0 place-items-center rounded-2xl', s.tone)}>
                 <Icon size={18} />
               </span>
@@ -180,13 +178,13 @@ export function VocabularyPage() {
                 <p className="font-display text-[22px] font-semibold leading-none text-ink">{s.value}</p>
                 <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/60">{s.label}</p>
               </div>
-            </motion.div>
+            </div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* ── Фильтры ──────────────────────────────────────────────────────── */}
-      <motion.section variants={fadeUp} initial="hidden" animate="show" className="card mb-6 p-4 sm:p-5">
+      <section className="card mb-6 p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <label className="relative flex-1">
             <Search size={17} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/65" />
@@ -229,7 +227,7 @@ export function VocabularyPage() {
             </button>
           )}
         </div>
-      </motion.section>
+      </section>
 
       {/* ── Сетка слов ───────────────────────────────────────────────────── */}
       {visible.length === 0 ? (
@@ -264,22 +262,16 @@ export function VocabularyPage() {
           <p className="mb-3 text-[12.5px] font-bold text-ink/65">
             Показано {visible.length} из {filtered.length} {plural(filtered.length, 'слова', 'слов', 'слов')}
           </p>
-          <motion.div
-            key={`${stageFilter}-${statusFilter}-${moduleFilter ?? ''}-${query}`}
-            variants={staggerContainer}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
-          >
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {visible.map((w) => {
               const card = srs[w.id];
               const st = statusOf(card, now);
               return (
-                <motion.div key={w.id} variants={listItem}>
                   <button
+                    key={w.id}
                     type="button"
                     onClick={() => setDetailId(w.id)}
-                    className="card card-flat group flex h-full w-full flex-col p-3 text-left transition-colors duration-200 hover:border-ink/15 sm:p-3.5"
+                    className="card group flex h-full w-full flex-col p-3 text-left transition-colors duration-200 hover:border-ink/15 sm:p-3.5"
                   >
                     <WordVisual word={w} size="sm" className="h-24 sm:h-28" />
                     <div className="mt-3 flex items-start justify-between gap-2">
@@ -303,10 +295,9 @@ export function VocabularyPage() {
                       )}
                     </div>
                   </button>
-                </motion.div>
               );
             })}
-          </motion.div>
+          </div>
 
           {filtered.length > limit && (
             <div className="mt-7 flex flex-col items-center gap-2">

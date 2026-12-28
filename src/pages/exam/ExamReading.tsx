@@ -1,10 +1,8 @@
-import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Eraser, FileText, RotateCcw, Sparkles, XCircle } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { READING_PASSAGES } from '../../data/exam';
-import { fadeUp, staggerContainer } from '../../lib/motion';
 import { playSound } from '../../lib/sound';
 import { cx } from '../../lib/utils';
 import { useProgress } from '../../store/ProgressContext';
@@ -201,9 +199,9 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
   const bankWords = passage.bank;
 
   return (
-    <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
+    <div className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:items-start">
       {/* ── Текст ────────────────────────────────────────────────────────── */}
-      <motion.article variants={fadeUp} className="card overflow-hidden">
+      <article className="card overflow-hidden">
         <div className="border-b border-ink/[0.06] p-5 sm:p-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="coral">{passage.exam}</Badge>
@@ -257,10 +255,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
           </p>
 
           {checked && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+            <div
               className={cx(
                 'mt-6 rounded-3xl border p-4 sm:p-5',
                 percent >= 60 ? 'border-silver/40 bg-silver/[0.07]' : 'border-ember/40 bg-ember/[0.07]',
@@ -296,13 +291,13 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
               </div>
 
               <p className="mt-4 text-[13.5px] leading-relaxed text-ink/70">{passage.explanation}</p>
-            </motion.div>
+            </div>
           )}
         </div>
-      </motion.article>
+      </article>
 
       {/* ── Банк слов и подсказки ────────────────────────────────────────── */}
-      <motion.aside variants={fadeUp} className="space-y-4 lg:sticky lg:top-24">
+      <aside className="space-y-4 lg:sticky lg:top-24">
         <section className="card p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <p className="eyebrow">Банк слов</p>
@@ -321,13 +316,10 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
             {bankWords.map((word) => {
               const used = usedWords.has(word);
               return (
-                <motion.button
+                <button
                   key={word}
                   type="button"
                   disabled={checked}
-                  whileHover={checked ? undefined : { scale: 1.04, y: -2 }}
-                  whileTap={checked ? undefined : { scale: 0.96 }}
-                  transition={{ type: 'spring', stiffness: 420, damping: 26 }}
                   onClick={() => clickWord(word)}
                   className={cx(
                     'rounded-xl border-2 px-3 py-2 text-[13px] font-extrabold leading-none transition-colors',
@@ -338,7 +330,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                   )}
                 >
                   {word}
-                </motion.button>
+                </button>
               );
             })}
           </div>
@@ -416,7 +408,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
             })}
           </ul>
         </section>
-      </motion.aside>
-    </motion.div>
+      </aside>
+    </div>
   );
 }

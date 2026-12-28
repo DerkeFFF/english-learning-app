@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpenCheck,
@@ -20,7 +19,6 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { GRAMMAR_RULES, grammarByStage } from '../data/grammar';
 import { STAGES, STAGE_ACCENT } from '../data/stages';
-import { fadeUp, listItem, staggerContainer, viewportOnce } from '../lib/motion';
 import { cx, plural } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
 import type { GrammarRule, StageId } from '../types';
@@ -89,7 +87,7 @@ export function GrammarPage() {
       />
 
       {/* ── Сводка ───────────────────────────────────────────────────────── */}
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
         {[
           { label: 'Правил освоено', value: `${stats.completed} / ${stats.total}`, icon: BookOpenCheck, tone: 'bg-night text-accent' },
           { label: 'Общий прогресс', value: `${stats.percent}%`, icon: Target, tone: 'bg-accent/50 text-ink' },
@@ -98,7 +96,7 @@ export function GrammarPage() {
         ].map((s) => {
           const Icon = s.icon;
           return (
-            <motion.div key={s.label} variants={fadeUp} className="card flex items-center gap-3 p-4">
+            <div key={s.label} className="card flex items-center gap-3 p-4">
               <span className={cx('grid h-10 w-10 shrink-0 place-items-center rounded-2xl', s.tone)}>
                 <Icon size={18} />
               </span>
@@ -106,18 +104,13 @@ export function GrammarPage() {
                 <p className="font-display text-[20px] font-semibold leading-none text-ink sm:text-[22px]">{s.value}</p>
                 <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/60">{s.label}</p>
               </div>
-            </motion.div>
+            </div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* ── Рекомендуемое правило ────────────────────────────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        className="glass-panel relative mb-6 overflow-hidden rounded-[30px] p-5 text-white sm:p-7"
-      >
+      <section className="glass-panel relative mb-6 overflow-hidden rounded-[30px] p-5 text-white sm:p-7">
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
           style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -157,10 +150,10 @@ export function GrammarPage() {
             </span>
           ))}
         </div>
-      </motion.section>
+      </section>
 
       {/* ── Фильтр по этапам ─────────────────────────────────────────────── */}
-      <motion.div variants={fadeUp} initial="hidden" animate="show" className="mb-5">
+      <div className="mb-5">
         <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {filterOptions.map((opt) => {
             const active = filter === opt.value;
@@ -190,7 +183,7 @@ export function GrammarPage() {
             );
           })}
         </div>
-      </motion.div>
+      </div>
 
       {/* ── Списки правил по этапам ──────────────────────────────────────── */}
       <div className="space-y-9">
@@ -222,30 +215,18 @@ export function GrammarPage() {
                 </div>
               </div>
 
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="show"
-                viewport={viewportOnce}
-                className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3"
-              >
+              <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
                 {list.map((rule) => (
                   <RuleCard key={rule.id} rule={rule} progress={rules[rule.id]} />
                 ))}
-              </motion.div>
+              </div>
             </section>
           );
         })}
       </div>
 
       {/* ── Как устроен урок ─────────────────────────────────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className="mt-9 grid gap-3.5 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:grid-cols-3 sm:p-6"
-      >
+      <section className="mt-9 grid gap-3.5 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:grid-cols-3 sm:p-6">
         {[
           { icon: BookOpenCheck, title: '1. Короткая теория', text: 'Одно объяснение без терминов и наглядная схема-конструктор.' },
           { icon: Layers, title: '2. Живые примеры', text: 'Фразы с переводом и озвучкой — слышите, как конструкция звучит.' },
@@ -264,7 +245,7 @@ export function GrammarPage() {
             </div>
           );
         })}
-      </motion.section>
+      </section>
     </div>
   );
 }
@@ -274,10 +255,10 @@ function RuleCard({ rule, progress }: { rule: GrammarRule; progress: { completed
   const attempted = (progress?.attempts ?? 0) > 0;
 
   return (
-    <motion.article variants={listItem} className="h-full">
+    <article className="h-full">
       <Link
         to={`/grammar/${rule.id}`}
-        className="card card-flat group flex h-full flex-col p-5 transition-colors duration-200 hover:border-ink/15"
+        className="card group flex h-full flex-col p-5 transition-colors duration-200 hover:border-ink/15"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -323,6 +304,6 @@ function RuleCard({ rule, progress }: { rule: GrammarRule; progress: { completed
           </span>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }

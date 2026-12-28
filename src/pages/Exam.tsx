@@ -1,10 +1,8 @@
-import { motion } from 'framer-motion';
 import { BookOpenText, GraduationCap, Mic, PenLine, Sparkles } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Segmented } from '../components/ui/Segmented';
 import { EXAM_FACTS, EXAM_VOCAB, READING_PASSAGES, SPEAKING_PHRASES, WRITING_UPGRADES } from '../data/exam';
-import { fadeUp, staggerContainer } from '../lib/motion';
 import { playSound } from '../lib/sound';
 import { cx, plural } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
@@ -80,8 +78,8 @@ export function ExamPage() {
       />
 
       {/* ── Сводка ───────────────────────────────────────────────────────── */}
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-5 grid gap-3.5 lg:grid-cols-[1.1fr_0.9fr]">
-        <motion.div variants={fadeUp} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mb-5 grid gap-3.5 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {TABS.map((t) => {
             const c = counters[t.id];
             const active = t.id === tab;
@@ -107,9 +105,9 @@ export function ExamPage() {
               </button>
             );
           })}
-        </motion.div>
+        </div>
 
-        <motion.div variants={fadeUp} className="card flex flex-col justify-between gap-4 p-5">
+        <div className="card flex flex-col justify-between gap-4 p-5">
           <div className="flex items-start gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-ember/15 text-ember ">
               <GraduationCap size={19} />
@@ -128,8 +126,8 @@ export function ExamPage() {
             В базе: {EXAM_VOCAB.length} AWL-слов, {READING_PASSAGES.length} Reading-текстов, {WRITING_UPGRADES.length}{' '}
             {plural(WRITING_UPGRADES.length, 'Writing-фраза', 'Writing-фразы', 'Writing-фраз')}, {SPEAKING_PHRASES.length} Speaking-фраз.
           </p>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* ── Переключатель раздела ────────────────────────────────────────── */}
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -143,9 +141,9 @@ export function ExamPage() {
         <p className="text-[12.5px] font-semibold text-ink/65">{current.description}</p>
       </div>
 
-      <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}>
+      <div key={tab}>
         {content[tab]}
-      </motion.div>
+      </div>
     </div>
   );
 }

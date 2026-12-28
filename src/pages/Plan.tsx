@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   BookOpenCheck,
   CalendarDays,
@@ -21,7 +20,6 @@ import { ProgressBar } from '../components/ui/ProgressBar';
 import { GRAMMAR_RULES } from '../data/grammar';
 import { CEFR_ORDER } from '../data/stages';
 import { getAllWords } from '../data/words';
-import { fadeUp, staggerContainer } from '../lib/motion';
 import {
   computeDailyGoal,
   defaultPlan,
@@ -179,10 +177,10 @@ export function PlanPage() {
         }
       />
 
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr] xl:items-start">
+      <div className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr] xl:items-start">
         <div className="space-y-5">
           {/* ── Оценка ────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="glass-panel relative overflow-hidden rounded-[30px] p-6 text-white sm:p-8">
+          <section className="glass-panel relative overflow-hidden rounded-[30px] p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -224,10 +222,10 @@ export function PlanPage() {
                 })}
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* ── Настройки ─────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card space-y-7 p-5 sm:p-7">
+          <section className="card space-y-7 p-5 sm:p-7">
             <div>
               <p className="eyebrow">Нагрузка</p>
               <h2 className="mt-1.5 font-display text-xl font-semibold text-ink">Сколько заниматься</h2>
@@ -356,12 +354,12 @@ export function PlanPage() {
                 Сохранить план
               </Button>
             </div>
-          </motion.section>
+          </section>
         </div>
 
         <div className="space-y-5">
           {/* ── Сегодня ───────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-6">
+          <section className="card p-5 sm:p-6">
             <p className="eyebrow">Сегодня</p>
             <div className="mt-3 flex items-center justify-between gap-3">
               <div>
@@ -377,10 +375,10 @@ export function PlanPage() {
             <Button variant="outline" size="sm" className="mt-4 w-full" onClick={() => navigate('/study')}>
               Открыть занятие
             </Button>
-          </motion.section>
+          </section>
 
           {/* ── Уровень ───────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-6">
+          <section className="card p-5 sm:p-6">
             <p className="eyebrow">Стартовый результат</p>
             {placement ? (
               <>
@@ -429,10 +427,10 @@ export function PlanPage() {
                 </ul>
               </div>
             )}
-          </motion.section>
+          </section>
 
           {/* ── Вехи ──────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-6">
+          <section className="card p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="eyebrow">Вехи</p>
@@ -473,10 +471,10 @@ export function PlanPage() {
                 </li>
               ))}
             </ul>
-          </motion.section>
+          </section>
 
           {/* ── Рекомендация ──────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="rounded-[26px] bg-paper p-5 sm:p-6">
+          <section className="rounded-[26px] bg-paper p-5 sm:p-6">
             <div className="flex items-center gap-2 text-ink/60">
               <Target size={16} />
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Почему такой план</p>
@@ -486,9 +484,9 @@ export function PlanPage() {
               <BookOpenCheck size={14} className="mt-0.5 shrink-0" />
               Правила грамматики в базе: {GRAMMAR_RULES.length}, освоено: {completedRuleIds.size}.
             </div>
-          </motion.section>
+          </section>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

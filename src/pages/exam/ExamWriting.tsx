@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, PenLine, RotateCcw, Trophy, XCircle } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { Badge } from '../../components/ui/Badge';
@@ -6,7 +5,6 @@ import { Button } from '../../components/ui/Button';
 import { ProgressBar } from '../../components/ui/ProgressBar';
 import { RingProgress } from '../../components/ui/RingProgress';
 import { WRITING_UPGRADES } from '../../data/exam';
-import { fadeUp, staggerContainer } from '../../lib/motion';
 import { playSound } from '../../lib/sound';
 import { cx, shuffle } from '../../lib/utils';
 import { useProgress } from '../../store/ProgressContext';
@@ -107,8 +105,8 @@ export function ExamWriting() {
   if (finished) {
     const percent = Math.round((correctCount / total) * 100);
     return (
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mx-auto max-w-2xl">
-        <motion.div variants={fadeUp} className="card overflow-hidden">
+      <div className="mx-auto max-w-2xl">
+        <div className="card overflow-hidden">
           <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
@@ -144,8 +142,8 @@ export function ExamWriting() {
               </Button>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     );
   }
 
@@ -175,13 +173,8 @@ export function ExamWriting() {
       </div>
       <ProgressBar value={(index / total) * 100} tone="mint" className="mb-4 h-2" />
 
-      <AnimatePresence mode="wait">
-        <motion.div
+<div
           key={`${roundKey}-${q.id}`}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="card p-5 sm:p-7"
         >
           <div className="rounded-3xl bg-paper p-5 sm:p-6">
@@ -209,12 +202,10 @@ export function ExamWriting() {
               const showCorrect = answered && idx === q.correct;
               const showWrong = answered && chosen && idx !== q.correct;
               return (
-                <motion.button
+                <button
                   key={`${option}-${idx}`}
                   type="button"
                   disabled={answered}
-                  whileHover={answered ? undefined : { scale: 1.008 }}
-                  whileTap={answered ? undefined : { scale: 0.992 }}
                   onClick={() => choose(idx)}
                   className={cx(
                     'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
@@ -235,18 +226,13 @@ export function ExamWriting() {
                     {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
                   </span>
                   <span className="min-w-0 flex-1">{option}</span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
 
-          <AnimatePresence initial={false}>
-            {answered && (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
+{answered && (
+              <div
                 className={cx(
                   'mt-5 rounded-2xl border px-4 py-4',
                   isCorrect ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
@@ -262,11 +248,9 @@ export function ExamWriting() {
                   {upgraded}
                 </p>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-ink/70">{q.explanation}</p>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
-
-          <div className="mt-6 flex items-center justify-end">
+<div className="mt-6 flex items-center justify-end">
             <Button
               variant={answered ? 'primary' : 'soft'}
               size="lg"
@@ -277,8 +261,7 @@ export function ExamWriting() {
               {index + 1 >= total ? 'Показать результат' : 'Следующее предложение'}
             </Button>
           </div>
-        </motion.div>
-      </AnimatePresence>
-    </div>
+        </div>
+</div>
   );
 }

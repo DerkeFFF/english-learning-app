@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,7 +24,6 @@ import { RingProgress } from '../components/ui/RingProgress';
 import { useSpeech } from '../hooks/useSpeech';
 import { BLOCK_LABELS, getNextPlacementQuestion, shuffledOptions, computePlacementResult, SKILL_LABELS, answerPlacementQuestion } from '../lib/placement';
 import { generatePlan, LEVEL_META, NEXT_LEVEL, SKILL_SHORT } from '../lib/plan';
-import { EASE_OUT, fadeUp, staggerContainer } from '../lib/motion';
 import { playSound } from '../lib/sound';
 import { cx, plural } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
@@ -192,24 +190,22 @@ export function PlacementPage() {
             <ArrowLeft size={16} /> {isRetake ? 'В настройки' : 'На главную'}
           </button>
 
-          <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mt-8">
-            <motion.p variants={fadeUp} className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">
+          <div className="mt-8">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">
               {wantsRetake || isRetake ? 'Повторная диагностика' : 'Первый шаг'}
-            </motion.p>
-            <motion.h1
-              variants={fadeUp}
+            </p>
+            <h1
               className="mt-3 text-balance font-display text-[32px] font-semibold leading-[1.1] tracking-tight sm:text-[44px]"
             >
               Адаптивный тест на уровень
-            </motion.h1>
-            <motion.p variants={fadeUp} className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/60">
+            </h1>
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/60">
               {PLACEMENT_TOTAL} вопросов в трёх блоках. Тест адаптивный: после верного ответа следующий вопрос
               становится сложнее, после ошибки — проще. Так мы точнее находим ваш уровень и слабые места.
-            </motion.p>
+            </p>
 
             {isRetake && state.placement && (
-              <motion.div
-                variants={fadeUp}
+              <div
                 className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 text-[13px] font-semibold text-white/65"
               >
                 <span>Текущий уровень:</span>
@@ -217,16 +213,15 @@ export function PlacementPage() {
                 <span className="text-white/60">
                   от {formatDateRu(state.placement.date)} · {state.placement.score}%
                 </span>
-              </motion.div>
+              </div>
             )}
 
-            <motion.div variants={staggerContainer} className="mt-8 grid gap-3 sm:grid-cols-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {BLOCK_PLAN.map((b) => {
                 const Icon = b.icon;
                 return (
-                  <motion.div
+                  <div
                     key={b.key}
-                    variants={fadeUp}
                     className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-4"
                   >
                     <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-night">
@@ -234,13 +229,12 @@ export function PlacementPage() {
                     </span>
                     <h3 className="mt-3.5 font-display text-[15px] font-semibold">{b.label}</h3>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-white/65">{b.text}</p>
-                  </motion.div>
+                  </div>
                 );
               })}
-            </motion.div>
+            </div>
 
-            <motion.div
-              variants={fadeUp}
+            <div
               className="mt-6 flex flex-col gap-2.5 rounded-3xl border border-accent/20 bg-accent/[0.07] p-5 text-[13.5px] leading-relaxed text-white/70"
             >
               <p className="flex items-start gap-2.5">
@@ -256,9 +250,9 @@ export function PlacementPage() {
                 <Clock size={17} className="mt-0.5 shrink-0 text-accent" />В среднем тест занимает около 5 минут.
                 Прервать и вернуться можно в любой момент — прогресс теста не сохраняется.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button size="xl" variant="lime" accent onClick={startTest} iconRight={<ArrowRight size={18} />}>
                 Начать тест
               </Button>
@@ -270,8 +264,8 @@ export function PlacementPage() {
               >
                 Позже
               </Button>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -285,10 +279,9 @@ export function PlacementPage() {
     return (
       <div className="min-h-screen bg-paper">
         <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-          <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-5">
+          <div className="space-y-5">
             {/* Герой */}
-            <motion.section
-              variants={fadeUp}
+            <section
               className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-white sm:p-9"
             >
               <div
@@ -343,11 +336,11 @@ export function PlacementPage() {
                   </RingProgress>
                 </div>
               </div>
-            </motion.section>
+            </section>
 
             <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
               {/* Навыки */}
-              <motion.section variants={fadeUp} className="card p-6">
+              <section className="card p-6">
                 <p className="eyebrow">Карта навыков</p>
                 <h2 className="mt-1.5 font-display text-xl font-semibold text-ink">Где вы сильны, а где расти</h2>
                 <div className="mt-6 space-y-5">
@@ -378,10 +371,10 @@ export function PlacementPage() {
                   количество верных ответов, но и сложность вопросов, на которые вы ответили. Поэтому 60% на сложных
                   вопросах может дать более высокий уровень, чем 80% на простых.
                 </div>
-              </motion.section>
+              </section>
 
               {/* План */}
-              <motion.section variants={fadeUp} className="card flex flex-col p-6">
+              <section className="card flex flex-col p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="eyebrow">Персональный план</p>
@@ -445,13 +438,13 @@ export function PlacementPage() {
                     Пройти тест ещё раз
                   </Button>
                 </div>
-              </motion.section>
+              </section>
             </div>
 
             <p className="pb-4 text-center text-[12px] font-semibold text-ink/65">
               План и уровень всегда можно изменить в разделах «Мой план» и «Настройки».
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
     );
@@ -521,13 +514,8 @@ export function PlacementPage() {
 
         {/* Карточка вопроса */}
         <div className="mt-5 flex-1">
-          <AnimatePresence mode="wait">
-            <motion.div
+<div
               key={`${runId}-${question.id}`}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: EASE_OUT }}
               className="card p-5 sm:p-7"
             >
               {isListening && (
@@ -584,12 +572,10 @@ export function PlacementPage() {
                   const showCorrect = Boolean(pending) && idx === correctIdx;
                   const showWrong = Boolean(pending) && chosen && idx !== correctIdx;
                   return (
-                    <motion.button
+                    <button
                       key={`${question.id}-${idx}`}
                       type="button"
                       disabled={Boolean(pending)}
-                      whileHover={pending ? undefined : { scale: 1.008 }}
-                      whileTap={pending ? undefined : { scale: 0.992 }}
                       onClick={() => choose(idx)}
                       className={cx(
                         'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14.5px] font-semibold leading-snug transition-colors duration-200',
@@ -610,19 +596,14 @@ export function PlacementPage() {
                         {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
                       </span>
                       <span className="min-w-0 flex-1">{option}</span>
-                    </motion.button>
+                    </button>
                   );
                 })}
               </div>
 
               {/* Обратная связь */}
-              <AnimatePresence initial={false}>
-                {pending && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
+{pending && (
+                  <div
                     className={cx(
                       'mt-5 rounded-2xl border px-4 py-3.5',
                       isCorrectAnswer ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
@@ -632,12 +613,10 @@ export function PlacementPage() {
                       {isCorrectAnswer ? 'Верно! Идём дальше.' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                     </p>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-ink/70">{question.explanation}</p>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+</div>
+</div>
 
         {/* Нижняя панель */}
         <div className="mt-5 flex items-center justify-between gap-3 pb-2">

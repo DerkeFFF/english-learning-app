@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   AlertTriangle,
   Download,
@@ -22,7 +21,6 @@ import { Modal } from '../components/ui/Modal';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Segmented } from '../components/ui/Segmented';
 import { useSpeech } from '../hooks/useSpeech';
-import { fadeUp, staggerContainer } from '../lib/motion';
 import { PROFILE_MAP, VOICE_PROFILES, voiceShortLabel } from '../lib/speech';
 import { playSound } from '../lib/sound';
 import { cx, downloadTextFile, plural, todayKey } from '../lib/utils';
@@ -111,10 +109,10 @@ export function SettingsPage() {
         description="Голос и скорость влияют на озвучку карточек, аудирования и тестов. Все данные хранятся только в этом браузере — их можно выгрузить в файл."
       />
 
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr] xl:items-start">
+      <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr] xl:items-start">
         <div className="space-y-5">
           {/* ── Голос ─────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-7">
+          <section className="card p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="eyebrow">Озвучка</p>
@@ -217,10 +215,10 @@ export function SettingsPage() {
                 </Button>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* ── Звук ──────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div className="flex items-start gap-3.5">
               <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/65' : 'bg-accent text-night')}>
                 {settings.muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
@@ -241,10 +239,10 @@ export function SettingsPage() {
             >
               {settings.muted ? 'Включить звук' : 'Выключить звук'}
             </Button>
-          </motion.section>
+          </section>
 
           {/* ── TTS-провайдеры ────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-7">
+          <section className="card p-5 sm:p-7">
             <p className="eyebrow">Провайдер речи</p>
             <h2 className="mt-1.5 font-display text-xl font-semibold text-ink">Синтез речи</h2>
             <div className="mt-4">
@@ -328,12 +326,12 @@ export function SettingsPage() {
                 </label>
               </div>
             )}
-          </motion.section>
+          </section>
         </div>
 
         <div className="space-y-5">
           {/* ── Повторный тест ────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-6">
+          <section className="card p-5 sm:p-6">
             <p className="eyebrow">Уровень</p>
             <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">Пройти тест заново</h2>
             <div className="mt-3 flex items-center gap-2.5 text-[13px] font-semibold text-ink/65">
@@ -346,10 +344,10 @@ export function SettingsPage() {
             <Button className="mt-4 w-full" variant="outline" onClick={() => navigate('/placement?retake=1')} icon={<RotateCcw size={15} />}>
               Пройти тест заново
             </Button>
-          </motion.section>
+          </section>
 
           {/* ── Данные ────────────────────────────────────────────────────── */}
-          <motion.section variants={fadeUp} className="card p-5 sm:p-6">
+          <section className="card p-5 sm:p-6">
             <p className="eyebrow">Данные</p>
             <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">Резервная копия</h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-ink/65">
@@ -377,9 +375,9 @@ export function SettingsPage() {
                 {importMsg.text}
               </p>
             )}
-          </motion.section>
+          </section>
 
-          <motion.section variants={fadeUp} className="rounded-[26px] border border-ember/20  bg-ember/10  p-5 sm:p-6">
+          <section className="rounded-[26px] border border-ember/20  bg-ember/10  p-5 sm:p-6">
             <div className="flex items-center gap-2 text-ember ">
               <Trash2 size={16} />
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Опасная зона</p>
@@ -390,14 +388,14 @@ export function SettingsPage() {
             <Button className="mt-4 w-full" variant="danger" onClick={() => setConfirmReset(true)} icon={<Trash2 size={15} />}>
               Сбросить всё
             </Button>
-          </motion.section>
+          </section>
 
           <p className="px-1 text-[11.5px] font-semibold leading-relaxed text-ink/65">
             Fluenta работает полностью в браузере: без регистрации, без сервера. Версия данных: {state.version}, создано{' '}
             {new Date(state.createdAt).toLocaleDateString('ru-RU')}.
           </p>
         </div>
-      </motion.div>
+      </div>
 
       <Modal
         open={confirmReset}

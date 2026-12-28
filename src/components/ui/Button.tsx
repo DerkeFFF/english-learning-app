@@ -1,5 +1,4 @@
-import { motion, type HTMLMotionProps } from 'framer-motion';
-import type { ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../lib/utils';
 import { playSound, unlockAudio } from '../../lib/sound';
 
@@ -9,9 +8,9 @@ type Size = 'sm' | 'md' | 'lg' | 'xl' | 'icon';
 const VARIANTS: Record<Variant, string> = {
   /* Основная кнопка: светлое стекло с белым текстом. */
   primary:
-    'border border-white/25 bg-white/[0.12] text-white hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
+    'border border-white/25 bg-white/[0.12] text-white hover:border-white/45 hover:bg-white/[0.20]',
   /* Главный акцент: тёплый песок с тёмным текстом. */
-  lime: 'border border-accent/60 bg-accent text-night shadow-accent hover:border-accent/90 hover:bg-accent/90 hover:shadow-[0_0_28px_rgb(var(--accent)/0.28)]',
+  lime: 'border border-accent/60 bg-accent text-night shadow-accent hover:border-accent/90 hover:bg-accent/90',
   outline:
     'border border-white/[0.16] bg-white/[0.05] text-ink hover:border-white/[0.32] hover:bg-white/[0.10]',
   ghost: 'bg-transparent text-ink hover:bg-white/[0.08]',
@@ -19,7 +18,7 @@ const VARIANTS: Record<Variant, string> = {
   violet: 'border border-accent/30 bg-accent/15 text-accent hover:border-accent/50 hover:bg-accent/25',
   danger: 'border border-ember/30 bg-ember/10 text-ember hover:border-ember/50 hover:bg-ember/20',
   white:
-    'border border-white/25 bg-white/[0.12] text-white hover:border-white/45 hover:bg-white/[0.20] hover:shadow-[0_0_26px_rgba(255,255,255,0.12)]',
+    'border border-white/25 bg-white/[0.12] text-white hover:border-white/45 hover:bg-white/[0.20]',
 };
 
 const SIZES: Record<Size, string> = {
@@ -33,7 +32,7 @@ const SIZES: Record<Size, string> = {
 /** Тонкая лаймовая обводка с отступом — для главных действий. */
 const ACCENT = 'ring-1 ring-accent/70 ring-offset-2 ring-offset-paper';
 
-export interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: Size;
   icon?: ReactNode;
@@ -59,19 +58,16 @@ export function Button({
   ...rest
 }: ButtonProps) {
   return (
-    <motion.button
+    <button
       type={type}
       disabled={disabled}
-      whileHover={disabled ? undefined : { scale: 1.025 }}
-      whileTap={disabled ? undefined : { scale: 0.97 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
       onClick={(event) => {
         unlockAudio();
         if (!disabled) playSound('click');
         onClick?.(event);
       }}
       className={cx(
-        'inline-flex select-none items-center justify-center whitespace-nowrap font-bold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-45',
+        'inline-flex select-none items-center justify-center whitespace-nowrap font-bold transition-colors duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45',
         VARIANTS[variant],
         SIZES[size],
         accent && ACCENT,
@@ -83,6 +79,6 @@ export function Button({
       {icon}
       {children}
       {iconRight}
-    </motion.button>
+    </button>
   );
 }

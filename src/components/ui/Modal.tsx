@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { cx } from '../../lib/utils';
@@ -42,36 +41,28 @@ export function Modal({
     };
   }, [open, onClose]);
 
+  if (!open) return null;
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div
-            className="absolute inset-0 bg-night/70"
-            onClick={() => {
-              playSound('click');
-              onClose();
-            }}
-            aria-hidden
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            className={cx(
-              'relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-white/15 bg-cream/90 shadow-lift sm:rounded-4xl',
-              SIZES[size],
-            )}
-            initial={{ opacity: 0, y: 34, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-          >
+    <div
+      className="modal-backdrop fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6"
+    >
+      <div
+        className="absolute inset-0 bg-night/80"
+        onClick={() => {
+          playSound('click');
+          onClose();
+        }}
+        aria-hidden
+      />
+      <div
+        role="dialog"
+        aria-modal="true"
+        className={cx(
+          'modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-white/15 bg-cream shadow-lift sm:rounded-4xl',
+          SIZES[size],
+        )}
+      >
             {(title || headerExtra) && (
               <div className="flex items-start justify-between gap-4 border-b border-ink/[0.06] px-5 pb-4 pt-5 sm:px-7 sm:pt-6">
                 <div className="min-w-0">
@@ -97,9 +88,7 @@ export function Modal({
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">
               {children}
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,7 +15,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FlipCard } from '../components/FlipCard';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
-import { fadeUp, staggerContainer } from '../lib/motion';
 import { buildSessionQueue, type QueueItem } from '../lib/session';
 import { formatInterval, GRADE_META, previewInterval } from '../lib/srs';
 import { playSound } from '../lib/sound';
@@ -146,7 +144,7 @@ function StudyRunner({
   if (!current && !finished) {
     return (
       <div className="mx-auto max-w-xl">
-        <motion.div variants={fadeUp} initial="hidden" animate="show" className="card p-7 text-center sm:p-9">
+        <div className="card p-7 text-center sm:p-9">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-accent text-night">
             <CheckCircle2 size={30} />
           </span>
@@ -169,7 +167,7 @@ function StudyRunner({
               К программе
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     );
   }
@@ -178,31 +176,30 @@ function StudyRunner({
   if (finished && summary) {
     return (
       <div className="mx-auto max-w-2xl">
-        <motion.div variants={staggerContainer} initial="hidden" animate="show" className="card overflow-hidden">
+        <div className="card overflow-hidden">
           <div className="relative overflow-hidden bg-night p-6 text-center text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
               aria-hidden
             />
-            <motion.span
-              variants={fadeUp}
+            <span
               className="relative mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-accent text-night"
             >
               <PartyPopper size={28} />
-            </motion.span>
-            <motion.h1 variants={fadeUp} className="relative mt-4 font-display text-[26px] font-semibold sm:text-[32px]">
+            </span>
+            <h1 className="relative mt-4 font-display text-[26px] font-semibold sm:text-[32px]">
               Сессия завершена!
-            </motion.h1>
-            <motion.p variants={fadeUp} className="relative mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-white/60">
+            </h1>
+            <p className="relative mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-white/60">
               Вы прошли {initialTotal + summary.again}{' '}
               {plural(initialTotal + summary.again, 'карточку', 'карточки', 'карточек')}. Интервалы следующих повторений уже
               пересчитаны по SM-2.
-            </motion.p>
+            </p>
           </div>
 
           <div className="p-5 sm:p-7">
-            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 { value: summary.newDone, label: plural(summary.newDone, 'новое слово', 'новых слова', 'новых слов'), tone: 'bg-accent/40 text-ink' },
                 { value: summary.reviewDone, label: plural(summary.reviewDone, 'повторение', 'повторения', 'повторений'), tone: 'bg-silver/12 text-silver' },
@@ -214,19 +211,18 @@ function StudyRunner({
                   <p className="mt-1.5 text-[11.5px] font-extrabold leading-tight opacity-80">{item.label}</p>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
             {summary.again > 0 && (
-              <motion.p
-                variants={fadeUp}
+              <p
                 className="mt-4 rounded-2xl bg-paper px-4 py-3 text-[12.5px] font-semibold leading-relaxed text-ink/60"
               >
                 Карточки с оценкой «Снова» вернутся через 10 минут — они уже стоят в очереди на сегодня. Не переживайте,
                 если что-то не запомнилось с первого раза: именно для этого и нужно интервальное повторение.
-              </motion.p>
+              </p>
             )}
 
-            <motion.div variants={fadeUp} className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <Button variant="primary" onClick={onRestart} icon={<RotateCcw size={16} />} className="flex-1">
                 Ещё сессия
               </Button>
@@ -236,9 +232,9 @@ function StudyRunner({
               <Button variant="ghost" onClick={() => navigate('/')}>
                 На главную
               </Button>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     );
   }
@@ -275,14 +271,11 @@ function StudyRunner({
       <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_260px] lg:items-start">
         {/* Карточка */}
         <div>
-          <motion.div
+          <div
             key={`${current.word.id}-${index}`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
             <FlipCard word={current.word} flipped={flipped} onFlip={flip} />
-          </motion.div>
+          </div>
 
           {/* Управление */}
           <div className="mt-5">
@@ -315,12 +308,9 @@ function StudyRunner({
                     const meta = GRADE_META[g];
                     const interval = formatInterval(previewInterval(card, g));
                     return (
-                      <motion.button
+                      <button
                         key={g}
                         type="button"
-                        whileHover={{ scale: 1.03, y: -2 }}
-                        whileTap={{ scale: 0.96 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 26 }}
                         onClick={() => grade(g)}
                         className={cx(
                           'flex flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-3 text-center transition-colors',
@@ -332,7 +322,7 @@ function StudyRunner({
                         <span className="mt-0.5 hidden text-[9.5px] font-extrabold uppercase tracking-wide opacity-40 sm:block">
                           клавиша {gi + 1}
                         </span>
-                      </motion.button>
+                      </button>
                     );
                   })}
                 </div>

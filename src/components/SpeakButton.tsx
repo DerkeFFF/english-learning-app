@@ -74,7 +74,7 @@ export function SpeakButton({
         className,
       )}
     >
-      <Volume2 size={ICON[size]} className={speaking ? 'animate-pulse-soft' : undefined} />
+      <Volume2 size={ICON[size]} className={speaking ? 'text-accent' : undefined} />
       {label && <span>{label}</span>}
     </button>
   );

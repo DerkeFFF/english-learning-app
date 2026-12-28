@@ -139,7 +139,7 @@ export function WordVisual({
             </span>
           )}
           <span
-            className={cx('relative z-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]', EMOJI_CLASS[size])}
+            className={cx('relative z-10', EMOJI_CLASS[size])}
             role="img"
             aria-label={word.translation}
           >

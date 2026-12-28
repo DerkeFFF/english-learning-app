@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
   Flame,
@@ -19,7 +18,6 @@ import {
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom';
 import { playSound, unlockAudio } from '../../lib/sound';
-import { pageTransition } from '../../lib/motion';
 import { computeDailyGoal } from '../../lib/plan';
 import { levelFromXp, todayXp, totalXp } from '../../lib/stats';
 import { cx } from '../../lib/utils';
@@ -35,8 +33,6 @@ interface NavItem {
   end?: boolean;
   also?: string[];
 }
-
-const MotionNavLink = motion(NavLink);
 
 const NAV_MAIN: NavItem[] = [
   { to: '/', label: 'Обзор', short: 'Обзор', icon: LayoutDashboard, end: true },
@@ -94,7 +90,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
     const active = isItemActive(item, location.pathname);
     const Icon = item.icon;
     return (
-      <MotionNavLink
+      <NavLink
         key={item.to}
         to={item.to}
         end={item.end}
@@ -103,11 +99,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           onNavigate?.();
         }}
         aria-current={active ? 'page' : undefined}
-        whileHover={{ scale: 1.035 }}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: 'spring', stiffness: 420, damping: 26 }}
         className={cx(
-          'group relative flex origin-left items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-bold transition-colors duration-200',
+          'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-bold transition-colors duration-150 active:scale-[0.985]',
           active ? 'bg-white/[0.09] text-white' : 'text-white/65 hover:bg-white/[0.05] hover:text-white',
         )}
       >
@@ -116,7 +109,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         )}
         <Icon size={18} className={active ? 'text-accent' : 'text-white/60 group-hover:text-white/80'} />
         {item.label}
-      </MotionNavLink>
+      </NavLink>
     );
   };
 
@@ -217,7 +210,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen">
       {/* ── Десктопный сайдбар ─────────────────────────────────────────── */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-white/10 bg-night/55 px-4 py-5 backdrop-blur-md lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-white/10 bg-night/85 px-4 py-5 lg:flex">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20"
           style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -229,26 +222,31 @@ export function AppShell() {
       </aside>
 
       {/* ── Мобильная шторка-меню ──────────────────────────────────────── */}
-      <AnimatePresence>
-        {drawerOpen && (
-          <motion.div
-            className="fixed inset-0 z-[70] lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <div className="absolute inset-0 bg-night/70" onClick={() => setDrawerOpen(false)} aria-hidden />
-            <motion.aside
-              className="absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-white/10 bg-night/80 px-4 py-5 shadow-lift backdrop-blur-md"
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Навигация"
-            >
+      <div
+        className={cx(
+          'fixed inset-0 z-[70] lg:hidden',
+          drawerOpen ? 'visible' : 'pointer-events-none invisible',
+        )}
+        aria-hidden={!drawerOpen}
+      >
+        <div
+          className={cx(
+            'absolute inset-0 bg-night/80 transition-opacity duration-150',
+            drawerOpen ? 'opacity-100' : 'opacity-0',
+          )}
+          onClick={() => setDrawerOpen(false)}
+          aria-hidden
+        />
+        <aside
+          className={cx(
+            'absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-white/10 bg-night px-4 py-5 transition-transform duration-200 ease-out',
+            drawerOpen ? 'translate-x-0' : '-translate-x-full',
+          )}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Навигация"
+          aria-hidden={!drawerOpen}
+        >
               <button
                 type="button"
                 aria-label="Закрыть меню"
@@ -261,14 +259,12 @@ export function AppShell() {
                 <X size={17} />
               </button>
               <SidebarBody onNavigate={() => setDrawerOpen(false)} />
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </aside>
+      </div>
 
       <div className="lg:pl-[264px]">
         {/* ── Шапка ────────────────────────────────────────────────────── */}
-        <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-paper/65 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-paper/90">
           <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
@@ -349,17 +345,14 @@ export function AppShell() {
             isStudy ? 'pb-16' : 'pb-28 lg:pb-14',
           )}
         >
-          {/* Без exit-анимации и режима «wait»: новая страница появляется сразу и мягко проявляется. */}
-          <motion.div key={location.pathname} variants={pageTransition} initial="hidden" animate="show">
-            {outlet}
-          </motion.div>
+          {outlet}
         </main>
       </div>
 
       {/* ── Мобильная нижняя навигация ─────────────────────────────────── */}
       {!isStudy && (
         <nav
-          className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-cream/75 backdrop-blur-md lg:hidden"
+          className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-cream/95 lg:hidden"
           aria-label="Основная навигация"
         >
           <div className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-1.5">

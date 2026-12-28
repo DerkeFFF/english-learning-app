@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { BookOpen, Lightbulb, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { playSound } from '../lib/sound';
@@ -40,7 +39,8 @@ export function FlipCard({
 
   return (
     <div className={cx('perspective-1600 w-full', className)}>
-      <motion.div
+      <div className="transition-transform duration-200 ease-out active:scale-[0.994]">
+      <div
         role="button"
         tabIndex={0}
         aria-label={flipped ? 'Показать лицевую сторону карточки' : 'Перевернуть карточку и увидеть перевод'}
@@ -51,10 +51,10 @@ export function FlipCard({
             handleFlip();
           }
         }}
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        whileHover={{ scale: 1.012 }}
-        whileTap={{ scale: 0.99 }}
+        style={{
+          transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+          transition: 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
         className="preserve-3d relative h-[440px] w-full cursor-pointer outline-none sm:h-[470px]"
       >
         {/* ── Лицевая сторона ─────────────────────────────────────────── */}
@@ -166,7 +166,8 @@ export function FlipCard({
             Нажми, чтобы вернуть слово
           </div>
         </div>
-      </motion.div>
+      </div>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { PartyPopper } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { playSound } from '../lib/sound';
 
 const COLORS = ['rgb(var(--accent))', 'rgb(var(--silver))', 'rgb(var(--ember))', 'rgb(var(--silver))', 'rgb(var(--silver))', 'rgb(var(--accent))', 'rgb(var(--night))', '#FFFFFF'];
@@ -37,65 +36,55 @@ function makePieces(count: number, seed: number): Piece[] {
 }
 
 /**
- * Праздник выполнения дневной цели: конфетти (только transform/opacity)
- * и всплывающая карточка. Управляется флагом celebration из ProgressContext.
+ * Праздник выполнения дневной цели: конфетти и всплывающая карточка.
+ * Анимации чисто CSS-шные (transform/opacity, только на время показа),
+ * без JS-цикла и без подключения motion-библиотеки.
  */
 export function Celebration({ show, xpToday }: { show: boolean; xpToday: number }) {
   const seed = useMemo(() => Math.floor(Date.now() / 1000) % 100000, [show]);
-  const pieces = useMemo(() => makePieces(56, seed + 7), [seed]);
+  const pieces = useMemo(() => makePieces(48, seed + 7), [seed]);
+
+  if (!show) return null;
 
   return (
-    <AnimatePresence>
-      {show && (
-        <div className="pointer-events-none fixed inset-0 z-[95] overflow-hidden" aria-live="polite">
-          {pieces.map((p) => (
-            <motion.span
-              key={p.id}
-              className="absolute top-0 block"
-              style={{
-                left: `${p.left}%`,
-                width: p.size,
-                height: p.round ? p.size : p.size * 0.45,
-                backgroundColor: p.color,
-                borderRadius: p.round ? '999px' : '3px',
-              }}
-              initial={{ y: '-12vh', x: 0, rotate: 0, opacity: 1 }}
-              animate={{
-                y: '112vh',
-                x: [0, p.drift * 0.5, p.drift * 0.8, p.drift * 0.35],
-                rotate: p.rotate,
-                opacity: [1, 1, 1, 0.9],
-              }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: p.duration, delay: p.delay, ease: 'easeIn' }}
-            />
-          ))}
+    <div className="pointer-events-none fixed inset-0 z-[95] overflow-hidden" aria-live="polite">
+      {pieces.map((p) => (
+        <span
+          key={p.id}
+          className="confetti-piece absolute top-0 block"
+          style={
+            {
+              left: `${p.left}%`,
+              width: p.size,
+              height: p.round ? p.size : p.size * 0.45,
+              backgroundColor: p.color,
+              borderRadius: p.round ? '999px' : '3px',
+              '--confetti-drift': `${p.drift}px`,
+              '--confetti-rotate': `${p.rotate}deg`,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+            } as CSSProperties
+          }
+        />
+      ))}
 
-          <motion.div
-            initial={{ opacity: 0, y: -28, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -16, scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            className="absolute left-1/2 top-5 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center gap-3 rounded-3xl border border-accent/50 bg-night px-4 py-3.5 text-white shadow-lift sm:top-7"
-          >
-            <button
-              type="button"
-              className="pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent text-night"
-              onClick={() => playSound('goal')}
-              aria-label="Повторить аккорд"
-              title="Повторить аккорд"
-            >
-              <PartyPopper size={21} />
-            </button>
-            <div className="min-w-0">
-              <p className="font-display text-sm font-semibold leading-tight">Цель дня выполнена!</p>
-              <p className="mt-0.5 text-xs font-medium text-white/65">
-                Сегодня уже {xpToday} XP — отличный темп. Серия растёт.
-              </p>
-            </div>
-          </motion.div>
+      <div className="celebration-toast pointer-events-none absolute left-1/2 top-5 flex w-[calc(100%-2rem)] max-w-sm items-center gap-3 rounded-3xl border border-accent/50 bg-night px-4 py-3.5 text-white shadow-lift sm:top-7">
+        <button
+          type="button"
+          className="pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent text-night"
+          onClick={() => playSound('goal')}
+          aria-label="Повторить аккорд"
+          title="Повторить аккорд"
+        >
+          <PartyPopper size={21} />
+        </button>
+        <div className="min-w-0">
+          <p className="font-display text-sm font-semibold leading-tight">Цель дня выполнена!</p>
+          <p className="mt-0.5 text-xs font-medium text-white/65">
+            Сегодня уже {xpToday} XP — отличный темп. Серия растёт.
+          </p>
         </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

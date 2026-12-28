@@ -1,11 +1,9 @@
-import { motion } from 'framer-motion';
 import { CheckCircle2, MessageCircle, Mic, Sparkles } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { SpeakButton } from '../../components/SpeakButton';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { SPEAKING_PHRASES } from '../../data/exam';
-import { fadeUp, listItem, staggerContainer, viewportOnce } from '../../lib/motion';
 import { playSound } from '../../lib/sound';
 import { cx } from '../../lib/utils';
 import { useProgress } from '../../store/ProgressContext';
@@ -54,10 +52,7 @@ export function ExamSpeaking() {
   return (
     <div>
       {/* ── Вступление ───────────────────────────────────────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
+      <section
         className="glass-panel relative mb-5 overflow-hidden rounded-[30px] p-5 text-white sm:p-7"
       >
         <div
@@ -89,10 +84,10 @@ export function ExamSpeaking() {
             </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ── Фильтр по частям ─────────────────────────────────────────────── */}
-      <motion.div variants={fadeUp} initial="hidden" animate="show" className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1">
+      <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1">
         {FILTERS.map((f) => {
           const active = filter === f.value;
           const count = f.value === 'all' ? SPEAKING_PHRASES.length : SPEAKING_PHRASES.filter((p) => p.part === f.value).length;
@@ -122,20 +117,17 @@ export function ExamSpeaking() {
             </button>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* ── Карточки фраз ────────────────────────────────────────────────── */}
-      <motion.div
+      <div
         key={filter}
-        variants={staggerContainer}
-        initial="hidden"
-        animate="show"
         className="grid gap-4 md:grid-cols-2"
       >
         {list.map((p) => {
           const done = practiced.has(p.phrase);
           return (
-            <motion.article key={p.phrase} variants={listItem} className="card flex flex-col p-5">
+            <article key={p.phrase} className="card flex flex-col p-5">
               <div className="flex items-start justify-between gap-3">
                 <Badge tone={PART_TONES[p.part]} icon={<MessageCircle size={11} />}>
                   {p.part}
@@ -175,21 +167,17 @@ export function ExamSpeaking() {
                   {done ? 'Готово' : 'Отработано'}
                 </Button>
               </div>
-            </motion.article>
+            </article>
           );
         })}
-      </motion.div>
+      </div>
 
-      <motion.p
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
+      <p
         className="mt-6 text-center text-[12.5px] font-semibold leading-relaxed text-ink/60"
       >
         За каждую отработанную фразу начисляется +3 XP. Отметка сохраняется в статистике экзамена, а сама фраза снова
         доступна для практики.
-      </motion.p>
+      </p>
     </div>
   );
 }

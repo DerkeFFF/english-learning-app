@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,7 +20,6 @@ import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { RingProgress } from '../components/ui/RingProgress';
 import { GRAMMAR_MAP, GRAMMAR_RULES } from '../data/grammar';
-import { EASE_OUT, fadeUp, staggerContainer } from '../lib/motion';
 import { playSound } from '../lib/sound';
 import { cx, plural, shuffle } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
@@ -169,14 +167,14 @@ function LessonRunner({
       </div>
 
       {/* ── Теория ───────────────────────────────────────────────────────── */}
-      <motion.article variants={staggerContainer} initial="hidden" animate="show" className="card mt-4 overflow-hidden">
+      <article className="card mt-4 overflow-hidden">
         <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
           <div
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
             style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
             aria-hidden
           />
-          <motion.div variants={fadeUp} className="relative flex flex-wrap items-center gap-2">
+          <div className="relative flex flex-wrap items-center gap-2">
             <Badge tone={LEVEL_TONES[rule.level]}>{rule.level}</Badge>
             <Badge tone="lime" icon={<BookOpenCheck size={12} />}>
               Этап {rule.stage}
@@ -186,27 +184,26 @@ function LessonRunner({
                 Освоено · лучший результат {progress.bestScore}/{total}
               </Badge>
             )}
-          </motion.div>
-          <motion.h1
-            variants={fadeUp}
+          </div>
+          <h1
             className="relative mt-4 text-balance font-display text-[28px] font-semibold leading-[1.12] tracking-tight sm:text-[36px]"
           >
             {rule.title}
-          </motion.h1>
-          <motion.p variants={fadeUp} className="relative mt-2.5 text-[15px] font-medium text-white/60">
+          </h1>
+          <p className="relative mt-2.5 text-[15px] font-medium text-white/60">
             {rule.tagline}
-          </motion.p>
+          </p>
         </div>
 
         <div className="space-y-7 p-5 sm:p-8">
           {/* Объяснение */}
-          <motion.section variants={fadeUp}>
+          <section>
             <p className="eyebrow">Объяснение без воды</p>
             <p className="mt-2.5 text-[15.5px] leading-[1.75] text-ink/80">{rule.explanation}</p>
-          </motion.section>
+          </section>
 
           {/* Схема */}
-          <motion.section variants={fadeUp}>
+          <section>
             <p className="eyebrow">Схема</p>
             <div className="mt-3 flex flex-wrap items-center gap-2 rounded-3xl bg-paper p-4 sm:p-5">
               {rule.scheme.map((token, i) => (
@@ -230,10 +227,10 @@ function LessonRunner({
             <p className="mt-2 text-[12px] font-semibold text-ink/65">
               Схема показывает порядок слов: подлежащее → глагол → остальное. Подставьте свои слова в каждый блок.
             </p>
-          </motion.section>
+          </section>
 
           {/* Примеры */}
-          <motion.section variants={fadeUp}>
+          <section>
             <p className="eyebrow">Примеры</p>
             <ul className="mt-3 space-y-2.5">
               {rule.examples.map((ex, i) => (
@@ -249,11 +246,10 @@ function LessonRunner({
                 </li>
               ))}
             </ul>
-          </motion.section>
+          </section>
 
           {/* Подсказка */}
-          <motion.aside
-            variants={fadeUp}
+          <aside
             className="flex items-start gap-3 rounded-3xl border border-accent/60 bg-accent/20 p-4 sm:p-5"
           >
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-2xl bg-accent text-night">
@@ -263,26 +259,23 @@ function LessonRunner({
               <p className="text-[13px] font-extrabold uppercase tracking-wide text-accent ">Запомните</p>
               <p className="mt-1 text-[14px] font-medium leading-relaxed text-ink/80">{rule.tip}</p>
             </div>
-          </motion.aside>
+          </aside>
 
-          <motion.div variants={fadeUp} className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13px] font-semibold text-ink/65">
               Теория короткая — теперь закрепим её на практике: {total} {plural(total, 'упражнение', 'упражнения', 'упражнений')}.
             </p>
             <Button variant="primary" size="lg" onClick={scrollToQuiz} iconRight={<ArrowRight size={17} />}>
               Перейти к упражнениям
             </Button>
-          </motion.div>
+          </div>
         </div>
-      </motion.article>
+      </article>
 
       {/* ── Упражнения ───────────────────────────────────────────────────── */}
       <div ref={quizRef} className="scroll-mt-24 pt-7">
         {finished && result ? (
-          <motion.section
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: EASE_OUT }}
+          <section
             className="card overflow-hidden"
           >
             <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
@@ -348,7 +341,7 @@ function LessonRunner({
                 </Button>
               </div>
             </div>
-          </motion.section>
+          </section>
         ) : (
           <section>
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -369,13 +362,8 @@ function LessonRunner({
             </div>
             <ProgressBar value={progressPct} tone="violet" className="mb-4 h-2" />
 
-            <AnimatePresence mode="wait">
-              <motion.div
+<div
                 key={`${rule.id}-${index}-${answers.length === 0 ? 'fresh' : 'run'}`}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: EASE_OUT }}
                 className="card p-5 sm:p-7"
               >
                 <div className="flex flex-wrap items-center gap-2">
@@ -399,12 +387,10 @@ function LessonRunner({
                     const showCorrect = answered && idx === current.correct;
                     const showWrong = answered && chosen && idx !== current.correct;
                     return (
-                      <motion.button
+                      <button
                         key={`${option}-${idx}`}
                         type="button"
                         disabled={answered}
-                        whileHover={answered ? undefined : { scale: 1.008 }}
-                        whileTap={answered ? undefined : { scale: 0.992 }}
                         onClick={() => choose(idx)}
                         className={cx(
                           'flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-semibold leading-snug transition-colors duration-200',
@@ -425,18 +411,13 @@ function LessonRunner({
                           {showCorrect ? <CheckCircle2 size={17} /> : showWrong ? <XCircle size={17} /> : OPTION_LETTERS[idx]}
                         </span>
                         <span className="min-w-0 flex-1">{option}</span>
-                      </motion.button>
+                      </button>
                     );
                   })}
                 </div>
 
-                <AnimatePresence initial={false}>
-                  {answered && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+{answered && (
+                    <div
                       className={cx(
                         'mt-5 rounded-2xl border px-4 py-3.5',
                         isCorrect ? 'border-silver/40 bg-silver/[0.08]' : 'border-ember/40 bg-ember/[0.08]',
@@ -446,11 +427,9 @@ function LessonRunner({
                         {isCorrect ? 'Верно!' : 'Не совсем. Правильный ответ подсвечен зелёным.'}
                       </p>
                       <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink/70">{exercise.explanation}</p>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
-
-                <div className="mt-6 flex items-center justify-end">
+<div className="mt-6 flex items-center justify-end">
                   <Button
                     variant={answered ? 'primary' : 'soft'}
                     size="lg"
@@ -461,10 +440,8 @@ function LessonRunner({
                     {index + 1 >= total ? 'Показать результат' : 'Следующее упражнение'}
                   </Button>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <p className="mt-4 text-center text-[12px] font-semibold text-ink/65">
+              </div>
+<p className="mt-4 text-center text-[12px] font-semibold text-ink/65">
               Правило засчитывается как освоенное при {Math.ceil(total * 0.6)} и более верных ответах из {total}.
             </p>
           </section>

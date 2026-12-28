@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { clamp, cx } from '../../lib/utils';
 
 type Tone = 'ink' | 'lime' | 'violet' | 'coral' | 'sky' | 'mint' | 'white' | 'sun';
@@ -29,6 +28,7 @@ export function ProgressBar({
   delay?: number;
   label?: string;
 }) {
+  void delay;
   const p = clamp(value, 0, 100);
   return (
     <div
@@ -39,12 +39,9 @@ export function ProgressBar({
       aria-label={label}
       className={cx('h-2 w-full overflow-hidden rounded-full bg-ink/[0.07]', className)}
     >
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: p / 100 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay }}
-        style={{ originX: 0 }}
+      <div
         className={cx('h-full w-full rounded-full', TONES[tone], barClassName)}
+        style={{ width: `${p}%` }}
       />
     </div>
   );

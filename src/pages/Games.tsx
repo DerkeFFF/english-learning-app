@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,7 +27,6 @@ import { RingProgress } from '../components/ui/RingProgress';
 import { WordVisual } from '../components/WordVisual';
 import { useSpeech } from '../hooks/useSpeech';
 import { getAllWords } from '../data/words';
-import { fadeUp, staggerContainer, viewportOnce } from '../lib/motion';
 import { pickGamePool } from '../lib/stats';
 import { playSound } from '../lib/sound';
 import { cx, plural, shuffle } from '../lib/utils';
@@ -288,8 +286,8 @@ function GameRound({
     const percent = total ? Math.round((correct / total) * 100) : 0;
     const xp = correct * 2 + 2;
     return (
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mx-auto max-w-2xl">
-        <motion.div variants={fadeUp} className="card overflow-hidden">
+      <div className="mx-auto max-w-2xl">
+        <div className="card overflow-hidden">
           <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
@@ -355,8 +353,8 @@ function GameRound({
               </Button>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     );
   }
 
@@ -390,13 +388,7 @@ function GameRound({
         <ProgressBar value={progress} tone="ink" className="h-2" />
       </div>
 
-      <motion.div
-        key={`${mode}-${index}`}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="card mt-5 p-5 sm:p-7"
-      >
+      <div className="card mt-5 p-5 sm:p-7">
         {/* ── Режим 1: перевод по картинке ─────────────────────────────── */}
         {mode === 'picture' && choiceQ && (
           <>
@@ -413,12 +405,10 @@ function GameRound({
                 const showCorrect = answered && isAnswer;
                 const showWrong = answered && isChosen && !isAnswer;
                 return (
-                  <motion.button
+                  <button
                     key={opt.id}
                     type="button"
                     disabled={answered}
-                    whileHover={answered ? undefined : { scale: 1.015 }}
-                    whileTap={answered ? undefined : { scale: 0.985 }}
                     onClick={() => choose(idx)}
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[14px] font-bold leading-snug transition-colors',
@@ -437,7 +427,7 @@ function GameRound({
                       {OPTION_LETTERS[idx]}
                     </span>
                     <span className="min-w-0 flex-1">{opt.translation}</span>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
@@ -511,16 +501,13 @@ function GameRound({
               {letterQ.tiles.map((ch, tileIdx) => {
                 const used = placed.includes(tileIdx);
                 return (
-                  <motion.button
+                  <button
                     key={tileIdx}
                     type="button"
                     disabled={used || answered || letterStatus !== 'idle'}
-                    whileHover={used || answered ? undefined : { scale: 1.08, y: -3 }}
-                    whileTap={used || answered ? undefined : { scale: 0.94 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 24 }}
                     onClick={() => handleTile(tileIdx)}
                     className={cx(
-                      'grid h-12 w-11 place-items-center rounded-2xl border-2 font-display text-[20px] font-semibold transition-colors sm:h-13 sm:w-12',
+                      'grid h-12 w-11 place-items-center rounded-2xl border-2 font-display text-[20px] font-semibold transition-colors active:scale-95 sm:h-13 sm:w-12',
                       used
                         ? 'border-transparent bg-ink/[0.05] text-ink/20'
                         : 'border-ink/10 bg-surface text-ink shadow-soft hover:border-ink/30',
@@ -528,7 +515,7 @@ function GameRound({
                     aria-label={`Буква ${ch}`}
                   >
                     {ch}
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
@@ -609,12 +596,10 @@ function GameRound({
                 const showCorrect = answered && isAnswer;
                 const showWrong = answered && isChosen && !isAnswer;
                 return (
-                  <motion.button
+                  <button
                     key={opt.id}
                     type="button"
                     disabled={answered}
-                    whileHover={answered ? undefined : { scale: 1.015 }}
-                    whileTap={answered ? undefined : { scale: 0.985 }}
                     onClick={() => choose(idx)}
                     className={cx(
                       'flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-extrabold leading-snug transition-colors',
@@ -633,7 +618,7 @@ function GameRound({
                       {OPTION_LETTERS[idx]}
                     </span>
                     <span className="min-w-0 flex-1">{opt.word}</span>
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
@@ -647,7 +632,7 @@ function GameRound({
             )}
           </>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -668,12 +653,7 @@ function AnswerFeedback({
   isLast: boolean;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-      className="mt-5"
-    >
+    <div className="mt-5">
       <div
         className={cx(
           'flex items-center gap-3 rounded-2xl border px-4 py-3.5',
@@ -698,7 +678,7 @@ function AnswerFeedback({
           {isLast ? 'Показать результат' : 'Следующее слово'}
         </Button>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -775,7 +755,7 @@ export function GamesPage() {
       />
 
       {/* ── Общая статистика ─────────────────────────────────────────────── */}
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="mb-6 grid grid-cols-3 gap-3">
+      <div className="mb-6 grid grid-cols-3 gap-3">
         {[
           { label: 'Раундов сыграно', value: sessions, icon: Gamepad2, tone: 'bg-night text-accent' },
           { label: 'Точность ответов', value: `${accuracy}%`, icon: Target, tone: 'bg-accent/50 text-ink' },
@@ -783,7 +763,7 @@ export function GamesPage() {
         ].map((s) => {
           const Icon = s.icon;
           return (
-            <motion.div key={s.label} variants={fadeUp} className="card flex items-center gap-3 p-4">
+            <div key={s.label} className="card flex items-center gap-3 p-4">
               <span className={cx('grid h-10 w-10 shrink-0 place-items-center rounded-2xl', s.tone)}>
                 <Icon size={18} />
               </span>
@@ -791,29 +771,18 @@ export function GamesPage() {
                 <p className="font-display text-[22px] font-semibold leading-none text-ink">{s.value}</p>
                 <p className="mt-1 text-[11.5px] font-bold leading-snug text-ink/60">{s.label}</p>
               </div>
-            </motion.div>
+            </div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* ── Карточки режимов ─────────────────────────────────────────────── */}
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="show"
-        className="grid gap-4 lg:grid-cols-3"
-      >
+      <div className="grid gap-4 lg:grid-cols-3">
         {MODES.map((m) => {
           const Icon = m.icon;
           const unavailable = m.id === 'listening' && pool.length < 4;
           return (
-            <motion.article
-              key={m.id}
-              variants={fadeUp}
-              whileHover={{ y: -5 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              className="card flex flex-col overflow-hidden"
-            >
+            <article key={m.id} className="card flex flex-col overflow-hidden">
               <div className={cx('relative h-36 overflow-hidden bg-gradient-to-br p-5', m.accent)}>
                 <span
                   className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/40"
@@ -856,19 +825,13 @@ export function GamesPage() {
                   </Button>
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* ── Как это влияет на прогресс ───────────────────────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6"
-      >
+      <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-start gap-3.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-silver/12 text-silver">
             <Lightbulb size={20} />
@@ -884,7 +847,7 @@ export function GamesPage() {
         <Button variant="outline" size="sm" onClick={() => navigate('/vocabulary')} className="shrink-0">
           Открыть словарь
         </Button>
-      </motion.section>
+      </section>
     </div>
   );
 }

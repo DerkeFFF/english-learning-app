@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import {
+﻿import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
@@ -29,7 +28,6 @@ import { WordVisual } from '../components/WordVisual';
 import { GRAMMAR_RULES } from '../data/grammar';
 import { STAGE_ACCENT, STAGES } from '../data/stages';
 import { getAllWords } from '../data/words';
-import { fadeUp, listItem, staggerContainer, viewportOnce } from '../lib/motion';
 import { computeDailyGoal, LEVEL_META, SKILL_SHORT } from '../lib/plan';
 import {
   activeDayStreak,
@@ -123,11 +121,10 @@ export function DashboardPage() {
         }
       />
 
-      <motion.div variants={staggerContainer} initial="hidden" animate="show" className="space-y-5">
+      <div className="space-y-5">
         {/* ── Цель дня + слово дня ──────────────────────────────────────── */}
         <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">
-          <motion.section
-            variants={fadeUp}
+          <section
             className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-white sm:p-8"
           >
             <div
@@ -233,10 +230,10 @@ export function DashboardPage() {
                 </RingProgress>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {wordOfDay && (
-            <motion.section variants={fadeUp} className="card flex flex-col p-4 sm:p-5">
+            <section className="card flex flex-col p-4 sm:p-5">
               <div className="flex items-center justify-between px-1">
                 <p className="eyebrow">Слово дня</p>
                 <Badge tone={LEVEL_TONES[wordOfDay.level] ?? 'neutral'}>{wordOfDay.level}</Badge>
@@ -266,7 +263,7 @@ export function DashboardPage() {
               >
                 Открыть в словаре <ArrowUpRight size={14} />
               </button>
-            </motion.section>
+            </section>
           )}
         </div>
 
@@ -309,7 +306,7 @@ export function DashboardPage() {
           ].map((s) => {
             const Icon = s.icon;
             return (
-              <motion.div key={s.label} variants={fadeUp} className="card p-4 sm:p-5">
+              <div key={s.label} className="card p-4 sm:p-5">
                 <div className="flex items-center justify-between">
                   <span className={cx('grid h-10 w-10 place-items-center rounded-2xl', s.tone)}>
                     <Icon size={19} />
@@ -326,18 +323,14 @@ export function DashboardPage() {
                   <ProgressBar value={s.progress} tone="sun" className="mt-3 h-1.5" delay={0.2} />
                 ) : null}
                 <p className="mt-2.5 text-[12px] font-semibold text-ink/60">{s.note}</p>
-              </motion.div>
+              </div>
             );
           })}
         </div>
 
         {/* ── Активность + уровень ───────────────────────────────────────── */}
         <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-          <motion.section
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
+          <section
             className="card p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-end justify-between gap-2">
@@ -352,18 +345,14 @@ export function DashboardPage() {
             </div>
 
             <div className="mt-6 flex h-44 items-end gap-2 sm:gap-3">
-              {week.map((day, i) => (
+              {week.map((day) => (
                 <div key={day.key} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
                   <span className={cx('text-[10.5px] font-extrabold', day.xp > 0 ? 'text-ink/60' : 'text-transparent')}>
                     {day.xp > 0 ? `${day.xp}` : '0'}
                   </span>
                   <div className="flex h-full w-full items-end justify-center">
-                    <motion.div
-                      initial={{ scaleY: 0, opacity: 0.4 }}
-                      whileInView={{ scaleY: 1, opacity: 1 }}
-                      viewport={viewportOnce}
-                      transition={{ duration: 0.55, delay: 0.05 * i, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ height: `${Math.max(day.xp > 0 ? 14 : 6, (day.xp / maxXp) * 100)}%`, originY: 1 }}
+                    <div
+                      style={{ height: `${Math.max(day.xp > 0 ? 14 : 6, (day.xp / maxXp) * 100)}%` }}
                       className={cx(
                         'w-full max-w-[44px] rounded-t-xl',
                         day.isToday
@@ -390,13 +379,9 @@ export function DashboardPage() {
               Высота столбца — XP за день: слова, повторения, правила, игры и экзаменационные задания.
               {xpToday === 0 && ' Сегодня график ещё пуст — самое время начать.'}
             </p>
-          </motion.section>
+          </section>
 
-          <motion.section
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={viewportOnce}
+          <section
             className="card flex flex-col p-5 sm:p-6"
           >
             <div className="flex items-start justify-between gap-3">
@@ -462,11 +447,11 @@ export function DashboardPage() {
                 Пройти тест заново
               </Button>
             </div>
-          </motion.section>
+          </section>
         </div>
 
         {/* ── Продолжить обучение ────────────────────────────────────────── */}
-        <motion.section variants={fadeUp} initial="hidden" whileInView="show" viewport={viewportOnce}>
+        <section>
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div>
               <p className="eyebrow">Продолжить обучение</p>
@@ -484,12 +469,8 @@ export function DashboardPage() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-            <motion.article
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              className="glass-panel relative overflow-hidden rounded-[28px] p-6 text-white"
+            <article
+                      className="glass-panel relative overflow-hidden rounded-[28px] p-6 text-white"
             >
               <div
                 className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full opacity-25"
@@ -541,24 +522,15 @@ export function DashboardPage() {
                   </button>
                 </div>
               </div>
-            </motion.article>
+            </article>
 
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              className="grid gap-3 sm:grid-cols-2"
-            >
+            <div className="grid gap-3 sm:grid-cols-2">
               {QUICK_ACTIONS.map((a) => {
                 const Icon = a.icon;
                 return (
-                  <motion.button
+                  <button
                     key={a.to}
-                    variants={listItem}
                     type="button"
-                    whileHover={{ scale: 1.015, y: -2 }}
-                    whileTap={{ scale: 0.985 }}
                     onClick={() => navigate(a.to)}
                     className="card group flex items-center gap-3.5 p-4 text-left transition-colors hover:border-ink/15"
                   >
@@ -570,13 +542,13 @@ export function DashboardPage() {
                       <span className="mt-0.5 block truncate text-[12px] font-semibold text-ink/60">{a.note}</span>
                     </span>
                     <ArrowUpRight size={17} className="shrink-0 text-ink/65 transition-colors group-hover:text-ink" />
-                  </motion.button>
+                  </button>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
-        </motion.section>
-      </motion.div>
+        </section>
+      </div>
     </div>
   );
 }

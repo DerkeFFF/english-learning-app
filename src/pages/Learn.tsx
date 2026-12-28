@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   BookOpen,
   CheckCircle2,
@@ -25,7 +24,6 @@ import { ModuleIcon } from '../components/WordIcon';
 import { GRAMMAR_RULES, grammarByStage } from '../data/grammar';
 import { MODULES, STAGES, STAGE_ACCENT, modulesByStage } from '../data/stages';
 import { getAllWords, wordsByModule } from '../data/words';
-import { fadeUp, listItem, staggerContainer, viewportOnce } from '../lib/motion';
 import { computeDailyGoal } from '../lib/plan';
 import { moduleCounts, stageCounts } from '../lib/stats';
 import { cx, plural } from '../lib/utils';
@@ -91,12 +89,7 @@ export function LearnPage() {
       />
 
       {/* ── Умная сессия ─────────────────────────────────────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        animate="show"
-        className="glass-panel relative mb-7 overflow-hidden rounded-[30px] p-5 text-white sm:p-7"
-      >
+      <section className="glass-panel relative mb-7 overflow-hidden rounded-[30px] p-5 text-white sm:p-7">
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
           style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
@@ -157,10 +150,10 @@ export function LearnPage() {
             )}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ── Этапы ────────────────────────────────────────────────────────── */}
-      <motion.div variants={fadeUp} initial="hidden" animate="show" className="mb-5">
+      <div className="mb-5">
         <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {STAGES.map((s) => {
             const key = String(s.id) as StageTab;
@@ -207,16 +200,10 @@ export function LearnPage() {
             );
           })}
         </div>
-      </motion.div>
+      </div>
 
       {/* ── Баннер этапа ─────────────────────────────────────────────────── */}
-      <motion.section
-        key={stage.id}
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="card mb-5 p-5 sm:p-6"
-      >
+      <section className="card mb-5 p-5 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -263,16 +250,10 @@ export function LearnPage() {
             </button>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ── Модули ───────────────────────────────────────────────────────── */}
-      <motion.div
-        key={`modules-${stageId}`}
-        variants={staggerContainer}
-        initial="hidden"
-        animate="show"
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-      >
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {modules.map((mod) => {
           const counts = moduleCounts(mod.id, srs, customWords);
           const accent = STAGE_ACCENT[mod.accent];
@@ -280,13 +261,7 @@ export function LearnPage() {
           const complete = counts.total > 0 && counts.percent === 100;
           const modWords = getAllWords(customWords).filter((w) => w.moduleId === mod.id);
           return (
-            <motion.article
-              key={mod.id}
-              variants={listItem}
-              whileHover={{ y: -4 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-              className="card flex flex-col p-5"
-            >
+            <article key={mod.id} className="card flex flex-col p-5">
               <div className="flex items-start justify-between gap-3">
                 <span className={cx('grid h-12 w-12 shrink-0 place-items-center rounded-2xl', accent.bg, accent.text)}>
                   <ModuleIcon name={mod.icon} size={22} />
@@ -373,19 +348,13 @@ export function LearnPage() {
                   Слова
                 </Button>
               </div>
-            </motion.article>
+            </article>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* ── Подсказка снизу ──────────────────────────────────────────────── */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6"
-      >
+      <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-start gap-3.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink/[0.06] text-ink">
             <Clock3 size={20} />
@@ -402,7 +371,7 @@ export function LearnPage() {
         <Button variant="outline" size="sm" onClick={() => navigate('/vocabulary?add=1')} className="shrink-0">
           Добавить своё слово
         </Button>
-      </motion.section>
+      </section>
 
       {/* ── Модалка со словами модуля ────────────────────────────────────── */}
       <Modal
