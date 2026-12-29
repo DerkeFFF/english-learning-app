@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Emoji3D } from '../components/Emoji3D';
 import { SpeakButton } from '../components/SpeakButton';
 import { Badge, LEVEL_TONES } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -552,13 +553,29 @@ function WordDetail({
 }
 
 // ── Форма добавления слова ────────────────────────────────────────────────
+/** Набор 3D-иконок для своих слов: хранимые ключи-эмодзи, рендерятся только как <img>. */
+const CUSTOM_ICON_OPTIONS = [
+  { emoji: '📝', label: 'Заметка' },
+  { emoji: '📚', label: 'Книги' },
+  { emoji: '📖', label: 'Книга' },
+  { emoji: '💡', label: 'Идея' },
+  { emoji: '🎯', label: 'Цель' },
+  { emoji: '🌟', label: 'Звезда' },
+  { emoji: '🔥', label: 'Огонь' },
+  { emoji: '🧠', label: 'Память' },
+  { emoji: '💬', label: 'Речь' },
+  { emoji: '🔍', label: 'Поиск' },
+  { emoji: '🌍', label: 'Мир' },
+  { emoji: '⭐', label: 'Важное' },
+] as const;
+
 function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
   const { addCustomWord } = useProgress();
   const [word, setWord] = useState('');
   const [translation, setTranslation] = useState('');
   const [phonetic, setPhonetic] = useState('');
   const [level, setLevel] = useState<CEFR>('B1');
-  const [emoji, setEmoji] = useState('');
+  const [icon, setIcon] = useState<string>('📝');
   const [exampleEn, setExampleEn] = useState('');
   const [exampleRu, setExampleRu] = useState('');
   const [definition, setDefinition] = useState('');
@@ -580,7 +597,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
       translation: translation.trim(),
       phonetic: phonetic.trim() || undefined,
       level,
-      emoji: emoji.trim() || undefined,
+      emoji: icon,
       exampleEn: exampleEn.trim() || undefined,
       exampleRu: exampleRu.trim() || undefined,
       definition: definition.trim() || undefined,
@@ -627,32 +644,57 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
             placeholder="/rɪˈzɪliənt/"
           />
         </label>
-        <div className="grid grid-cols-[1fr_110px] gap-3">
-          <label className="block">
-            <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Уровень</span>
-            <select
-              className="field cursor-pointer"
-              value={level}
-              onChange={(e) => setLevel(e.target.value as CEFR)}
-            >
-              {CEFR_ORDER.map((lv) => (
-                <option key={lv} value={lv}>
-                  {lv}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Эмодзи</span>
-            <input
-              className="field text-center"
-              value={emoji}
-              onChange={(e) => setEmoji(e.target.value)}
-              placeholder="Вставьте эмодзи"
-              maxLength={8}
-            />
-          </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">Уровень</span>
+          <select
+            className="field cursor-pointer"
+            value={level}
+            onChange={(e) => setLevel(e.target.value as CEFR)}
+          >
+            {CEFR_ORDER.map((lv) => (
+              <option key={lv} value={lv}>
+                {lv}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <span className="mb-1.5 block text-[12px] font-extrabold uppercase tracking-wide text-ink/65">
+          3D-иконка слова
+        </span>
+        <div
+          role="radiogroup"
+          aria-label="3D-иконка слова"
+          className="grid grid-cols-6 gap-2 sm:grid-cols-12"
+        >
+          {CUSTOM_ICON_OPTIONS.map((option) => {
+            const selected = icon === option.emoji;
+            return (
+              <button
+                key={option.emoji}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                aria-label={option.label}
+                title={option.label}
+                onClick={() => setIcon(option.emoji)}
+                className={cx(
+                  'grid aspect-square place-items-center rounded-xl border transition-colors',
+                  selected
+                    ? 'border-accent bg-accent/15 shadow-[0_0_0_3px_rgb(184_163_137_/_0.16)]'
+                    : 'border-line bg-[#121212] hover:border-accent/45',
+                )}
+              >
+                <Emoji3D emoji={option.emoji} className="h-7 w-7 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]" />
+              </button>
+            );
+          })}
         </div>
+        <p className="mt-1.5 text-[11.5px] font-semibold text-ink/55">
+          Объёмная 3D-картинка на карточке слова; системные эмодзи не используются.
+        </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

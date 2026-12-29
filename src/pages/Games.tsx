@@ -29,6 +29,7 @@ import { WordVisual } from '../components/WordVisual';
 import { useSpeech } from '../hooks/useSpeech';
 import { getAllWords } from '../data/words';
 import { pickGamePool } from '../lib/stats';
+import { wordIconFile } from '../data/wordIcons';
 import { playSound } from '../lib/sound';
 import { cx, plural, shuffle } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
@@ -452,8 +453,9 @@ function GameRound({
                 aria-hidden
               >
                 <Emoji3D
+                  file={wordIconFile(letterQ.word)}
                   emoji={letterQ.word.emoji}
-                  className="h-16 w-16"
+                  className="h-16 w-16 drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
                   fallback={
                     <span className="font-display text-2xl font-bold text-accent">
                       {letterQ.word.word.charAt(0).toUpperCase()}

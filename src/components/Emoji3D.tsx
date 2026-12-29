@@ -9,19 +9,22 @@ import { cx } from '../lib/utils';
  */
 export function Emoji3D({
   emoji,
+  file: fileProp,
   className,
   alt,
   fallback = null,
   loading = 'lazy',
 }: {
   emoji?: string;
+  /** Готовое имя файла из public/emoji3d (например, из wordIconFile); приоритетнее emoji. */
+  file?: string | null;
   className?: string;
   /** Если задан — иконка считается смысловой; иначе декоративная (aria-hidden). */
   alt?: string;
   fallback?: ReactNode;
   loading?: 'lazy' | 'eager';
 }) {
-  const file = emoji3dFile(emoji);
+  const file = fileProp !== undefined ? fileProp : emoji3dFile(emoji);
   const [failed, setFailed] = useState<string | null>(null);
 
   if (!file || failed === file) return <>{fallback}</>;

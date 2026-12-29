@@ -1,6 +1,7 @@
 import { Loader2, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { CURATED_IMAGES } from '../data/curatedImages';
+import { wordIconFile } from '../data/wordIcons';
 import { fetchOpenverseImage, openverseCredit, resolveImage } from '../lib/images';
 import { cx } from '../lib/utils';
 import { useProgress } from '../store/ProgressContext';
@@ -17,21 +18,37 @@ const SIZE_CLASS: Record<VisualSize, string> = {
   fill: 'h-full w-full min-h-0 rounded-2xl',
 };
 
+/**
+ * Размер 3D-иконки: в карточках держим 80–110 px, чтобы объём читался,
+ * но не перекрывал водяной знак и декоративные точки.
+ */
 const ICON_CLASS: Record<VisualSize, string> = {
-  xs: 'h-9 w-9',
-  sm: 'h-[72px] w-[72px]',
-  md: 'h-24 w-24 sm:h-32 sm:w-32',
-  lg: 'h-28 w-28 sm:h-40 sm:w-40',
-  fill: 'h-32 w-32 sm:h-44 sm:w-44',
+  xs: 'h-10 w-10',
+  sm: 'h-20 w-20',
+  md: 'h-24 w-24 sm:h-[104px] sm:w-[104px]',
+  lg: 'h-24 w-24 sm:h-[108px] sm:w-[108px]',
+  fill: 'h-[96px] w-[96px] sm:h-[110px] sm:w-[110px]',
+};
+
+/** Полупрозрачная первая буква слова-водяной знак на фоне сцены. */
+const WATERMARK_CLASS: Record<VisualSize, string> = {
+  xs: 'text-[2.75rem]',
+  sm: 'text-[9rem]',
+  md: 'text-[9rem] sm:text-[10rem]',
+  lg: 'text-[9.5rem] sm:text-[10.5rem]',
+  fill: 'text-[9.5rem] sm:text-[11rem]',
 };
 
 const FALLBACK_CLASS: Record<VisualSize, string> = {
   xs: 'h-10 w-10 text-lg',
-  sm: 'h-14 w-14 text-2xl',
+  sm: 'h-16 w-16 text-2xl',
   md: 'h-20 w-20 text-4xl sm:h-24 sm:w-24',
   lg: 'h-24 w-24 text-5xl sm:h-28 sm:w-28',
   fill: 'h-24 w-24 text-4xl sm:h-28 sm:w-28',
 };
+
+/** Лёгкая объёмная тень под 3D-иконкой (статичный CSS filter, без анимации). */
+const ICON_SHADOW = 'drop-shadow-[0_10px_16px_rgba(0,0,0,0.55)]';
 
 /** Спокойный тёмный фон иллюстрации с мягкими тёплыми пятнами — без синих/зелёных оттенков. */
 const STAGE_BACKGROUND =
@@ -102,10 +119,11 @@ export function WordVisual({
   };
 
   const initial = (word.word || '?').trim().charAt(0).toUpperCase();
+  const iconFile = wordIconFile(word);
   const fallback = (
     <span
       className={cx(
-        'grid shrink-0 place-items-center rounded-full border border-line bg-[#1A1A1A] font-display font-bold text-accent',
+        'grid shrink-0 place-items-center rounded-full border border-line bg-gradient-to-br from-[#26231F] to-[#151515] font-display font-bold text-accent shadow-[0_10px_16px_rgba(0,0,0,0.55)]',
         FALLBACK_CLASS[size],
       )}
       aria-hidden
@@ -148,20 +166,28 @@ export function WordVisual({
           />
           {size !== 'xs' && (
             <>
-              <span className="pointer-events-none absolute left-[14%] top-[18%] h-10 w-10 rounded-full border border-white/[0.08] sm:h-14 sm:w-14" />
-              <span className="pointer-events-none absolute bottom-[16%] right-[14%] h-2.5 w-2.5 rounded-full bg-accent/50" />
-              <span className="pointer-events-none absolute right-[24%] top-[20%] h-1.5 w-1.5 rounded-full bg-white/25" />
-              <span className="pointer-events-none absolute inset-0 flex items-center justify-center font-display text-[7.5rem] font-bold leading-none text-white/[0.035]">
+              <span className="pointer-events-none absolute left-[12%] top-[15%] h-10 w-10 rounded-full border border-white/[0.08] sm:h-14 sm:w-14" />
+              <span className="pointer-events-none absolute bottom-[15%] right-[13%] h-2.5 w-2.5 rounded-full bg-accent/55" />
+              <span className="pointer-events-none absolute right-[22%] top-[18%] h-1.5 w-1.5 rounded-full bg-white/30" />
+              <span className="pointer-events-none absolute bottom-[26%] left-[17%] h-1.5 w-1.5 rounded-full bg-accent/35" />
+              {/* Крупная полупрозрачная первая буква слова на фоне сцены */}
+              <span
+                className={cx(
+                  'pointer-events-none absolute inset-0 flex select-none items-center justify-center font-display font-bold leading-none tracking-tight text-white/[0.08]',
+                  WATERMARK_CLASS[size],
+                )}
+              >
                 {initial}
               </span>
             </>
           )}
           <Emoji3D
+            file={iconFile}
             emoji={word.emoji}
             alt={word.translation}
             fallback={fallback}
             loading={size === 'fill' || size === 'lg' ? 'eager' : 'lazy'}
-            className={cx('relative z-10', ICON_CLASS[size])}
+            className={cx('relative z-10', ICON_SHADOW, ICON_CLASS[size])}
           />
         </div>
       )}

@@ -217,6 +217,18 @@ export const EMOJI_3D_FILES: Record<string, string> = {
   '🪟': '1fa9f',
   '🪫': '1faab',
   '🫴': '1faf4',
+  // Составные эмодзи и редкие символы из слов словаря (ключ без вариативного селектора FE0F).
+  '👨‍👩‍👧‍👦': '1f468-200d-1f469-200d-1f467-200d-1f466',
+  '👩‍🏫': '1f469-200d-1f3eb',
+  '👨‍⚕': '1f468-200d-2695-fe0f',
+  '🧑‍💼': '1f9d1-200d-1f4bc',
+  '⏭': '23ed-fe0f',
+  '⏮': '23ee-fe0f',
+  '⏰': '23f0',
+  '⏱': '23f1-fe0f',
+  '⏳': '23f3',
+  '⭐': '2b50',
+  '↔': '2194-fe0f',
 };
 
 export function emoji3dFile(emoji: string | undefined): string | null {
