@@ -17,6 +17,7 @@
 } from 'lucide-react';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Emoji3D } from '../components/Emoji3D';
 import { Badge, LEVEL_TONES } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -138,7 +139,8 @@ export function DashboardPage() {
                   <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">Цель на сегодня</p>
                   {goal.complete && (
                     <span className="rounded-full bg-accent px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-night">
-                      Выполнено 🎉
+                      Выполнено
+                      <Emoji3D emoji="🎉" className="ml-1 inline-block h-3.5 w-3.5 align-[-2px]" />
                     </span>
                   )}
                 </div>

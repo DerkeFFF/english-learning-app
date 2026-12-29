@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Emoji3D } from '../components/Emoji3D';
 import { Button } from '../components/ui/Button';
 import { GRAMMAR_RULES } from '../data/grammar';
 import { READING_PASSAGES } from '../data/exam';
@@ -184,10 +185,13 @@ export function WelcomePage() {
             />
             <div className="card absolute left-0 top-6 w-[230px] rounded-[28px] p-3 text-ink sm:w-[250px]">
               <div
-                className="flex aspect-[16/11] items-center justify-center rounded-2xl text-[76px]"
-                style={{ background: 'linear-gradient(135deg, #34302D 0%, #2A2624 100%)' }}
+                className="flex aspect-[16/11] items-center justify-center overflow-hidden rounded-2xl border border-line"
+                style={{
+                  background:
+                    'radial-gradient(circle at 22% 18%, rgb(184 163 137 / 0.24), transparent 52%), radial-gradient(circle at 82% 85%, rgb(201 139 122 / 0.16), transparent 55%), linear-gradient(155deg, #1D1B19 0%, #121212 70%)',
+                }}
               >
-                🍎
+                <Emoji3D emoji="🍎" className="h-24 w-24" loading="eager" />
               </div>
               <div className="px-1.5 pb-1 pt-3">
                 <p className="font-display text-[21px] font-semibold leading-none">apple</p>
@@ -234,7 +238,7 @@ export function WelcomePage() {
                 </div>
               </div>
               <div className="mt-3 flex items-center gap-2 rounded-2xl bg-paper/70 px-3 py-2 text-[12px] font-bold text-ink/70">
-                <span className="text-base">🔥</span> Серия: 12 дней подряд
+                <Emoji3D emoji="🔥" className="h-4 w-4" /> Серия: 12 дней подряд
               </div>
             </div>
 

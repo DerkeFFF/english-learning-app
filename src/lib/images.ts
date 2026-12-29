@@ -6,7 +6,7 @@ import { hashString } from './utils';
  *  1) пользовательская ссылка (customImages);
  *  2) изображение, найденное через Openverse и сохранённое в discoveredImages;
  *  3) встроенная подборка curatedImages (собрана заранее по ключевым словам);
- *  4) яркая SVG/эмодзи-иллюстрация, которая работает офлайн всегда.
+ *  4) встроенная 3D-иконка Fluent Emoji на тёмной сцене (работает офлайн).
  */
 
 export interface ResolvedImage {

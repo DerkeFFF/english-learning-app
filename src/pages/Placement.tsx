@@ -542,7 +542,7 @@ export function PlacementPage() {
                         disabled={!supported}
                         className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/75 transition-colors hover:bg-white/10 disabled:opacity-40"
                       >
-                        🐢 Медленнее · 0.6x
+                        Медленнее · 0.6x
                       </button>
                       <button
                         type="button"

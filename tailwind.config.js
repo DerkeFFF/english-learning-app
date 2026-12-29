@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Единая палитра Dark Glassmorphism: значения читаются из CSS-переменных (см. src/index.css).
+// Единая палитра Deep Dark: значения читаются из CSS-переменных (см. src/index.css).
 const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
@@ -15,6 +15,7 @@ export default {
         paper: token('paper'),
         cream: token('cream'),
         surface: token('surface'),
+        line: token('line'),
         accent: token('accent'),
         silver: token('silver'),
         ember: token('ember'),

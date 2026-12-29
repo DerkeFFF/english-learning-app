@@ -118,7 +118,11 @@ export interface AppSettings {
   activeProfile: VoiceProfileId;
   voiceURI: string | null;
   rate: SpeechRate;
+  /** Громкость озвучки, 0–100 %. */
+  speechVolume: number;
   muted: boolean;
+  /** Громкость звуков интерфейса, 0–100 %. */
+  soundVolume: number;
   ttsProvider: 'browser' | 'openai' | 'elevenlabs';
   apiKey: string;
   elevenVoiceId: string;

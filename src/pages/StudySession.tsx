@@ -13,6 +13,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FlipCard } from '../components/FlipCard';
+import { SpeechVolumeControl } from '../components/SpeechVolumeControl';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { buildSessionQueue, type QueueItem } from '../lib/session';
@@ -268,7 +269,15 @@ function StudyRunner({
         <ProgressBar value={pct} tone="ink" className="h-2" />
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_260px] lg:items-start">
+      {/* Громкость озвучки рядом с карточкой: ползунок 0–100 %, сохраняется в localStorage */}
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[12px] font-semibold text-ink/60">
+          Озвучка — по кнопке динамика, без автозапуска
+        </p>
+        <SpeechVolumeControl className="rounded-full border border-line bg-[#121212] px-3 py-1.5" rangeClassName="fluenta-range-compact" />
+      </div>
+
+      <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_260px] lg:items-start">
         {/* Карточка */}
         <div>
           <div
@@ -359,7 +368,7 @@ function StudyRunner({
           <div className="mt-4 rounded-2xl bg-paper p-3 text-[12px] font-semibold leading-relaxed text-ink/65">
             <Sparkles size={14} className="mb-1 text-silver" />
             На обороте: перевод, примеры и — для уровней B1+ — определение на английском, синонимы и коллокации.
-            Слово озвучивается автоматически при перевороте.
+            Чтобы услышать слово или пример, нажмите на динамик: автозапуск отключён.
           </div>
         </aside>
       </div>

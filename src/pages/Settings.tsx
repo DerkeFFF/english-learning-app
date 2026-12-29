@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Emoji3D } from '../components/Emoji3D';
+import { SpeechVolumeControl } from '../components/SpeechVolumeControl';
 import { Badge, LEVEL_TONES } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
@@ -140,8 +142,14 @@ export function SettingsPage() {
                       active ? 'border-ink bg-night text-white' : 'border-transparent bg-paper text-ink hover:border-ink/15',
                     )}
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface text-[22px] shadow-soft">
-                      {p.flag}
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line bg-[#121212]">
+                      <Emoji3D
+                        emoji={p.flag}
+                        className="h-7 w-7"
+                        fallback={
+                          <span className="text-[11px] font-extrabold text-ink/65">{p.accent}</span>
+                        }
+                      />
                     </span>
                     <span className="min-w-0">
                       <span className="block font-display text-[16px] font-semibold leading-tight">{p.label}</span>
@@ -203,6 +211,17 @@ export function SettingsPage() {
                 </p>
               </div>
 
+              <div>
+                <span className="text-[13.5px] font-extrabold text-ink">Громкость озвучки</span>
+                <div className="mt-2.5 flex items-center gap-3">
+                  <SpeechVolumeControl className="w-full" rangeClassName="min-w-0 flex-1" label="Громкость озвучки" />
+                </div>
+                <p className="mt-2 text-[12px] font-semibold text-ink/60">
+                  0–100 %. Слова не запускаются автоматически: нажмите динамик на карточке. Значение сохраняется в этом
+                  браузере.
+                </p>
+              </div>
+
               <div className="flex flex-wrap items-center gap-2.5">
                 <Button variant="primary" onClick={testVoice} disabled={!supported} icon={<Play size={15} />}>
                   Проверить голос
@@ -218,27 +237,60 @@ export function SettingsPage() {
           </section>
 
           {/* ── Звук ──────────────────────────────────────────────────────── */}
-          <section className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-            <div className="flex items-start gap-3.5">
-              <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/65' : 'bg-accent text-night')}>
-                {settings.muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
-              </span>
-              <div>
-                <p className="font-display text-[16px] font-semibold text-ink">Звуки интерфейса</p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/65">
-                  Клики, переворот карточки, верный и неверный ответ, аккорд при выполнении дневной цели. Синтезируются
-                  прямо в браузере. Mute также доступен в шапке.
-                </p>
+          <section className="card p-5 sm:p-7">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                <span className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-2xl', settings.muted ? 'bg-ink/[0.06] text-ink/65' : 'bg-accent text-night')}>
+                  {settings.muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+                </span>
+                <div>
+                  <p className="font-display text-[16px] font-semibold text-ink">Звуки интерфейса</p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-ink/65">
+                    Мягкие «creamy» клики: низкий thocky-удар без резких высоких частот, переворот карточки, верный и
+                    неверный ответ, аккорд при выполнении дневной цели. Синтезируются прямо в браузере через Web Audio
+                    API. Mute также доступен в шапке.
+                  </p>
+                </div>
               </div>
+              <Button
+                variant={settings.muted ? 'primary' : 'outline'}
+                onClick={() => setSettings({ muted: !settings.muted })}
+                icon={settings.muted ? <Volume2 size={15} /> : <VolumeX size={15} />}
+                className="shrink-0"
+              >
+                {settings.muted ? 'Включить звук' : 'Выключить звук'}
+              </Button>
             </div>
-            <Button
-              variant={settings.muted ? 'primary' : 'outline'}
-              onClick={() => setSettings({ muted: !settings.muted })}
-              icon={settings.muted ? <Volume2 size={15} /> : <VolumeX size={15} />}
-              className="shrink-0"
-            >
-              {settings.muted ? 'Включить звук' : 'Выключить звук'}
-            </Button>
+
+            <div className="mt-5 border-t border-line pt-5">
+              <div className="flex items-center gap-3">
+                <label htmlFor="sound-volume" className="shrink-0 text-[13px] font-extrabold text-ink">
+                  Громкость звуков
+                </label>
+                <input
+                  id="sound-volume"
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={settings.soundVolume}
+                  disabled={settings.muted}
+                  aria-label="Громкость звуков интерфейса"
+                  aria-valuetext={`${settings.soundVolume}%`}
+                  onChange={(event) => setSettings({ soundVolume: Number(event.target.value) })}
+                  className="fluenta-range h-1.5 min-w-0 flex-1 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{
+                    background: `linear-gradient(to right, rgb(var(--accent)) ${settings.soundVolume}%, rgb(255 255 255 / 0.14) ${settings.soundVolume}%)`,
+                  }}
+                />
+                <span className="w-10 shrink-0 text-right text-[12px] font-extrabold tabular-nums text-ink/65">
+                  {settings.soundVolume}%
+                </span>
+              </div>
+              <p className="mt-2 text-[12px] font-semibold text-ink/60">
+                0–100 %. Отдельная громкость для кликов и сигналов интерфейса; сохраняется в этом браузере.
+              </p>
+            </div>
           </section>
 
           {/* ── TTS-провайдеры ────────────────────────────────────────────── */}

@@ -40,7 +40,7 @@ export function BackgroundOrbs() {
         className="absolute right-[8%] top-[42%] h-[300px] w-[300px] rounded-full border border-white/10"
         style={{
           background:
-            'radial-gradient(circle at 32% 26%, rgb(var(--accent) / 0.32), rgb(54 54 60 / 0.45) 46%, rgb(20 20 23 / 0.5) 74%)',
+            'radial-gradient(circle at 32% 26%, rgb(var(--accent) / 0.28), rgb(38 38 38 / 0.4) 46%, rgb(13 13 13 / 0.55) 74%)',
         }}
       />
 

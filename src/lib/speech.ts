@@ -129,6 +129,13 @@ export function resolveVoice(settings: AppSettings, voices: SpeechSynthesisVoice
   return pickVoiceForProfile(settings.activeProfile, voices);
 }
 
+/** Громкость озвучки из настроек (0–100 %) в диапазон Web Speech API (0–1). */
+export function speechVolume(settings: AppSettings): number {
+  const raw = Number(settings.speechVolume);
+  if (!Number.isFinite(raw)) return 1;
+  return Math.min(1, Math.max(0, raw / 100));
+}
+
 export interface SpeakOptions {
   settings: AppSettings;
   voices?: SpeechSynthesisVoice[];
@@ -157,7 +164,7 @@ export function speak(text: string, opts: SpeakOptions): boolean {
     }
     utterance.rate = opts.rate ?? opts.settings.rate;
     utterance.pitch = 1;
-    utterance.volume = 1;
+    utterance.volume = speechVolume(opts.settings);
     utterance.onstart = () => opts.onStart?.();
     utterance.onend = () => opts.onEnd?.();
     utterance.onerror = () => opts.onError?.();

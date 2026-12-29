@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Emoji3D } from '../components/Emoji3D';
 import { SpeakButton } from '../components/SpeakButton';
 import { Badge, LEVEL_TONES } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
@@ -66,7 +67,7 @@ const MODES: ModeInfo[] = [
     short: 'Собери слово',
     description: 'Видите перевод и образ — собирайте английское слово по буквам. Тренирует орфографию и активное вспоминание.',
     icon: Puzzle,
-    accent: 'from-[#2C2C33] to-[#222229]',
+    accent: 'from-[#2A2724] to-[#1C1A18]',
     iconBg: 'bg-silver text-night',
     bullets: ['10 слов', 'подсказка следующей буквы', 'только одиночные слова'],
   },
@@ -76,7 +77,7 @@ const MODES: ModeInfo[] = [
     short: 'Слушай и выбирай',
     description: 'Слушайте слово в выбранном голосе (US / UK, женский / мужской) и выбирайте, что прозвучало. Можно замедлить до 0.6x.',
     icon: Headphones,
-    accent: 'from-[#2B2D31] to-[#232528]',
+    accent: 'from-[#2B2A28] to-[#1D1C1A]',
     iconBg: 'bg-silver text-night',
     bullets: ['10 слов', 'повтор и скорость 0.6x', 'выбранный голос из настроек'],
   },
@@ -443,11 +444,22 @@ function GameRound({
             </h2>
             <div className="mt-5 flex flex-col items-center gap-3">
               <div
-                className="flex h-24 w-24 items-center justify-center rounded-3xl text-[56px] shadow-soft"
-                style={{ background: 'linear-gradient(135deg, #2C2C33 0%, #3A3A42 100%)' }}
+                className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-line"
+                style={{
+                  background:
+                    'radial-gradient(circle at 26% 20%, rgb(184 163 137 / 0.24), transparent 54%), linear-gradient(155deg, #1D1B19 0%, #121212 70%)',
+                }}
                 aria-hidden
               >
-                {letterQ.word.emoji || '📘'}
+                <Emoji3D
+                  emoji={letterQ.word.emoji}
+                  className="h-16 w-16"
+                  fallback={
+                    <span className="font-display text-2xl font-bold text-accent">
+                      {letterQ.word.word.charAt(0).toUpperCase()}
+                    </span>
+                  }
+                />
               </div>
               <p className="text-balance text-center font-display text-[22px] font-semibold leading-snug text-ink">
                 {letterQ.word.translation}
@@ -573,7 +585,7 @@ function GameRound({
                     onClick={() => speak(choiceQ.word.word, { rate: 0.6 })}
                     className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/75 transition-colors hover:bg-white/10"
                   >
-                    🐢 Медленнее · 0.6x
+                    Медленнее · 0.6x
                   </button>
                   <button
                     type="button"

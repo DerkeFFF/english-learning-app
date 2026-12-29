@@ -11,7 +11,7 @@ import {
 import { CEFR_ORDER } from '../data/stages';
 import { computeDailyGoal, defaultPlan, emptyActivity } from '../lib/plan';
 import { scheduleCard, type SrsSchedule } from '../lib/srs';
-import { playSound, setSoundMuted } from '../lib/sound';
+import { playSound, setSoundMuted, setSoundVolume } from '../lib/sound';
 import { daysBetweenKeys, shiftDateKey, slugToId, todayKey } from '../lib/utils';
 import type {
   AppSettings,
@@ -78,7 +78,9 @@ const DEFAULT_SETTINGS: AppSettings = {
   activeProfile: 'us-female',
   voiceURI: null,
   rate: 1,
+  speechVolume: 80,
   muted: false,
+  soundVolume: 70,
   ttsProvider: 'browser',
   apiKey: '',
   elevenVoiceId: '',
@@ -152,7 +154,9 @@ export function normalizeState(raw: unknown): AppState | null {
     theme: ['light', 'dark', 'system'].includes(rawSettings.theme ?? '')
       ? (rawSettings.theme as AppSettings['theme'])
       : base.settings.theme,
+    speechVolume: clampInt(rawSettings.speechVolume, 0, 100, base.settings.speechVolume),
     muted: Boolean(rawSettings.muted),
+    soundVolume: clampInt(rawSettings.soundVolume, 0, 100, base.settings.soundVolume),
     ttsProvider: ['browser', 'openai', 'elevenlabs'].includes(rawSettings.ttsProvider ?? '')
       ? (rawSettings.ttsProvider as AppSettings['ttsProvider'])
       : 'browser',
@@ -263,7 +267,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setSoundMuted(state.settings.muted);
-  }, [state.settings.muted]);
+    setSoundVolume(state.settings.soundVolume);
+  }, [state.settings.muted, state.settings.soundVolume]);
 
   useEffect(() => {
     try {
@@ -589,6 +594,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     stateRef.current = normalized;
     setState(normalized);
     setSoundMuted(normalized.settings.muted);
+    setSoundVolume(normalized.settings.soundVolume);
     return { ok: true };
   }, []);
 
@@ -597,6 +603,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     stateRef.current = fresh;
     setState(fresh);
     setSoundMuted(fresh.settings.muted);
+    setSoundVolume(fresh.settings.soundVolume);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {

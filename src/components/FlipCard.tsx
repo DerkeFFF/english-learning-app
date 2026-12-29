@@ -1,5 +1,4 @@
 import { BookOpen, Lightbulb, RotateCcw, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { playSound } from '../lib/sound';
 import { cx } from '../lib/utils';
 import type { Word } from '../types';
@@ -25,13 +24,8 @@ export function FlipCard({
   className?: string;
 }) {
   const advanced = ADVANCED_LEVELS.has(word.level);
-  const [autoSpeak, setAutoSpeak] = useState(false);
 
-  // При перевороте запускаем слово в озвучку (только если она поддерживается — кнопка сама проверит).
-  useEffect(() => {
-    if (flipped) setAutoSpeak(true);
-  }, [flipped]);
-
+  // Озвучка только по клику на динамик: при перевороте и смене карточки звук не запускается.
   const handleFlip = () => {
     playSound('flip');
     onFlip?.();
@@ -73,7 +67,7 @@ export function FlipCard({
                 <Badge tone="neutral">{word.pos}</Badge>
               </div>
             </div>
-            <SpeakButton text={word.word} variant="soft" autoPlay={autoSpeak} onAutoPlayed={() => setAutoSpeak(false)} />
+            <SpeakButton text={word.word} variant="soft" />
           </div>
           <div className="flex items-center justify-center gap-1.5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink/65">
             <RotateCcw size={12} />

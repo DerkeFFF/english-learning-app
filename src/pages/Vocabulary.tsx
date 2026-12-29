@@ -648,7 +648,7 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
               className="field text-center"
               value={emoji}
               onChange={(e) => setEmoji(e.target.value)}
-              placeholder="🧩"
+              placeholder="Вставьте эмодзи"
               maxLength={8}
             />
           </label>

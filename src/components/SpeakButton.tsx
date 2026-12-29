@@ -1,5 +1,4 @@
 import { Volume2 } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 import { useSpeech } from '../hooks/useSpeech';
 import { cx } from '../lib/utils';
 
@@ -22,6 +21,10 @@ const VARIANTS = {
   outline: 'border border-white/[0.14] bg-white/[0.04] text-ink hover:border-white/30',
 };
 
+/**
+ * Кнопка озвучки. Запускает речь только по явному клику —
+ * никакого автовоспроизведения при открытии или перевороте карточки.
+ */
 export function SpeakButton({
   text,
   size = 'md',
@@ -29,8 +32,6 @@ export function SpeakButton({
   label,
   rate,
   className,
-  autoPlay = false,
-  onAutoPlayed,
 }: {
   text: string;
   size?: keyof typeof SIZES;
@@ -38,22 +39,8 @@ export function SpeakButton({
   label?: string;
   rate?: number;
   className?: string;
-  /** Один раз озвучить текст при появлении флага (например, при перевороте карточки). */
-  autoPlay?: boolean;
-  onAutoPlayed?: () => void;
 }) {
   const { speak, speaking, supported } = useSpeech();
-  const speakRef = useRef(speak);
-  const cbRef = useRef(onAutoPlayed);
-  speakRef.current = speak;
-  cbRef.current = onAutoPlayed;
-
-  useEffect(() => {
-    if (!autoPlay) return;
-    if (supported) speakRef.current(text);
-    cbRef.current?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlay, supported]);
 
   return (
     <button
