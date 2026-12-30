@@ -47,14 +47,17 @@ const FALLBACK_CLASS: Record<VisualSize, string> = {
   fill: 'h-24 w-24 text-4xl sm:h-28 sm:w-28',
 };
 
-/** Лёгкая объёмная тень под 3D-иконкой (статичный CSS filter, без анимации). */
-const ICON_SHADOW = 'drop-shadow-[0_10px_16px_rgba(0,0,0,0.55)]';
-
-/** Спокойный тёмный фон иллюстрации с мягкими тёплыми пятнами — без синих/зелёных оттенков. */
-const STAGE_BACKGROUND =
-  'radial-gradient(circle at 18% 12%, rgb(184 163 137 / 0.22), transparent 46%), ' +
-  'radial-gradient(circle at 82% 88%, rgb(201 139 122 / 0.16), transparent 50%), ' +
-  'linear-gradient(155deg, #1D1B19 0%, #121212 62%, #101010 100%)';
+/**
+ * Радиальное свечение позади 3D-иконки: отделяет объект от фона сцены
+ * и в тёмной, и в светлой теме (цвета задаются переменными в index.css).
+ */
+const GLOW_CLASS: Record<VisualSize, string> = {
+  xs: 'h-16 w-16',
+  sm: 'h-32 w-32',
+  md: 'h-[164px] w-[164px]',
+  lg: 'h-[172px] w-[172px]',
+  fill: 'h-[164px] w-[164px] sm:h-[176px] sm:w-[176px]',
+};
 
 export function WordVisual({
   word,
@@ -123,7 +126,7 @@ export function WordVisual({
   const fallback = (
     <span
       className={cx(
-        'grid shrink-0 place-items-center rounded-full border border-line bg-gradient-to-br from-[#26231F] to-[#151515] font-display font-bold text-accent shadow-[0_10px_16px_rgba(0,0,0,0.55)]',
+        'word-fallback word-icon-shadow grid shrink-0 place-items-center rounded-full border border-line font-display font-bold text-accent',
         FALLBACK_CLASS[size],
       )}
       aria-hidden
@@ -137,10 +140,9 @@ export function WordVisual({
       className={cx(
         'relative select-none overflow-hidden',
         SIZE_CLASS[size],
-        !showImage && 'border border-line',
+        !showImage && 'stage-bg border border-line',
         className,
       )}
-      style={showImage ? undefined : { background: STAGE_BACKGROUND }}
     >
       {showImage ? (
         <img
@@ -155,30 +157,38 @@ export function WordVisual({
         />
       ) : (
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden" aria-hidden>
-          {/* Мягкие декоративные круги и пятна на тёмном фоне */}
+          {/* Мягкие декоративные круги и пятна на фоне сцены */}
           <span
             className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full sm:h-36 sm:w-36"
-            style={{ background: 'radial-gradient(circle, rgb(184 163 137 / 0.28), transparent 68%)' }}
+            style={{ background: 'radial-gradient(circle, rgb(var(--stage-glow-1) / 0.32), transparent 68%)' }}
           />
           <span
             className="pointer-events-none absolute -bottom-12 -left-10 h-32 w-32 rounded-full sm:h-40 sm:w-40"
-            style={{ background: 'radial-gradient(circle, rgb(255 255 255 / 0.10), transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgb(var(--icon-glow) / 0.12), transparent 70%)' }}
           />
           {size !== 'xs' && (
             <>
-              <span className="pointer-events-none absolute left-[12%] top-[15%] h-10 w-10 rounded-full border border-white/[0.08] sm:h-14 sm:w-14" />
+              <span className="pointer-events-none absolute left-[12%] top-[15%] h-10 w-10 rounded-full border border-ink/[0.08] sm:h-14 sm:w-14" />
               <span className="pointer-events-none absolute bottom-[15%] right-[13%] h-2.5 w-2.5 rounded-full bg-accent/55" />
-              <span className="pointer-events-none absolute right-[22%] top-[18%] h-1.5 w-1.5 rounded-full bg-white/30" />
-              <span className="pointer-events-none absolute bottom-[26%] left-[17%] h-1.5 w-1.5 rounded-full bg-accent/35" />
+              <span className="pointer-events-none absolute right-[22%] top-[18%] h-1.5 w-1.5 rounded-full bg-ink/30" />
+              <span className="pointer-events-none absolute bottom-[26%] left-[17%] h-1.5 w-1.5 rounded-full bg-accent/40" />
               {/* Крупная полупрозрачная первая буква слова на фоне сцены */}
               <span
                 className={cx(
-                  'pointer-events-none absolute inset-0 flex select-none items-center justify-center font-display font-bold leading-none tracking-tight text-white/[0.08]',
+                  'pointer-events-none absolute inset-0 flex select-none items-center justify-center font-display font-bold leading-none tracking-tight text-ink/[0.07]',
                   WATERMARK_CLASS[size],
                 )}
               >
                 {initial}
               </span>
+              {/* Лёгкое радиальное свечение за 3D-картинкой */}
+              <span
+                data-word-glow
+                className={cx(
+                  'word-glow pointer-events-none absolute left-1/2 top-1/2 z-[5] -translate-x-1/2 -translate-y-1/2 rounded-full',
+                  GLOW_CLASS[size],
+                )}
+              />
             </>
           )}
           <Emoji3D
@@ -187,7 +197,7 @@ export function WordVisual({
             alt={word.translation}
             fallback={fallback}
             loading={size === 'fill' || size === 'lg' ? 'eager' : 'lazy'}
-            className={cx('relative z-10', ICON_SHADOW, ICON_CLASS[size])}
+            className={cx('word-icon-shadow relative z-10', ICON_CLASS[size])}
           />
         </div>
       )}
@@ -207,8 +217,8 @@ export function WordVisual({
           className={cx(
             'absolute right-2 top-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10.5px] font-extrabold shadow-soft transition-colors',
             resolved.source === 'openverse'
-              ? 'border border-line bg-[#121212]/90 text-ink hover:border-accent/50'
-              : 'border border-line bg-[#121212]/80 text-ink/70 hover:border-accent/50 hover:text-ink',
+              ? 'border border-line bg-cream/90 text-ink hover:border-accent/50'
+              : 'border border-line bg-cream/85 text-ink/70 hover:border-accent/50 hover:text-ink',
           )}
         >
           {searching ? <Loader2 size={12} className="animate-spin" /> : <Search size={12} />}
@@ -219,7 +229,7 @@ export function WordVisual({
       {note && (
         <span
           role="status"
-          className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-xl border border-line bg-[#121212]/95 px-2.5 py-1.5 text-center text-[11px] font-bold text-ink shadow-soft"
+          className="pointer-events-none absolute inset-x-2 bottom-2 z-10 rounded-xl border border-line bg-cream/95 px-2.5 py-1.5 text-center text-[11px] font-bold text-ink shadow-soft"
         >
           {note}
         </span>

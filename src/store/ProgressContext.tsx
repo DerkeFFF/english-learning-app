@@ -23,6 +23,7 @@ import type {
   SrsGrade,
   StageId,
   StudyPlan,
+  ThemeMode,
   Word,
 } from '../types';
 
@@ -151,9 +152,7 @@ export function normalizeState(raw: unknown): AppState | null {
     rate: VALID_RATES.includes(Number(rawSettings.rate))
       ? (Number(rawSettings.rate) as AppSettings['rate'])
       : base.settings.rate,
-    theme: ['light', 'dark', 'system'].includes(rawSettings.theme ?? '')
-      ? (rawSettings.theme as AppSettings['theme'])
-      : base.settings.theme,
+    theme: rawSettings.theme === 'light' ? 'light' : 'dark',
     speechVolume: clampInt(rawSettings.speechVolume, 0, 100, base.settings.speechVolume),
     muted: Boolean(rawSettings.muted),
     soundVolume: clampInt(rawSettings.soundVolume, 0, 100, base.settings.soundVolume),
@@ -247,18 +246,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [storageError, setStorageError] = useState<string | null>(null);
   const celebrationTimer = useRef<number | undefined>(undefined);
 
-  const themePref = state.settings.theme;
+  // Тема применяется синхронно к <html data-theme="..."> (см. также inline-скрипт в index.html).
+  const themePref: ThemeMode = state.settings.theme === 'light' ? 'light' : 'dark';
   useEffect(() => {
     const root = document.documentElement;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => {
-      const dark = themePref === 'dark' || (themePref === 'system' && media.matches);
-      root.classList.toggle('dark', dark);
-    };
-    apply();
-    if (themePref !== 'system') return undefined;
-    media.addEventListener('change', apply);
-    return () => media.removeEventListener('change', apply);
+    root.setAttribute('data-theme', themePref);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', themePref === 'light' ? '#F6F6F4' : '#0B0B0C');
   }, [themePref]);
 
   useEffect(() => {

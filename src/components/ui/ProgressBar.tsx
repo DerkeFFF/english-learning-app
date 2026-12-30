@@ -9,7 +9,7 @@ const TONES: Record<Tone, string> = {
   coral: 'bg-ember',
   sky: 'bg-silver',
   mint: 'bg-silver',
-  white: 'bg-surface',
+  white: 'bg-ink/70',
   sun: 'bg-accent',
 };
 

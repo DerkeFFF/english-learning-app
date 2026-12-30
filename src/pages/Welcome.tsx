@@ -13,6 +13,7 @@ import {
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Emoji3D } from '../components/Emoji3D';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { Button } from '../components/ui/Button';
 import { GRAMMAR_RULES } from '../data/grammar';
 import { READING_PASSAGES } from '../data/exam';
@@ -95,16 +96,16 @@ export function WelcomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden text-white">
+    <div className="relative min-h-screen overflow-hidden text-ink">
       {/* Декоративные блики: только статичные радиальные градиенты, без filter: blur(). */}
       <div
         className="pointer-events-none absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full opacity-40"
-        style={{ background: 'radial-gradient(circle, rgba(229,229,229,0.4) 0%, transparent 66%)' }}
+        style={{ background: 'radial-gradient(circle, rgb(var(--silver) / 0.3) 0%, transparent 66%)' }}
         aria-hidden
       />
       <div
         className="pointer-events-none absolute -right-48 top-24 h-[560px] w-[560px] rounded-full opacity-30"
-        style={{ background: 'radial-gradient(circle, rgba(184,163,137,0.7) 0%, transparent 66%)' }}
+        style={{ background: 'radial-gradient(circle, rgb(var(--accent) / 0.34) 0%, transparent 66%)' }}
         aria-hidden
       />
 
@@ -117,10 +118,13 @@ export function WelcomePage() {
             </span>
             <span className="font-display text-xl font-semibold tracking-tight">fluenta</span>
           </div>
-          <span className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/65 sm:inline-flex">
-            <ShieldCheck size={14} className="text-accent" />
-            Без регистрации · всё в браузере
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="hidden items-center gap-2 rounded-full border border-ink/10 bg-ink/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-ink/65 sm:inline-flex">
+              <ShieldCheck size={14} className="text-accent" />
+              Без регистрации · всё в браузере
+            </span>
+            <ThemeToggle />
+          </div>
         </header>
 
         {/* ── Hero ───────────────────────────────────────────────────────── */}
@@ -146,7 +150,7 @@ export function WelcomePage() {
               </span>{' '}
               с тобой
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base">
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink/65 sm:text-base">
               Fluenta — персональный тренажёр английского: адаптивный тест на старте, личный план, умные карточки
               с интервальными повторениями, мини-игры, грамматика «без воды» и подготовка к IELTS / TOEFL.
               Весь прогресс хранится локально в вашем браузере.
@@ -159,12 +163,12 @@ export function WelcomePage() {
                 size="lg"
                 variant="ghost"
                 onClick={scrollToProgram}
-                className="border border-white/15 bg-white/[0.04] text-white hover:bg-white/10"
+                className="border border-ink/15 bg-ink/[0.04] text-ink hover:bg-ink/10"
               >
                 Посмотреть программу
               </Button>
             </div>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-semibold text-white/60">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-semibold text-ink/60">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 size={14} className="text-accent" /> 18 адаптивных вопросов
               </span>
@@ -185,13 +189,10 @@ export function WelcomePage() {
             />
             <div className="card absolute left-0 top-6 w-[230px] rounded-[28px] p-3 text-ink sm:w-[250px]">
               <div
-                className="flex aspect-[16/11] items-center justify-center overflow-hidden rounded-2xl border border-line"
-                style={{
-                  background:
-                    'radial-gradient(circle at 22% 18%, rgb(184 163 137 / 0.24), transparent 52%), radial-gradient(circle at 82% 85%, rgb(201 139 122 / 0.16), transparent 55%), linear-gradient(155deg, #1D1B19 0%, #121212 70%)',
-                }}
+                className="stage-bg relative flex aspect-[16/11] items-center justify-center overflow-hidden rounded-2xl border border-line"
               >
-                <Emoji3D emoji="🍎" className="h-24 w-24" loading="eager" />
+                <span className="word-glow pointer-events-none absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+                <Emoji3D emoji="🍎" className="word-icon-shadow relative z-10 h-24 w-24" loading="eager" />
               </div>
               <div className="px-1.5 pb-1 pt-3">
                 <p className="font-display text-[21px] font-semibold leading-none">apple</p>
@@ -203,10 +204,10 @@ export function WelcomePage() {
             </div>
 
             <div className="card absolute right-0 top-0 w-[196px] rounded-3xl border-accent/30 p-4 sm:w-[214px]">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-white/60">Результат теста</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink/60">Результат теста</p>
               <div className="mt-2.5 flex items-end gap-2">
                 <span className="font-display text-[42px] font-semibold leading-none text-accent">B1</span>
-                <span className="pb-1 text-[12px] font-bold text-white/65">Уверенный средний</span>
+                <span className="pb-1 text-[12px] font-bold text-ink/65">Уверенный средний</span>
               </div>
               <div className="mt-3.5 space-y-2">
                 {[
@@ -215,11 +216,11 @@ export function WelcomePage() {
                   ['Аудирование', 64, 'bg-ember'],
                 ].map(([label, value, color]) => (
                   <div key={label as string}>
-                    <div className="flex justify-between text-[10.5px] font-bold text-white/65">
+                    <div className="flex justify-between text-[10.5px] font-bold text-ink/65">
                       <span>{label}</span>
                       <span>{value}%</span>
                     </div>
-                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink/10">
                       <div className={`h-full rounded-full ${color}`} style={{ width: `${value}%` }} />
                     </div>
                   </div>
@@ -242,14 +243,14 @@ export function WelcomePage() {
               </div>
             </div>
 
-            <div className="absolute bottom-16 left-0 rounded-2xl border border-white/10 bg-silver px-4 py-3 text-[12px] font-extrabold text-night shadow-lift sm:bottom-20">
+            <div className="absolute bottom-16 left-0 rounded-2xl border border-ink/10 bg-silver px-4 py-3 text-[12px] font-extrabold text-night shadow-lift sm:bottom-20">
               +20 XP · правило освоено
             </div>
           </div>
         </section>
 
         {/* ── Цифры ──────────────────────────────────────────────────────── */}
-        <section className="mt-16 grid grid-cols-2 gap-3 rounded-[28px] border border-white/[0.08] bg-white/[0.04] p-4 sm:grid-cols-4 sm:p-5 lg:mt-20">
+        <section className="mt-16 grid grid-cols-2 gap-3 rounded-[28px] border border-ink/[0.08] bg-ink/[0.04] p-4 sm:grid-cols-4 sm:p-5 lg:mt-20">
           {[
             [`${totals.words}`, 'слов и выражений в ядре'],
             [`${totals.rules}`, 'правил грамматики'],
@@ -258,7 +259,7 @@ export function WelcomePage() {
           ].map(([value, label]) => (
             <div key={label} className="px-2 py-2 text-center sm:px-3">
               <p className="font-display text-[28px] font-semibold leading-none text-accent sm:text-[34px]">{value}</p>
-              <p className="mt-2 text-[12px] font-semibold leading-snug text-white/65">{label}</p>
+              <p className="mt-2 text-[12px] font-semibold leading-snug text-ink/65">{label}</p>
             </div>
           ))}
         </section>
@@ -270,7 +271,7 @@ export function WelcomePage() {
             <h2 className="mt-3 text-balance font-display text-[28px] font-semibold leading-tight tracking-tight sm:text-[36px]">
               Шесть инструментов, которые работают вместе
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-white/65">
+            <p className="mt-3 text-[15px] leading-relaxed text-ink/65">
               Не просто набор карточек: тест, план, повторения, игры и экзаменационные тренажёры связаны общим
               прогрессом и дневной целью.
             </p>
@@ -282,18 +283,18 @@ export function WelcomePage() {
               return (
                 <article
                   key={f.title}
-                  className="group rounded-[26px] border border-white/[0.08] bg-white/[0.04] p-5 transition-colors duration-200 hover:border-accent/30 hover:bg-white/[0.07] sm:p-6"
+                  className="group rounded-[26px] border border-ink/[0.08] bg-ink/[0.04] p-5 transition-colors duration-200 hover:border-accent/30 hover:bg-ink/[0.07] sm:p-6"
                 >
                   <div className="flex items-center justify-between">
                     <span className={`grid h-11 w-11 place-items-center rounded-2xl ${f.tone}`}>
                       <Icon size={21} />
                     </span>
-                    <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-white/60">
+                    <span className="rounded-full border border-ink/10 px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-ink/60">
                       {f.tag}
                     </span>
                   </div>
                   <h3 className="mt-5 font-display text-[17px] font-semibold leading-snug">{f.title}</h3>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/65">{f.text}</p>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink/65">{f.text}</p>
                 </article>
               );
             })}
@@ -307,7 +308,7 @@ export function WelcomePage() {
             <h2 className="mt-3 text-balance font-display text-[28px] font-semibold leading-tight tracking-tight sm:text-[36px]">
               Три этапа — от первых слов до экзаменационного уровня
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-white/65">
+            <p className="mt-3 text-[15px] leading-relaxed text-ink/65">
               Этапы рекомендуются по результатам теста, но доступ к любой теме всегда открыт: учитесь в своём темпе.
             </p>
           </div>
@@ -319,7 +320,7 @@ export function WelcomePage() {
               return (
                 <article
                   key={stage.id}
-                  className="flex flex-col rounded-[28px] border border-white/[0.08] bg-white/[0.04] p-6"
+                  className="flex flex-col rounded-[28px] border border-ink/[0.08] bg-ink/[0.04] p-6"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl font-display text-lg font-bold ${accent.bg} ${accent.text}`}>
@@ -327,25 +328,25 @@ export function WelcomePage() {
                     </span>
                     <div className="flex gap-1.5">
                       {stage.levels.map((lv) => (
-                        <span key={lv} className="rounded-full border border-white/12 px-2.5 py-1 text-[11px] font-extrabold text-white/65">
+                        <span key={lv} className="rounded-full border border-ink/12 px-2.5 py-1 text-[11px] font-extrabold text-ink/65">
                           {lv}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <p className="mt-5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-white/60">{stage.eyebrow}</p>
+                  <p className="mt-5 text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-ink/60">{stage.eyebrow}</p>
                   <h3 className="mt-1.5 font-display text-[20px] font-semibold leading-snug">{stage.title}</h3>
-                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/65">{stage.description}</p>
+                  <p className="mt-2.5 text-[13.5px] leading-relaxed text-ink/65">{stage.description}</p>
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {stageModules.map((m) => (
-                      <span key={m.id} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11.5px] font-semibold text-white/60">
+                      <span key={m.id} className="rounded-full bg-ink/[0.06] px-2.5 py-1 text-[11.5px] font-semibold text-ink/60">
                         {m.title}
                       </span>
                     ))}
                   </div>
-                  <div className="mt-6 flex items-center gap-4 border-t border-white/[0.08] pt-4 text-[12.5px] font-bold text-white/65">
+                  <div className="mt-6 flex items-center gap-4 border-t border-ink/[0.08] pt-4 text-[12.5px] font-bold text-ink/65">
                     <span>{modules} {plural(modules, 'модуль', 'модуля', 'модулей')}</span>
-                    <span className="h-1 w-1 rounded-full bg-white/25" />
+                    <span className="h-1 w-1 rounded-full bg-ink/25" />
                     <span>{words} {plural(words, 'слово', 'слова', 'слов')}</span>
                   </div>
                 </article>
@@ -358,29 +359,29 @@ export function WelcomePage() {
         <section className="mt-20">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s) => (
-              <div key={s.n} className="rounded-[24px] border border-white/[0.08] bg-white/[0.03] p-5">
+              <div key={s.n} className="rounded-[24px] border border-ink/[0.08] bg-ink/[0.03] p-5">
                 <span className="font-display text-[13px] font-semibold text-accent">{s.n}</span>
                 <h3 className="mt-3 font-display text-[16px] font-semibold leading-snug">{s.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-white/65">{s.text}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-ink/65">{s.text}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* ── Финальный призыв ───────────────────────────────────────────── */}
-        <section className="glass-panel relative mt-20 overflow-hidden rounded-[32px] p-7 text-white sm:p-10">
+        <section className="glass-panel relative mt-20 overflow-hidden rounded-[32px] p-7 text-ink sm:p-10">
           <div
             className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-40"
-            style={{ background: 'radial-gradient(circle, #ffffff 0%, transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgb(var(--accent) / 0.5) 0%, transparent 70%)' }}
             aria-hidden
           />
           <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white/65">Старт занимает 5 минут</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/65">Старт занимает 5 минут</p>
               <h2 className="mt-2.5 text-balance font-display text-[26px] font-semibold leading-tight tracking-tight sm:text-[34px]">
                 Узнайте свой уровень и получите план уже сегодня
               </h2>
-              <p className="mt-3 text-[14px] font-medium leading-relaxed text-white/70">
+              <p className="mt-3 text-[14px] font-medium leading-relaxed text-ink/70">
                 Никаких регистраций и подписок. Ответьте на 18 вопросов — Fluenta соберёт персональную программу
                 и откроет первый урок.
               </p>
@@ -391,7 +392,7 @@ export function WelcomePage() {
           </div>
         </section>
 
-        <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-[12px] font-semibold text-white/60 sm:flex-row">
+        <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-ink/[0.08] pt-6 text-[12px] font-semibold text-ink/60 sm:flex-row">
           <span>© {new Date().getFullYear()} Fluenta · персональный тренажёр английского</span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck size={14} /> Прогресс хранится только в вашем браузере

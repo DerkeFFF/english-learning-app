@@ -178,7 +178,7 @@ function StudyRunner({
     return (
       <div className="mx-auto max-w-2xl">
         <div className="card overflow-hidden">
-          <div className="relative overflow-hidden bg-night p-6 text-center text-white sm:p-8">
+          <div className="relative overflow-hidden bg-paper p-6 text-center text-ink sm:p-8">
             <div
               className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -192,7 +192,7 @@ function StudyRunner({
             <h1 className="relative mt-4 font-display text-[26px] font-semibold sm:text-[32px]">
               Сессия завершена!
             </h1>
-            <p className="relative mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-white/60">
+            <p className="relative mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink/60">
               Вы прошли {initialTotal + summary.again}{' '}
               {plural(initialTotal + summary.again, 'карточку', 'карточки', 'карточек')}. Интервалы следующих повторений уже
               пересчитаны по SM-2.
@@ -274,7 +274,7 @@ function StudyRunner({
         <p className="text-[12px] font-semibold text-ink/60">
           Озвучка — по кнопке динамика, без автозапуска
         </p>
-        <SpeechVolumeControl className="rounded-full border border-line bg-[#121212] px-3 py-1.5" rangeClassName="fluenta-range-compact" />
+        <SpeechVolumeControl className="rounded-full border border-line bg-cream px-3 py-1.5" rangeClassName="fluenta-range-compact" />
       </div>
 
       <div className="mt-4 grid gap-5 lg:grid-cols-[1fr_260px] lg:items-start">

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="theme-color" content="#0B0B0C" id="theme-color-meta" />
     <meta
       name="description"
       content="Fluenta — персональный тренажёр английского: от базы A1–A2 до уверенной подготовки к IELTS Academic и TOEFL iBT. Карточки, интервальные повторения, грамматика и экзаменационные тренажёры."
@@ -16,15 +16,24 @@
       rel="stylesheet"
     />
     <title>Fluenta — английский от A1 до IELTS & TOEFL</title>
+    <!-- Тема применяется до первой отрисовки, чтобы при загрузке не было вспышки тёмной темы. -->
     <script>
       (function () {
+        var theme = 'dark';
         try {
           var raw = localStorage.getItem('fluenta.progress.v1');
-          var pref = raw ? JSON.parse(raw).settings.theme : 'dark';
-          var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.classList.add('dark');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.settings && parsed.settings.theme === 'light') theme = 'light';
+          }
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          theme = 'dark';
+        }
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        if (theme === 'light') {
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', '#F6F6F4');
         }
       })();
     </script>

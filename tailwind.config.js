@@ -26,9 +26,9 @@ export default {
       },
       /* Тени без больших размытий: дешёвые в отрисовке и не создают лишних слоёв. */
       boxShadow: {
-        soft: '0 2px 6px rgba(0, 0, 0, 0.28)',
-        card: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.15)',
-        lift: '0 10px 24px -10px rgba(0, 0, 0, 0.6)',
+        soft: '0 2px 6px rgb(var(--shadow) / var(--shadow-soft))',
+        card: 'inset 0 1px 0 0 rgb(var(--ink) / 0.12)',
+        lift: '0 10px 24px -10px rgb(var(--shadow) / var(--shadow-lift))',
         accent: '0 0 0 1px rgb(var(--accent) / 0.4)',
       },
       borderRadius: {

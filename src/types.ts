@@ -111,7 +111,8 @@ export interface StudyPlan {
 export type VoiceProfileId = 'us-female' | 'us-male' | 'uk-female' | 'uk-male';
 export type SpeechRate = 0.6 | 0.8 | 1 | 1.25;
 
-export type ThemeMode = 'light' | 'dark' | 'system';
+/** Тема оформления: тёмная (по умолчанию) или светлая. */
+export type ThemeMode = 'dark' | 'light';
 
 export interface AppSettings {
   theme: ThemeMode;

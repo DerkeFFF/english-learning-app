@@ -95,7 +95,7 @@ export function FlipCard({
             </p>
 
             {advanced && word.definition && (
-              <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft">
+              <div className="mt-4 rounded-2xl border border-line bg-ink/[0.04] p-3.5 shadow-soft">
                 <p className="eyebrow mb-1 flex items-center gap-1.5">
                   <BookOpen size={12} /> Definition
                 </p>

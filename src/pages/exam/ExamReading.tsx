@@ -265,7 +265,7 @@ function ReadingRunner({ passage, onNext }: { passage: ReadingPassage; onNext: (
                 <div className="flex items-center gap-3">
                   <span
                     className={cx(
-                      'grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white',
+                      'grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-ink',
                       percent >= 60 ? 'bg-silver' : 'bg-ember',
                     )}
                   >

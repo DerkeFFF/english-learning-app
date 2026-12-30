@@ -107,7 +107,7 @@ export function ExamWriting() {
     return (
       <div className="mx-auto max-w-2xl">
         <div className="card overflow-hidden">
-          <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
+          <div className="relative overflow-hidden bg-paper p-6 text-ink sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -119,15 +119,15 @@ export function ExamWriting() {
                 <h2 className="mt-2 font-display text-[26px] font-semibold leading-tight sm:text-[32px]">
                   {percent >= 84 ? 'Стиль Band 7+!' : percent >= 50 ? 'Хороший апгрейд!' : 'Повторите связки и коллокации'}
                 </h2>
-                <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-white/60">
-                  Верно <b className="text-white">{correctCount}</b> из {total} ({percent}%). Начислено{' '}
+                <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-ink/60">
+                  Верно <b className="text-ink">{correctCount}</b> из {total} ({percent}%). Начислено{' '}
                   <b className="text-accent">+{earnedXp} XP</b>. Лучший результат:{' '}
-                  <b className="text-white">{Math.max(best, percent)}%</b>.
+                  <b className="text-ink">{Math.max(best, percent)}%</b>.
                 </p>
               </div>
-              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
-                <span className="font-display text-[30px] font-semibold leading-none text-white">{percent}%</span>
-                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/60">результат</span>
+              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--accent))">
+                <span className="font-display text-[30px] font-semibold leading-none text-ink">{percent}%</span>
+                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink/60">результат</span>
               </RingProgress>
             </div>
           </div>
@@ -244,7 +244,7 @@ export function ExamWriting() {
                   </p>
                   <Badge tone={isCorrect ? 'mint' : 'neutral'}>{q.band}</Badge>
                 </div>
-                <p className="mt-2.5 rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5 text-[14.5px] font-bold leading-relaxed text-ink">
+                <p className="mt-2.5 rounded-xl border border-ink/10 bg-ink/[0.06] px-3.5 py-2.5 text-[14.5px] font-bold leading-relaxed text-ink">
                   {upgraded}
                 </p>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-ink/70">{q.explanation}</p>

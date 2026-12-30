@@ -46,7 +46,6 @@ interface ModeInfo {
   short: string;
   description: string;
   icon: LucideIcon;
-  accent: string;
   iconBg: string;
   bullets: string[];
 }
@@ -58,7 +57,6 @@ const MODES: ModeInfo[] = [
     short: 'Картинка → перевод',
     description: 'Смотрите на образ и выбирайте правильный перевод из четырёх вариантов. Отлично работает для базы и для закрепления абстрактных слов.',
     icon: ImageIcon,
-    accent: 'from-[#34302D] to-[#2A2624]',
     iconBg: 'bg-ember text-night',
     bullets: ['10 вопросов', '4 варианта перевода', 'озвучка после ответа'],
   },
@@ -68,7 +66,6 @@ const MODES: ModeInfo[] = [
     short: 'Собери слово',
     description: 'Видите перевод и образ — собирайте английское слово по буквам. Тренирует орфографию и активное вспоминание.',
     icon: Puzzle,
-    accent: 'from-[#2A2724] to-[#1C1A18]',
     iconBg: 'bg-silver text-night',
     bullets: ['10 слов', 'подсказка следующей буквы', 'только одиночные слова'],
   },
@@ -78,7 +75,6 @@ const MODES: ModeInfo[] = [
     short: 'Слушай и выбирай',
     description: 'Слушайте слово в выбранном голосе (US / UK, женский / мужской) и выбирайте, что прозвучало. Можно замедлить до 0.6x.',
     icon: Headphones,
-    accent: 'from-[#2B2A28] to-[#1D1C1A]',
     iconBg: 'bg-silver text-night',
     bullets: ['10 слов', 'повтор и скорость 0.6x', 'выбранный голос из настроек'],
   },
@@ -290,7 +286,7 @@ function GameRound({
     return (
       <div className="mx-auto max-w-2xl">
         <div className="card overflow-hidden">
-          <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
+          <div className="relative overflow-hidden bg-paper p-6 text-ink sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -302,14 +298,14 @@ function GameRound({
                 <h2 className="mt-2 font-display text-[28px] font-semibold leading-tight sm:text-[34px]">
                   {percent >= 90 ? 'Блестяще!' : percent >= 70 ? 'Отличный результат!' : percent >= 50 ? 'Хорошая работа!' : 'Есть над чем поработать'}
                 </h2>
-                <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-white/60">
-                  Правильных ответов: <b className="text-white">{correct}</b> из {total}. За раунд начислено{' '}
+                <p className="mt-2.5 max-w-md text-[14px] leading-relaxed text-ink/60">
+                  Правильных ответов: <b className="text-ink">{correct}</b> из {total}. За раунд начислено{' '}
                   <b className="text-accent">+{xp} XP</b>. Ошибки — это карта того, что стоит повторить.
                 </p>
               </div>
-              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
-                <span className="font-display text-[30px] font-semibold leading-none text-white">{percent}%</span>
-                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/60">точность</span>
+              <RingProgress value={percent} size={132} stroke={11} color="rgb(var(--accent))">
+                <span className="font-display text-[30px] font-semibold leading-none text-ink">{percent}%</span>
+                <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink/60">точность</span>
               </RingProgress>
             </div>
           </div>
@@ -445,17 +441,14 @@ function GameRound({
             </h2>
             <div className="mt-5 flex flex-col items-center gap-3">
               <div
-                className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-line"
-                style={{
-                  background:
-                    'radial-gradient(circle at 26% 20%, rgb(184 163 137 / 0.24), transparent 54%), linear-gradient(155deg, #1D1B19 0%, #121212 70%)',
-                }}
+                className="stage-bg relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-3xl border border-line"
                 aria-hidden
               >
+                <span className="word-glow pointer-events-none absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full" />
                 <Emoji3D
                   file={wordIconFile(letterQ.word)}
                   emoji={letterQ.word.emoji}
-                  className="h-16 w-16 drop-shadow-[0_8px_12px_rgba(0,0,0,0.55)]"
+                  className="word-icon-shadow relative z-10 h-16 w-16"
                   fallback={
                     <span className="font-display text-2xl font-bold text-accent">
                       {letterQ.word.word.charAt(0).toUpperCase()}
@@ -495,7 +488,7 @@ function GameRound({
                       char && letterStatus === 'wrong' && 'border-ember/20 bg-ember/10  text-ember ',
                       char && letterStatus === 'idle' && 'border-ink bg-surface text-ink shadow-soft',
                       isHintSlot && 'border-dashed border-silver/50 bg-silver/[0.05] text-silver/60',
-                      !char && !isHintSlot && 'border-white/15 bg-white/[0.04] text-transparent',
+                      !char && !isHintSlot && 'border-ink/15 bg-ink/[0.04] text-transparent',
                     )}
                   >
                     {char ?? (isHintSlot ? letterQ.target[pos] : '·')}
@@ -523,7 +516,7 @@ function GameRound({
                     className={cx(
                       'grid h-12 w-11 place-items-center rounded-2xl border-2 font-display text-[20px] font-semibold transition-colors active:scale-95 sm:h-13 sm:w-12',
                       used
-                        ? 'border-transparent bg-ink/[0.05] text-ink/20'
+                        ? 'border-transparent bg-ink/[0.06] text-ink/30'
                         : 'border-ink/10 bg-surface text-ink shadow-soft hover:border-ink/30',
                     )}
                     aria-label={`Буква ${ch}`}
@@ -566,7 +559,7 @@ function GameRound({
             <h2 className="text-center font-display text-[20px] font-semibold leading-snug text-ink sm:text-[23px]">
               Какое слово вы услышали?
             </h2>
-            <div className="glass-panel mt-5 rounded-3xl p-5 text-white sm:p-6">
+            <div className="glass-panel mt-5 rounded-3xl p-5 text-ink sm:p-6">
               <div className="flex flex-col items-center gap-3.5 text-center">
                 <button
                   type="button"
@@ -585,19 +578,19 @@ function GameRound({
                   <button
                     type="button"
                     onClick={() => speak(choiceQ.word.word, { rate: 0.6 })}
-                    className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/75 transition-colors hover:bg-white/10"
+                    className="rounded-full border border-ink/15 bg-ink/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-ink/75 transition-colors hover:bg-ink/10"
                   >
                     Медленнее · 0.6x
                   </button>
                   <button
                     type="button"
                     onClick={() => speak(choiceQ.word.word, { rate: 0.8 })}
-                    className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/75 transition-colors hover:bg-white/10"
+                    className="rounded-full border border-ink/15 bg-ink/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-ink/75 transition-colors hover:bg-ink/10"
                   >
                     Медленнее · 0.8x
                   </button>
                 </div>
-                <p className="text-[11.5px] font-semibold text-white/60">
+                <p className="text-[11.5px] font-semibold text-ink/60">
                   Голос и скорость озвучки меняются в настройках
                 </p>
               </div>
@@ -797,19 +790,20 @@ export function GamesPage() {
           const unavailable = m.id === 'listening' && pool.length < 4;
           return (
             <article key={m.id} className="card flex flex-col overflow-hidden">
-              <div className={cx('relative h-36 overflow-hidden bg-gradient-to-br p-5', m.accent)}>
+              <div className="relative h-36 overflow-hidden bg-gradient-to-br p-5">
+                <span className="stage-bg absolute inset-0" aria-hidden />
                 <span
-                  className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-white/40"
+                  className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-accent/20"
                   aria-hidden
                 />
                 <span
-                  className="pointer-events-none absolute -bottom-10 right-16 h-24 w-24 rounded-full bg-white/25"
+                  className="pointer-events-none absolute -bottom-10 right-16 h-24 w-24 rounded-full bg-ink/[0.05]"
                   aria-hidden
                 />
                 <span className={cx('relative grid h-12 w-12 place-items-center rounded-2xl shadow-soft', m.iconBg)}>
                   <Icon size={23} />
                 </span>
-                <span className="absolute bottom-4 right-5 font-display text-[42px] font-semibold leading-none text-ink/10">
+                <span className="absolute bottom-4 right-5 font-display text-[42px] font-semibold leading-none text-ink/10" aria-hidden="true">
                   0{MODES.indexOf(m) + 1}
                 </span>
               </div>
@@ -845,7 +839,7 @@ export function GamesPage() {
       </div>
 
       {/* ── Как это влияет на прогресс ───────────────────────────────────── */}
-      <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6">
+      <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-ink/15 bg-ink/[0.04] p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-start gap-3.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-silver/12 text-silver">
             <Lightbulb size={20} />

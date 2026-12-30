@@ -6,7 +6,7 @@ export function RingProgress({
   size = 120,
   stroke = 10,
   color = 'rgb(var(--accent))',
-  track = 'rgba(255,255,255,0.14)',
+  track = 'rgb(var(--ink) / 0.12)',
   children,
   className,
 }: {

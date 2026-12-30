@@ -110,7 +110,7 @@ export function GrammarPage() {
       </div>
 
       {/* ── Рекомендуемое правило ────────────────────────────────────────── */}
-      <section className="glass-panel relative mb-6 overflow-hidden rounded-[30px] p-5 text-white sm:p-7">
+      <section className="glass-panel relative mb-6 overflow-hidden rounded-[30px] p-5 text-ink sm:p-7">
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
           style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -131,7 +131,7 @@ export function GrammarPage() {
                 </h2>
                 <Badge tone="dark">{recommended.level}</Badge>
               </div>
-              <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-white/60">{recommended.tagline}</p>
+              <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-ink/60">{recommended.tagline}</p>
             </div>
           </div>
           <Link
@@ -145,7 +145,7 @@ export function GrammarPage() {
         </div>
         <div className="relative mt-6 flex flex-wrap items-center gap-2">
           {['Объяснение простыми словами', 'Наглядная схема', 'Живые примеры', '5 упражнений с разбором'].map((t) => (
-            <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-1.5 text-[12px] font-bold text-white/65">
+            <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.07] px-3 py-1.5 text-[12px] font-bold text-ink/65">
               <CheckCircle2 size={13} className="text-accent" /> {t}
             </span>
           ))}
@@ -226,7 +226,7 @@ export function GrammarPage() {
       </div>
 
       {/* ── Как устроен урок ─────────────────────────────────────────────── */}
-      <section className="mt-9 grid gap-3.5 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:grid-cols-3 sm:p-6">
+      <section className="mt-9 grid gap-3.5 rounded-[28px] border border-dashed border-ink/15 bg-ink/[0.04] p-5 sm:grid-cols-3 sm:p-6">
         {[
           { icon: BookOpenCheck, title: '1. Короткая теория', text: 'Одно объяснение без терминов и наглядная схема-конструктор.' },
           { icon: Layers, title: '2. Живые примеры', text: 'Фразы с переводом и озвучкой — слышите, как конструкция звучит.' },

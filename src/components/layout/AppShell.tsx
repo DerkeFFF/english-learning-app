@@ -23,6 +23,7 @@ import { levelFromXp, todayXp, totalXp } from '../../lib/stats';
 import { cx } from '../../lib/utils';
 import { effectiveStreak, useProgress } from '../../store/ProgressContext';
 import { Celebration } from '../Celebration';
+import { ThemeToggle } from '../ThemeToggle';
 import { RingProgress } from '../ui/RingProgress';
 
 interface NavItem {
@@ -64,15 +65,15 @@ function isItemActive(item: NavItem, pathname: string): boolean {
   return Boolean(item.also?.some((p) => pathname === p || pathname.startsWith(`${p}/`)));
 }
 
-function Logo({ onClick, compact = false }: { onClick?: () => void; compact?: boolean }) {
+function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" onClick={onClick} className="group inline-flex items-center gap-2.5" aria-label="Fluenta — на главную">
       <span className="grid h-9 w-9 place-items-center rounded-2xl bg-accent font-display text-lg font-bold text-night shadow-accent transition-transform duration-200 group-hover:-rotate-6">
         F
       </span>
-      <span className={cx('font-display font-semibold tracking-tight', compact ? 'text-ink' : 'text-white')}>
+      <span className="font-display font-semibold tracking-tight text-ink">
         <span className="text-[19px] leading-none">fluenta</span>
-        <span className={cx('mt-0.5 block whitespace-nowrap text-[9px] font-sans font-bold uppercase tracking-[0.22em]', compact ? 'text-ink/65' : 'text-white/60')}>
+        <span className="mt-0.5 block whitespace-nowrap text-[9px] font-sans font-bold uppercase tracking-[0.22em] text-ink/60">
           english studio
         </span>
       </span>
@@ -101,13 +102,13 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         aria-current={active ? 'page' : undefined}
         className={cx(
           'group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13.5px] font-bold transition-colors duration-150 active:scale-[0.985]',
-          active ? 'bg-white/[0.09] text-white' : 'text-white/65 hover:bg-white/[0.05] hover:text-white',
+          active ? 'bg-ink/[0.08] text-ink' : 'text-ink/65 hover:bg-ink/[0.05] hover:text-ink',
         )}
       >
         {active && (
           <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-accent" />
         )}
-        <Icon size={18} className={active ? 'text-accent' : 'text-white/60 group-hover:text-white/80'} />
+        <Icon size={18} className={active ? 'text-accent' : 'text-ink/65 group-hover:text-ink/85'} />
         {item.label}
       </NavLink>
     );
@@ -121,42 +122,42 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav className="no-scrollbar mt-7 flex-1 space-y-6 overflow-y-auto pr-0.5">
         <div>
-          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60">Обучение</p>
+          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink/65">Обучение</p>
           <div className="space-y-1">{NAV_MAIN.map(renderItem)}</div>
         </div>
         <div>
-          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60">
+          <p className="mb-2 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink/65">
             Экзамен и план
           </p>
           <div className="space-y-1">{NAV_SECONDARY.map(renderItem)}</div>
         </div>
       </nav>
 
-      <div className="mt-5 rounded-3xl border border-white/[0.06] bg-white/[0.05] p-4">
+      <div className="mt-5 rounded-3xl border border-line bg-ink/[0.04] p-4">
         <div className="flex items-center gap-3.5">
-          <RingProgress value={goal.percent} size={62} stroke={6} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
-            <span className="font-display text-[15px] font-semibold text-white">{goal.percent}%</span>
+          <RingProgress value={goal.percent} size={62} stroke={6} color="rgb(var(--accent))">
+            <span className="font-display text-[15px] font-semibold text-ink">{goal.percent}%</span>
           </RingProgress>
           <div className="min-w-0">
-            <p className="text-[13px] font-extrabold text-white">
+            <p className="text-[13px] font-extrabold text-ink">
               {goal.complete ? 'Цель дня готова' : 'Цель на сегодня'}
             </p>
-            <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-white/65">
+            <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-ink/65">
               <Flame size={12} className="text-ember" />
               Серия: {streak} {streak === 1 ? 'день' : 'дн.'}
             </p>
           </div>
         </div>
-        <div className="mt-3.5 space-y-1.5 text-[11.5px] font-semibold text-white/65">
+        <div className="mt-3.5 space-y-1.5 text-[11.5px] font-semibold text-ink/65">
           <div className="flex items-center justify-between">
             <span>Новые слова</span>
-            <span className={goal.newDone >= goal.newTarget ? 'text-accent' : 'text-white/80'}>
+            <span className={goal.newDone >= goal.newTarget ? 'text-accent' : 'text-ink/80'}>
               {Math.min(goal.newDone, goal.newTarget)} / {goal.newTarget}
             </span>
           </div>
           <div className="flex items-center justify-between">
             <span>Повторения</span>
-            <span className={goal.reviewComplete ? 'text-accent' : 'text-white/80'}>
+            <span className={goal.reviewComplete ? 'text-accent' : 'text-ink/80'}>
               {goal.reviewComplete && goal.reviewDone < goal.reviewTarget
                 ? 'всё повторено'
                 : `${Math.min(goal.reviewDone, goal.reviewTarget)} / ${goal.reviewTarget}`}
@@ -164,7 +165,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <div className="flex items-center justify-between">
             <span>Правила</span>
-            <span className={goal.rulesDone >= goal.rulesTarget ? 'text-accent' : 'text-white/80'}>
+            <span className={goal.rulesDone >= goal.rulesTarget ? 'text-accent' : 'text-ink/80'}>
               {Math.min(goal.rulesDone, goal.rulesTarget)} / {goal.rulesTarget}
             </span>
           </div>
@@ -210,7 +211,7 @@ export function AppShell() {
   return (
     <div className="min-h-screen">
       {/* ── Десктопный сайдбар ─────────────────────────────────────────── */}
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-white/10 bg-night/85 px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[264px] flex-col overflow-hidden border-r border-line bg-cream/85 px-4 py-5 lg:flex">
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full opacity-20"
           style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -239,7 +240,7 @@ export function AppShell() {
         />
         <aside
           className={cx(
-            'absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-white/10 bg-night px-4 py-5 transition-transform duration-200 ease-out',
+            'absolute inset-y-0 left-0 w-[292px] max-w-[86vw] overflow-hidden border-r border-line bg-cream px-4 py-5 transition-transform duration-200 ease-out',
             drawerOpen ? 'translate-x-0' : '-translate-x-full',
           )}
           role="dialog"
@@ -254,7 +255,7 @@ export function AppShell() {
                   playSound('click');
                   setDrawerOpen(false);
                 }}
-                className="absolute right-3 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                className="absolute right-3 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-ink/[0.06] text-ink transition-colors hover:bg-ink/10"
               >
                 <X size={17} />
               </button>
@@ -264,7 +265,7 @@ export function AppShell() {
 
       <div className="lg:pl-[264px]">
         {/* ── Шапка ────────────────────────────────────────────────────── */}
-        <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-paper/90">
+        <header className="sticky top-0 z-40 border-b border-line bg-paper/90">
           <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
             <div className="flex min-w-0 items-center gap-2.5">
               <button
@@ -280,11 +281,11 @@ export function AppShell() {
                 <Menu size={19} />
               </button>
               <div className="lg:hidden">
-                <Logo compact />
+                <Logo />
               </div>
               <div className="hidden min-w-0 items-center gap-2 text-[13px] font-bold lg:flex">
                 <span className="text-ink/65">Fluenta</span>
-                <span className="text-ink/20">/</span>
+                <span className="text-ink/35" aria-hidden="true">/</span>
                 <span className="truncate text-ink">{activeItem?.label ?? 'Обзор'}</span>
               </div>
             </div>
@@ -306,6 +307,7 @@ export function AppShell() {
                 <span>Lv {lvl.level}</span>
                 <span className="font-bold text-ink/65">· {xpNow > 0 ? `+${xpNow} XP сегодня` : `${total} XP`}</span>
               </span>
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={() => {
@@ -352,7 +354,7 @@ export function AppShell() {
       {/* ── Мобильная нижняя навигация ─────────────────────────────────── */}
       {!isStudy && (
         <nav
-          className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-cream/95 lg:hidden"
+          className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 lg:hidden"
           aria-label="Основная навигация"
         >
           <div className="mx-auto grid max-w-lg grid-cols-5 px-2 pt-1.5">

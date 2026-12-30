@@ -15,7 +15,7 @@ function paletteGuard(): Plugin {
         item.source = item.source
           .replace(/rgb\(\s*59\s+130\s+246\s*\/\s*\.5\s*\)/g, 'rgb(var(--accent) / 0.5)')
           .replace(/#9ca3af\b/gi, '#71717a')
-          .replace(/#e5e7eb\b/gi, 'rgb(255 255 255 / 0.14)');
+          .replace(/#e5e7eb\b/gi, 'rgb(var(--ink) / 0.14)');
       }
     },
   };

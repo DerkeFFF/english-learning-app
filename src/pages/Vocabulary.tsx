@@ -404,7 +404,7 @@ function WordDetail({
             {word.examples[0] && <SpeakButton text={word.examples[0].en} label="Пример" variant="soft" size="md" />}
           </div>
 
-          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft">
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-ink/10 bg-ink/[0.05] p-3.5 shadow-soft">
             <CalendarClock size={17} className="mt-0.5 shrink-0 text-ink/65" />
             <div className="min-w-0 text-[12.5px] leading-relaxed text-ink/65">
               <p className="font-extrabold text-ink">{cardStatusText(card, now)}</p>
@@ -431,7 +431,7 @@ function WordDetail({
         <p className="eyebrow mb-2.5">Примеры</p>
         <ul className="space-y-2.5">
           {word.examples.map((ex, i) => (
-            <li key={i} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft">
+            <li key={i} className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-ink/[0.05] p-3.5 shadow-soft">
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-bold leading-snug text-ink">{ex.en}</p>
                 <p className="mt-1 text-[12.5px] leading-snug text-ink/65">{ex.ru}</p>
@@ -528,7 +528,7 @@ function WordDetail({
         <section className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-ember/20  bg-ember/10  p-4">
           <div>
             <p className="text-[13.5px] font-extrabold text-ember ">Это ваше слово</p>
-            <p className="mt-0.5 text-[12.5px] font-medium text-ember/70">
+            <p className="mt-0.5 text-[12.5px] font-medium text-ember">
               Удаление уберёт слово из словаря, игр и сессий вместе с его прогрессом.
             </p>
           </div>
@@ -683,11 +683,11 @@ function AddWordForm({ onCreated }: { onCreated: (id: string) => void }) {
                 className={cx(
                   'grid aspect-square place-items-center rounded-xl border transition-colors',
                   selected
-                    ? 'border-accent bg-accent/15 shadow-[0_0_0_3px_rgb(184_163_137_/_0.16)]'
-                    : 'border-line bg-[#121212] hover:border-accent/45',
+                    ? 'border-accent bg-accent/15 ring-4 ring-accent/15'
+                    : 'border-line bg-cream hover:border-accent/45',
                 )}
               >
-                <Emoji3D emoji={option.emoji} className="h-7 w-7 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]" />
+                <Emoji3D emoji={option.emoji} className="h-7 w-7 word-icon-shadow" />
               </button>
             );
           })}

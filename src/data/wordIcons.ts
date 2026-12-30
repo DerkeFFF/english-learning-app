@@ -63,8 +63,8 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'room': '1f6cb-fe0f', // room — комната
   'door': '1f6aa', // door — дверь
   'window': '1fa9f', // window — окно
-  'table': '1fa91', // table — стол
-  'chair': '1fa91', // chair — стул
+  'table': '1f37d-fe0f', // table — стол
+  'chair': '1f6cb-fe0f', // chair — стул
   'bed': '1f6cf-fe0f', // bed — кровать
   'kitchen': '1f373', // kitchen — кухня
   'book': '1f4da', // book — книга
@@ -88,7 +88,7 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'ticket': '1f3ab', // ticket — билет
   'road': '1f6e3-fe0f', // road — дорога
   'map': '1f5fa-fe0f', // map — карта
-  'crowded': '1f465', // crowded — переполненный, людный
+  'crowded': '1f3df-fe0f', // crowded — переполненный, людный
   'direction': '1f9ed', // direction — направление
   'traffic': '1f6a6', // traffic — дорожное движение, пробки
   'subway': '1f687', // subway — метро
@@ -99,11 +99,11 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'eat': '1f37d-fe0f', // eat — есть, кушать
   'drink': '1f964', // drink — пить
   'sleep': '1f634', // sleep — спать
-  'work': '1f4bc', // work — работать
+  'work': '1f9d1-200d-1f4bc', // work — работать
   'study': '1f4d6', // study — учиться, изучать
   'read': '1f4d6', // read — читать
   'write': '270d-fe0f', // write — писать
-  'speak': '1f5e3-fe0f', // speak — говорить
+  'speak': '1f9d1-200d-1f3a4', // speak — говорить
   'listen': '1f442', // listen — слушать
   'see': '1f440', // see — видеть
   'like': '2764-fe0f', // like — нравиться, любить
@@ -122,7 +122,7 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'month': '1f4c6', // month — месяц
   'year': '1f389', // year — год
   'morning': '1f305', // morning — утро
-  'evening': '1f306', // evening — вечер
+  'evening': '1f307', // evening — вечер
   'today': '1f4cd', // today — сегодня
   'tomorrow': '23ed-fe0f', // tomorrow — завтра
   'yesterday': '23ee-fe0f', // yesterday — вчера
@@ -145,7 +145,7 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'cat': '1f431', // cat — кошка, кот
   'bird': '1f426', // bird — птица
   'sea': '1f30a', // sea — море
-  'sky': '1f30c', // sky — небо
+  'sky': '1f324-fe0f', // sky — небо
   'star': '2b50', // star — звезда
   'mountain': '26f0-fe0f', // mountain — гора
   'weather': '1f326-fe0f', // weather — погода
@@ -160,10 +160,10 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'interview': '1f3a4', // interview — собеседование; интервью
   'salary': '1f4b3', // salary — зарплата, оклад
   'deadline': '23f3', // deadline — крайний срок
-  'meeting': '1f465', // meeting — встреча, совещание
+  'meeting': '1f9d1-200d-1f91d-200d-1f9d1', // meeting — встреча, совещание
   'skill': '1f6e0-fe0f', // skill — навык, умение
   'experience': '1f9ed', // experience — опыт
-  'promotion': '1fa9c', // promotion — повышение в должности
+  'promotion': '1f973', // promotion — повышение в должности
   'colleague': '1f91d', // colleague — коллега
   'apply': '1f4e8', // apply — подавать заявку; применять
   'achieve': '1f3c6', // achieve — достигать
@@ -176,7 +176,7 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'luggage': '1f9f3', // luggage — багаж
   'delay': '23f1-fe0f', // delay — задержка; задерживать
   'explore': '1f9ed', // explore — исследовать, знакомиться
-  'culture': '1f3ad', // culture — культура
+  'culture': '1f5bc-fe0f', // culture — культура
   'tradition': '1fa94', // tradition — традиция
   'souvenir': '1f381', // souvenir — сувенир
   'sightseeing': '1f4f8', // sightseeing — осмотр достопримечательностей
@@ -195,14 +195,14 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'empathy': '1f49e', // empathy — эмпатия, сопереживание
   'attitude': '1f9e0', // attitude — отношение, установка
   // ── phrasal ─────────────────────────────────────────────
-  'give-up': '1f3f3-fe0f', // give up — сдаваться, бросать
+  'give-up': '1f937', // give up — сдаваться, бросать
   'figure-out': '1f9e9', // figure out — понять, разобраться
   'carry-out': '1f52c', // carry out — проводить, выполнять
   'come-up-with': '1f4a1', // come up with — придумать, предложить
   'look-forward-to': '1f31f', // look forward to — с нетерпением ждать
   'put-off': '23f0', // put off — откладывать
   'turn-down': '1f645', // turn down — отклонять; убавить
-  'bring-up': '1f5e3-fe0f', // bring up — воспитывать; поднимать тему
+  'bring-up': '1f4a1', // bring up — воспитывать; поднимать тему
   'run-out-of': '1faab', // run out of — заканчиваться, исчерпать запас
   'get-along-with': '1f917', // get along with — ладить с кем-либо
   'keep-up-with': '1f3c3', // keep up with — успевать за, не отставать
@@ -239,7 +239,7 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'urban': '1f3d9-fe0f', // urban — городской
   'digital': '1f4bb', // digital — цифровой
   'breakthrough': '1f680', // breakthrough — прорыв, крупное достижение
-  'misleading': '1f300', // misleading — вводящий в заблуждение
+  'misleading': '1f3ad', // misleading — вводящий в заблуждение
   // ── awl1 ─────────────────────────────────────────────
   'analyse': '1f50e', // analyse — анализировать, разбирать
   'approach': '1f9ed', // approach — подход; приближаться
@@ -268,17 +268,17 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'paradigm': '1f504', // paradigm — парадигма, модель мышления
   'subsidy': '1f4b5', // subsidy — субсидия, дотация
   'legislation': '2696-fe0f', // legislation — законодательство
-  'demographic': '1f465', // demographic — демографический; группа населения
+  'demographic': '1f46a', // demographic — демографический; группа населения
   'ethical': '1f9ed', // ethical — этический, нравственный
   'feasible': '2705', // feasible — осуществимый, выполнимый
   'coherent': '1f9f5', // coherent — связный, последовательный
   'comprehensive': '1f4da', // comprehensive — всесторонний, полный
   'consequently': '27a1-fe0f', // consequently — следовательно, в результате
   // ── writing ─────────────────────────────────────────────
-  'furthermore': '2795', // furthermore — более того, кроме того
+  'furthermore': '2728', // furthermore — более того, кроме того
   'nevertheless': '2194-fe0f', // nevertheless — тем не менее, однако
   'whereas': '2696-fe0f', // whereas — тогда как, в то время как
-  'moreover': '2795', // moreover — более того, к тому же
+  'moreover': '2728', // moreover — более того, к тому же
   'therefore': '27a1-fe0f', // therefore — следовательно, поэтому
   'admittedly': '1f91d', // admittedly — признаться, надо признать
   'in-contrast': '1f504', // in contrast — напротив, в противоположность
@@ -302,8 +302,8 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'when-it-comes-to': '1f3af', // When it comes to — когда речь заходит о
   'as-far-as-im-concerned': '1f64b', // As far as I’m concerned — насколько я могу судить, что касается меня
   'let-me-elaborate': '1f50d', // Let me elaborate — позвольте пояснить
-  'i-see-your-point-but': '1f5e3-fe0f', // I see your point, but — я понимаю вашу мысль, но
-  'to-sum-up': '1f3c1', // To sum up — подводя итог, резюмируя
+  'i-see-your-point-but': '1f4ac', // I see your point, but — я понимаю вашу мысль, но
+  'to-sum-up': '1f4dd', // To sum up — подводя итог, резюмируя
   // ── collocations ─────────────────────────────────────────────
   'conduct-research': '1f52c', // conduct research — проводить исследование
   'play-a-crucial-role': '1f3ac', // play a crucial role — играть ключевую роль
@@ -322,7 +322,7 @@ export const WORD_3D_ICONS: Record<string, string> = {
   'mitigate': '1f6e1-fe0f', // mitigate — смягчать, уменьшать (риск)
   'exacerbate': '1f4c9', // exacerbate — усугублять, обострять
   'substantiate': '1f9fe', // substantiate — обосновывать, подкреплять доказательствами
-  'undermine': '1f573-fe0f', // undermine — подрывать, ослаблять
+  'undermine': '1f4a5', // undermine — подрывать, ослаблять
   'delineate': '1f4cf', // delineate — очерчивать, ясно описывать
   'juxtapose': '1f5bc-fe0f', // juxtapose — сопоставлять, противопоставлять
   'ascertain': '1f50d', // ascertain — устанавливать, выяснять

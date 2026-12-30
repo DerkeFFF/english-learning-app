@@ -3,19 +3,25 @@
 @tailwind utilities;
 
 /*
- * Deep Dark: глубокий графитовый фон (#0D0D0D / #121212), карточки #1A1A1A
- * с тонкой обводкой #2A2A2A, контрастный белый текст и приглушённый серый
- * для транскрипций и подсказок. Единственная тема приложения.
+ * Fluenta: две контрастные темы.
+ * 1) Тёмная (по умолчанию) — Deep Dark: фон #0D0D0D / #121212, карточки #1A1A1A
+ *    с тонкой обводкой #2A2A2A, светлый текст и тёплый песочный акцент.
+ * 2) Светлая — чистый светлый фон #F6F6F4, белые карточки #FFFFFF с мягкой
+ *    обводкой #E5E5E5, тёмный текст #141414 и более глубокий бронзовый акцент,
+ *    читаемый на белом.
+ * Тема переключается атрибутом data-theme на <html> (см. inline-скрипт в index.html
+ * и ProgressContext), поэтому переменные ниже переопределяются без перерисовки.
  *
  * Производительность: в интерфейсе намеренно нет backdrop-filter и filter: blur().
  * Поверхности плоские и статичные — браузеру не нужно пересчитывать размытие
  * при скролле, а тёплые пятна рисуются дешёвыми radial-gradient.
  */
 @layer base {
-  :root {
+  :root,
+  :root[data-theme='dark'] {
     color-scheme: dark;
     --ink: 245 245 245;      /* #F5F5F5 — заголовки и основной текст */
-    --night: 13 13 13;       /* #0D0D0D — текст на песочном акценте */
+    --night: 13 13 13;       /* #0D0D0D — текст на песочном акценте и тёмные плашки */
     --night-800: 26 26 26;   /* #1A1A1A */
     --paper: 13 13 13;       /* #0D0D0D — фон страницы */
     --cream: 18 18 18;       /* #121212 — модальные окна, шапка, панели */
@@ -24,10 +30,92 @@
     --accent: 184 163 137;   /* #B8A389 — тёплый песочный акцент */
     --silver: 212 212 216;   /* #D4D4D8 — нейтральные метки */
     --ember: 201 139 122;    /* #C98B7A — приглушённый терракот для ошибок */
+    --card-hover: 30 30 30;  /* фон карточки при наведении */
+    --placeholder: 113 113 122;
+    --eyebrow: 161 161 170;
+    --shadow: 0 0 0;
+    --shadow-soft: 0.28;
+    --shadow-lift: 0.6;
+
+    /* Сцена 3D-иллюстрации (WordVisual) и подсветка за 3D-объектом. */
+    --stage-a: 29 27 25;     /* #1D1B19 */
+    --stage-b: 18 18 18;     /* #121212 */
+    --stage-c: 16 16 16;     /* #101010 */
+    --stage-glow-1: 184 163 137;
+    --stage-glow-2: 201 139 122;
+    --stage-glow-a1: 0.22;
+    --stage-glow-a2: 0.16;
+    --icon-glow: 244 228 204;
+    --icon-glow-a: 0.24;
+    --icon-glow-b: 0.10;
+    --icon-shadow: 0 0 0;
+    --icon-shadow-a: 0.55;
+
+    /* Фоновые орбы. */
+    --orb-glow-a1: 0.32;
+    --orb-glow-a2: 0.09;
+    --orb-accent-a: 0.24;
+    --orb-silver-a: 0.15;
+    --orb-silver-b: 0.11;
+    --orb-sphere-a: 38 38 38;
+    --orb-sphere-b: 13 13 13;
+    --orb-sphere-a1: 0.4;
+    --orb-sphere-a2: 0.55;
+    --orb-glass: 255 255 255;
+    --orb-glass-a: 0.04;
+    --orb-glass-a1: 0.2;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --ink: 20 20 20;         /* #141414 — основной текст */
+    --night: 20 20 20;       /* #141414 — тёмный контраст для акцента и плашек */
+    --night-800: 38 38 38;   /* #262626 */
+    --paper: 246 246 244;    /* #F6F6F4 — фон страницы */
+    --cream: 255 255 255;    /* #FFFFFF — панели, шапка, модальные окна */
+    --surface: 255 255 255;  /* #FFFFFF — карточки */
+    --line: 229 229 229;     /* #E5E5E5 — мягкая обводка карточек */
+    --accent: 151 112 72;    /* #977048 — бронзовый акцент, контрастный на белом */
+    --silver: 122 122 130;   /* #7A7A82 — нейтральные метки */
+    --ember: 176 87 63;      /* #B0573F — терракот для ошибок */
+    --card-hover: 250 250 248;
+    --placeholder: 122 122 130;
+    --eyebrow: 96 96 104;
+    --shadow: 40 30 20;
+    --shadow-soft: 0.1;
+    --shadow-lift: 0.18;
+
+    /* Светлая сцена: тёплый воздушный градиент, на котором 3D-объекты не теряются. */
+    --stage-a: 255 255 255;
+    --stage-b: 249 244 237;
+    --stage-c: 243 235 224;
+    --stage-glow-1: 214 185 150;
+    --stage-glow-2: 224 168 148;
+    --stage-glow-a1: 0.36;
+    --stage-glow-a2: 0.28;
+    --icon-glow: 255 255 255;
+    --icon-glow-a: 0.95;
+    --icon-glow-b: 0.42;
+    --icon-shadow: 70 45 20;
+    --icon-shadow-a: 0.24;
+
+    --orb-glow-a1: 0.14;
+    --orb-glow-a2: 0.04;
+    --orb-accent-a: 0.1;
+    --orb-silver-a: 0.32;
+    --orb-silver-b: 0.22;
+    --orb-sphere-a: 232 220 204;
+    --orb-sphere-b: 246 246 244;
+    --orb-sphere-a1: 0.55;
+    --orb-sphere-a2: 0.7;
+    --orb-glass: 255 255 255;
+    --orb-glass-a: 0.5;
+    --orb-glass-a1: 0.12;
   }
 
   html {
     -webkit-tap-highlight-color: transparent;
+    background-color: rgb(var(--paper));
   }
 
   body {
@@ -46,13 +134,13 @@
   *,
   ::before,
   ::after {
-    border-color: rgb(255 255 255 / 0.14);
+    border-color: rgb(var(--ink) / 0.14);
     --tw-ring-color: rgb(var(--accent) / 0.5);
   }
 
   input::placeholder,
   textarea::placeholder {
-    color: #71717a;
+    color: rgb(var(--placeholder));
     opacity: 1;
   }
 
@@ -80,7 +168,7 @@
     border-radius: 999px;
     outline: none;
     cursor: pointer;
-    background: rgb(255 255 255 / 0.14);
+    background: rgb(var(--ink) / 0.14);
   }
   .fluenta-range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -111,21 +199,22 @@
   /* Тонкий скроллбар */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+    scrollbar-color: rgb(var(--ink) / 0.2) transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   *::-webkit-scrollbar-thumb {
-    background: rgb(255 255 255 / 0.18);
+    background: rgb(var(--ink) / 0.2);
     border-radius: 999px;
   }
 }
 
 @layer components {
   /*
-   * Карточка глубокой тёмной темы: плотная заливка #1A1A1A и обводка 1px #2A2A2A.
+   * Карточка: в тёмной теме плотная заливка #1A1A1A и обводка 1px #2A2A2A,
+   * в светлой — белая #FFFFFF с мягкой обводкой #E5E5E5.
    * Никаких размытий и полупрозрачного «стекла» — только чистые поверхности.
    */
   .card {
@@ -140,10 +229,10 @@
   button.card:hover,
   a.card:hover {
     border-color: rgb(var(--accent) / 0.42);
-    background-color: rgb(30 30 30);
+    background-color: rgb(var(--card-hover));
   }
 
-  /* Крупные панели (цель дня, hero-блоки, CTA): фон #121212, обводка #2A2A2A, мягкое тёплое пятно. */
+  /* Крупные панели (цель дня, hero-блоки, CTA): фон панели, обводка line, мягкое тёплое пятно. */
   .glass-panel {
     border: 1px solid rgb(var(--line));
     background-color: rgb(var(--cream));
@@ -151,7 +240,7 @@
   }
 
   .field {
-    @apply w-full rounded-2xl border border-line bg-[#121212] px-4 py-3 text-sm font-medium text-ink outline-none transition-colors placeholder:text-[#71717A] focus:border-accent/60 focus:ring-4 focus:ring-accent/20;
+    @apply w-full rounded-2xl border border-line bg-cream px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-accent/60 focus:ring-4 focus:ring-accent/20;
   }
 
   .chip {
@@ -159,7 +248,40 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#A1A1AA];
+    @apply text-[11px] font-extrabold uppercase tracking-[0.18em];
+    color: rgb(var(--eyebrow));
+  }
+
+  /*
+   * Сцена 3D-иллюстрации: тёмная в Deep Dark и светлая тёплая в светлой теме.
+   * Используется в WordVisual, мокапе на Welcome и игре «Картинка → перевод».
+   */
+  .stage-bg {
+    background-color: rgb(var(--stage-b));
+    background-image:
+      radial-gradient(circle at 18% 12%, rgb(var(--stage-glow-1) / var(--stage-glow-a1)), transparent 46%),
+      radial-gradient(circle at 82% 88%, rgb(var(--stage-glow-2) / var(--stage-glow-a2)), transparent 50%),
+      linear-gradient(155deg, rgb(var(--stage-a)) 0%, rgb(var(--stage-b)) 62%, rgb(var(--stage-c)) 100%);
+  }
+
+  /* Лёгкое радиальное свечение позади 3D-объекта: отделяет его от фона в обеих темах. */
+  .word-glow {
+    background: radial-gradient(
+      circle,
+      rgb(var(--icon-glow) / var(--icon-glow-a)) 0%,
+      rgb(var(--icon-glow) / var(--icon-glow-b)) 42%,
+      transparent 72%
+    );
+  }
+
+  /* Мягкая объёмная тень под 3D-иконкой: статичный CSS filter без анимации. */
+  .word-icon-shadow {
+    filter: drop-shadow(0 10px 16px rgb(var(--icon-shadow) / var(--icon-shadow-a)));
+  }
+
+  /* Заглушка 3D-иконки (буква в круге), если ассет недоступен. */
+  .word-fallback {
+    background-image: linear-gradient(135deg, rgb(var(--stage-a)) 0%, rgb(var(--stage-c)) 100%);
   }
 
   .no-scrollbar {

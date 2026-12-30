@@ -89,7 +89,7 @@ export function LearnPage() {
       />
 
       {/* ── Умная сессия ─────────────────────────────────────────────────── */}
-      <section className="glass-panel relative mb-7 overflow-hidden rounded-[30px] p-5 text-white sm:p-7">
+      <section className="glass-panel relative mb-7 overflow-hidden rounded-[30px] p-5 text-ink sm:p-7">
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
           style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
@@ -109,19 +109,19 @@ export function LearnPage() {
                     : `Выучить ${newRemaining} ${plural(newRemaining, 'новое слово', 'новых слова', 'новых слов')} по плану`
                   : 'Слова и повторения на сегодня закрыты'}
               </h2>
-              <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-white/60">
+              <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-ink/60">
                 {hasSmart
                   ? `Сначала просроченные повторения (${Math.min(reviewDue, Math.max(4, plan.dailyReviews))}), затем новые слова (${newRemaining}). Оценка SM-2 сама рассчитает следующий интервал.`
                   : `Дневная норма выполнена. Можно взять ещё 5 слов сверх плана или закрепить материал играми${rulesRemaining > 0 ? ' и грамматикой' : ''}.`}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/75">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.08] px-3 py-1.5 text-[12px] font-bold text-ink/75">
                   <RotateCcw size={13} className="text-accent" /> К повторению: {reviewDue}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/75">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.08] px-3 py-1.5 text-[12px] font-bold text-ink/75">
                   <Layers size={13} className="text-accent" /> Новых по плану: {newRemaining}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/75">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.08] px-3 py-1.5 text-[12px] font-bold text-ink/75">
                   <SpellCheck size={13} className="text-accent" /> Правил сегодня: {rulesRemaining > 0 ? rulesRemaining : 'готово'}
                 </span>
               </div>
@@ -141,7 +141,7 @@ export function LearnPage() {
                   <Button
                     size="md"
                     onClick={() => navigate('/grammar')}
-                    className="border border-white/15 bg-white/[0.06] text-white hover:bg-white/10"
+                    className="border border-ink/15 bg-ink/[0.06] text-ink hover:bg-ink/10"
                   >
                     К грамматике
                   </Button>
@@ -354,7 +354,7 @@ export function LearnPage() {
       </div>
 
       {/* ── Подсказка снизу ──────────────────────────────────────────────── */}
-      <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-white/15 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:p-6">
+      <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[28px] border border-dashed border-ink/15 bg-ink/[0.04] p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="flex items-start gap-3.5">
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink/[0.06] text-ink">
             <Clock3 size={20} />

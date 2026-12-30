@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { Badge, LEVEL_TONES } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { ProgressBar } from '../components/ui/ProgressBar';
@@ -170,25 +171,28 @@ export function PlacementPage() {
   // ── Экран 1: инструкция ────────────────────────────────────────────────
   if (phase === 'intro') {
     return (
-      <div className="relative min-h-screen overflow-hidden bg-night text-white">
+      <div className="relative min-h-screen overflow-hidden bg-paper text-ink">
         <div
           className="pointer-events-none absolute -left-32 -top-32 h-[440px] w-[440px] rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle, rgba(229,229,229,0.55) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--silver) / 0.35) 0%, transparent 65%)' }}
           aria-hidden
         />
         <div
           className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle, rgba(184,163,137,0.8) 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, rgb(var(--accent) / 0.45) 0%, transparent 65%)' }}
           aria-hidden
         />
         <div className="relative z-10 mx-auto w-full max-w-3xl px-5 py-8 sm:py-12">
-          <button
-            type="button"
-            onClick={() => navigate(exitTarget)}
-            className="inline-flex items-center gap-2 text-[13px] font-bold text-white/65 transition-colors hover:text-white"
-          >
-            <ArrowLeft size={16} /> {isRetake ? 'В настройки' : 'На главную'}
-          </button>
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => navigate(exitTarget)}
+              className="inline-flex items-center gap-2 text-[13px] font-bold text-ink/65 transition-colors hover:text-ink"
+            >
+              <ArrowLeft size={16} /> {isRetake ? 'В настройки' : 'На главную'}
+            </button>
+            <ThemeToggle />
+          </div>
 
           <div className="mt-8">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-accent">
@@ -199,18 +203,18 @@ export function PlacementPage() {
             >
               Адаптивный тест на уровень
             </h1>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/60">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/60">
               {PLACEMENT_TOTAL} вопросов в трёх блоках. Тест адаптивный: после верного ответа следующий вопрос
               становится сложнее, после ошибки — проще. Так мы точнее находим ваш уровень и слабые места.
             </p>
 
             {isRetake && state.placement && (
               <div
-                className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3 text-[13px] font-semibold text-white/65"
+                className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-ink/[0.05] px-4 py-3 text-[13px] font-semibold text-ink/65"
               >
                 <span>Текущий уровень:</span>
                 <Badge tone={LEVEL_TONES[state.placement.level]}>{state.placement.level}</Badge>
-                <span className="text-white/60">
+                <span className="text-ink/60">
                   от {formatDateRu(state.placement.date)} · {state.placement.score}%
                 </span>
               </div>
@@ -222,20 +226,20 @@ export function PlacementPage() {
                 return (
                   <div
                     key={b.key}
-                    className="rounded-3xl border border-white/[0.08] bg-white/[0.04] p-4"
+                    className="rounded-3xl border border-ink/[0.08] bg-ink/[0.04] p-4"
                   >
                     <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent text-night">
                       <Icon size={19} />
                     </span>
                     <h3 className="mt-3.5 font-display text-[15px] font-semibold">{b.label}</h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-white/65">{b.text}</p>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-ink/65">{b.text}</p>
                   </div>
                 );
               })}
             </div>
 
             <div
-              className="mt-6 flex flex-col gap-2.5 rounded-3xl border border-accent/20 bg-accent/[0.07] p-5 text-[13.5px] leading-relaxed text-white/70"
+              className="mt-6 flex flex-col gap-2.5 rounded-3xl border border-accent/20 bg-accent/[0.07] p-5 text-[13.5px] leading-relaxed text-ink/70"
             >
               <p className="flex items-start gap-2.5">
                 <Lightbulb size={17} className="mt-0.5 shrink-0 text-accent" />
@@ -260,7 +264,7 @@ export function PlacementPage() {
                 size="lg"
                 variant="ghost"
                 onClick={() => navigate(exitTarget)}
-                className="border border-white/15 bg-white/[0.04] text-white hover:bg-white/10"
+                className="border border-ink/15 bg-ink/[0.04] text-ink hover:bg-ink/10"
               >
                 Позже
               </Button>
@@ -282,7 +286,7 @@ export function PlacementPage() {
           <div className="space-y-5">
             {/* Герой */}
             <section
-              className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-white sm:p-9"
+              className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-ink sm:p-9"
             >
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
@@ -300,22 +304,22 @@ export function PlacementPage() {
                     </span>
                     <div className="pb-1">
                       <p className="font-display text-xl font-semibold sm:text-2xl">{meta.title}</p>
-                      <p className="mt-1 text-[13px] font-semibold text-white/65">
+                      <p className="mt-1 text-[13px] font-semibold text-ink/65">
                         {meta.words} · {meta.exam === '—' ? 'готовимся к экзамену позже' : meta.exam}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-5 max-w-xl text-[14.5px] leading-relaxed text-white/70">{result.summary}</p>
+                  <p className="mt-5 max-w-xl text-[14.5px] leading-relaxed text-ink/70">{result.summary}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/70">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.08] px-3 py-1.5 text-[12px] font-bold text-ink/70">
                       <CheckCircle2 size={14} className="text-accent" />
                       Верно {result.correct} из {result.total}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/70">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.08] px-3 py-1.5 text-[12px] font-bold text-ink/70">
                       <Target size={14} className="text-accent" />
                       Сильная сторона: {SKILL_SHORT[result.strongest]}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 py-1.5 text-[12px] font-bold text-white/70">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.08] px-3 py-1.5 text-[12px] font-bold text-ink/70">
                       <Lightbulb size={14} className="text-accent" />
                       Точка роста: {SKILL_SHORT[result.weakest]}
                     </span>
@@ -327,10 +331,9 @@ export function PlacementPage() {
                     size={164}
                     stroke={12}
                     color="rgb(var(--accent))"
-                    track="rgba(255,255,255,0.12)"
                   >
-                    <span className="font-display text-[34px] font-semibold leading-none text-white">{result.score}%</span>
-                    <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/60">
+                    <span className="font-display text-[34px] font-semibold leading-none text-ink">{result.score}%</span>
+                    <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-ink/60">
                       взвешенный балл
                     </span>
                   </RingProgress>
@@ -491,6 +494,7 @@ export function PlacementPage() {
           <span className="text-[12.5px] font-extrabold text-ink/65">
             Вопрос {step.index + 1} <span className="text-ink/65">/ {step.total}</span>
           </span>
+          <ThemeToggle />
         </div>
 
         <div className="mt-4">
@@ -519,7 +523,7 @@ export function PlacementPage() {
               className="card p-5 sm:p-7"
             >
               {isListening && (
-                <div className="glass-panel mb-5 rounded-3xl p-5 text-white sm:p-6">
+                <div className="glass-panel mb-5 rounded-3xl p-5 text-ink sm:p-6">
                   <div className="flex flex-col items-center gap-4 text-center">
                     <button
                       type="button"
@@ -540,7 +544,7 @@ export function PlacementPage() {
                         type="button"
                         onClick={() => speak(question.audioText ?? question.question, { rate: 0.6 })}
                         disabled={!supported}
-                        className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/75 transition-colors hover:bg-white/10 disabled:opacity-40"
+                        className="rounded-full border border-ink/15 bg-ink/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-ink/75 transition-colors hover:bg-ink/10 disabled:opacity-40"
                       >
                         Медленнее · 0.6x
                       </button>
@@ -548,13 +552,13 @@ export function PlacementPage() {
                         type="button"
                         onClick={() => speak(question.audioText ?? question.question, { rate: 0.8 })}
                         disabled={!supported}
-                        className="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-white/75 transition-colors hover:bg-white/10 disabled:opacity-40"
+                        className="rounded-full border border-ink/15 bg-ink/[0.06] px-3.5 py-1.5 text-[12px] font-bold text-ink/75 transition-colors hover:bg-ink/10 disabled:opacity-40"
                       >
                         Медленнее · 0.8x
                       </button>
                     </div>
                     {!supported && (
-                      <p className="rounded-2xl bg-white/[0.08] px-4 py-2.5 text-[13px] font-medium italic text-white/80">
+                      <p className="rounded-2xl bg-ink/[0.08] px-4 py-2.5 text-[13px] font-medium italic text-ink/80">
                         Синтез речи недоступен в этом браузере. Фраза для самопроверки: “{question.audioText}”
                       </p>
                     )}

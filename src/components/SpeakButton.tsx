@@ -15,10 +15,10 @@ const ICON = {
 };
 
 const VARIANTS = {
-  soft: 'bg-white/[0.06] text-ink hover:bg-white/[0.12]',
-  glass: 'border border-white/25 bg-white/[0.14] text-white hover:border-white/45 hover:bg-white/[0.22]',
+  soft: 'bg-ink/[0.06] text-ink hover:bg-ink/[0.12]',
+  glass: 'border border-ink/20 bg-ink/[0.10] text-ink hover:border-ink/40 hover:bg-ink/[0.16]',
   dark: 'border border-accent/60 bg-accent text-night hover:border-accent/90 hover:bg-accent/90',
-  outline: 'border border-white/[0.14] bg-white/[0.04] text-ink hover:border-white/30',
+  outline: 'border border-ink/[0.14] bg-ink/[0.04] text-ink hover:border-ink/30',
 };
 
 /**

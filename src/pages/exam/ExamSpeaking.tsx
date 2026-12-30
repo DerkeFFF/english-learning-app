@@ -53,7 +53,7 @@ export function ExamSpeaking() {
     <div>
       {/* ── Вступление ───────────────────────────────────────────────────── */}
       <section
-        className="glass-panel relative mb-5 overflow-hidden rounded-[30px] p-5 text-white sm:p-7"
+        className="glass-panel relative mb-5 overflow-hidden rounded-[30px] p-5 text-ink sm:p-7"
       >
         <div
           className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full opacity-25"
@@ -70,17 +70,17 @@ export function ExamSpeaking() {
               <h2 className="mt-1.5 text-balance font-display text-[21px] font-semibold leading-snug sm:text-[25px]">
                 {SPEAKING_PHRASES.length} готовых фраз, которые звучат естественно
               </h2>
-              <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-white/60">
+              <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-ink/60">
                 Прослушайте фразу и пример, повторите вслух своим голосом и отметьте «Отработано». Фразы сгруппированы
                 по частям IELTS Speaking и формату TOEFL — используйте их как каркас для собственных ответов.
               </p>
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.05] px-4 py-3">
+          <div className="flex shrink-0 items-center gap-3 rounded-2xl border border-ink/[0.08] bg-ink/[0.05] px-4 py-3">
             <Sparkles size={18} className="text-accent" />
             <div>
               <p className="font-display text-[22px] font-semibold leading-none">{totalPracticed}</p>
-              <p className="mt-1 text-[11.5px] font-bold text-white/65">фраз отработано всего</p>
+              <p className="mt-1 text-[11.5px] font-bold text-ink/65">фраз отработано всего</p>
             </div>
           </div>
         </div>

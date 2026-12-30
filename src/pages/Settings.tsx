@@ -142,7 +142,7 @@ export function SettingsPage() {
                       active ? 'border-ink bg-night text-white' : 'border-transparent bg-paper text-ink hover:border-ink/15',
                     )}
                   >
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line bg-[#121212]">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-line bg-cream">
                       <Emoji3D
                         emoji={p.flag}
                         className="h-7 w-7"
@@ -281,7 +281,7 @@ export function SettingsPage() {
                   onChange={(event) => setSettings({ soundVolume: Number(event.target.value) })}
                   className="fluenta-range h-1.5 min-w-0 flex-1 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
                   style={{
-                    background: `linear-gradient(to right, rgb(var(--accent)) ${settings.soundVolume}%, rgb(255 255 255 / 0.14) ${settings.soundVolume}%)`,
+                    background: `linear-gradient(to right, rgb(var(--accent)) ${settings.soundVolume}%, rgb(var(--ink) / 0.14) ${settings.soundVolume}%)`,
                   }}
                 />
                 <span className="w-10 shrink-0 text-right text-[12px] font-extrabold tabular-nums text-ink/65">
@@ -435,7 +435,7 @@ export function SettingsPage() {
               <Trash2 size={16} />
               <p className="text-[12px] font-extrabold uppercase tracking-wide">Опасная зона</p>
             </div>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-ember/70">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-ember">
               Сброс удалит весь прогресс, план, свои слова и настройки в этом браузере. Экспортируйте копию заранее.
             </p>
             <Button className="mt-4 w-full" variant="danger" onClick={() => setConfirmReset(true)} icon={<Trash2 size={15} />}>

@@ -37,7 +37,7 @@ export function SpeechVolumeControl({
         onChange={(event) => setSettings({ speechVolume: Number(event.target.value) })}
         className={cx('fluenta-range h-1.5 w-24 cursor-pointer sm:w-32', rangeClassName)}
         style={{
-          background: `linear-gradient(to right, rgb(var(--accent)) ${value}%, rgb(255 255 255 / 0.14) ${value}%)`,
+          background: `linear-gradient(to right, rgb(var(--accent)) ${value}%, rgb(var(--ink) / 0.14) ${value}%)`,
         }}
       />
       <span className="w-9 shrink-0 text-right text-[11.5px] font-extrabold tabular-nums text-ink/65">

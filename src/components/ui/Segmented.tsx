@@ -48,8 +48,8 @@ export function Segmented<T extends string>({
               'inline-flex shrink-0 items-center gap-1.5 rounded-xl font-bold transition-colors duration-200',
               size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-[13px]',
               active
-                ? 'border border-white/20 bg-white/[0.14] text-white shadow-soft'
-                : 'text-ink/65 hover:bg-white/[0.08] hover:text-ink',
+                ? 'border border-ink/15 bg-ink/[0.10] text-ink shadow-soft'
+                : 'text-ink/65 hover:bg-ink/[0.06] hover:text-ink',
             )}
           >
             {opt.label}

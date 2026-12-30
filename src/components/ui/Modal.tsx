@@ -59,7 +59,7 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         className={cx(
-          'modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-white/15 bg-cream shadow-lift sm:rounded-4xl',
+          'modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-4xl border border-line bg-cream shadow-lift sm:rounded-4xl',
           SIZES[size],
         )}
       >

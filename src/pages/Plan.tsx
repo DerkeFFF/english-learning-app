@@ -180,7 +180,7 @@ export function PlanPage() {
       <div className="grid gap-5 xl:grid-cols-[1.25fr_0.75fr] xl:items-start">
         <div className="space-y-5">
           {/* ── Оценка ────────────────────────────────────────────────────── */}
-          <section className="glass-panel relative overflow-hidden rounded-[30px] p-6 text-white sm:p-8">
+          <section className="glass-panel relative overflow-hidden rounded-[30px] p-6 text-ink sm:p-8">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
               style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -193,12 +193,12 @@ export function PlanPage() {
                   {targetBehind ? 'Цель достигнута' : estimate.label}
                 </span>
                 {!targetBehind && (
-                  <span className="pb-1.5 text-[13.5px] font-bold text-white/65">
+                  <span className="pb-1.5 text-[13.5px] font-bold text-ink/65">
                     · {estimate.studyDays} учебных {plural(estimate.studyDays, 'день', 'дня', 'дней')}
                   </span>
                 )}
               </div>
-              <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-white/65">
+              <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-ink/65">
                 {targetBehind
                   ? `Цель ${draft.targetLevel} не выше вашего текущего уровня ${currentLevel}. Выберите следующий уровень, чтобы увидеть срок.`
                   : `От ${currentLevel} до ${draft.targetLevel}: осталось ${estimate.remainingWords} ${plural(estimate.remainingWords, 'слово', 'слова', 'слов')} и ${estimate.remainingRules} ${plural(estimate.remainingRules, 'правило', 'правила', 'правил')}. Оценка учитывает 15% времени на повторения и закрепление.`}
@@ -213,10 +213,10 @@ export function PlanPage() {
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.label} className="rounded-2xl border border-white/[0.07] bg-white/[0.05] p-3.5">
+                    <div key={item.label} className="rounded-2xl border border-ink/[0.07] bg-ink/[0.05] p-3.5">
                       <Icon size={16} className="text-accent" />
                       <p className="mt-2 font-display text-[18px] font-semibold leading-none">{item.value}</p>
-                      <p className="mt-1.5 text-[11px] font-bold text-white/60">{item.label}</p>
+                      <p className="mt-1.5 text-[11px] font-bold text-ink/60">{item.label}</p>
                     </div>
                   );
                 })}

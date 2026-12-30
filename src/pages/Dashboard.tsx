@@ -126,7 +126,7 @@ export function DashboardPage() {
         {/* ── Цель дня + слово дня ──────────────────────────────────────── */}
         <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">
           <section
-            className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-white sm:p-8"
+            className="glass-panel relative overflow-hidden rounded-[32px] p-6 text-ink sm:p-8"
           >
             <div
               className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full opacity-25"
@@ -183,16 +183,16 @@ export function DashboardPage() {
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
-                      <div key={item.label} className="rounded-2xl border border-white/[0.07] bg-white/[0.05] p-3.5">
-                        <div className="flex items-center gap-2 text-white/60">
+                      <div key={item.label} className="rounded-2xl border border-ink/[0.07] bg-ink/[0.05] p-3.5">
+                        <div className="flex items-center gap-2 text-ink/60">
                           <Icon size={15} className="text-accent" />
                           <span className="text-[11.5px] font-bold">{item.label}</span>
                         </div>
-                        <p className="mt-2 text-[15px] font-extrabold leading-tight text-white">{item.value}</p>
+                        <p className="mt-2 text-[15px] font-extrabold leading-tight text-ink">{item.value}</p>
                         <ProgressBar
                           value={item.pct}
                           tone={item.tone}
-                          className="mt-2.5 h-1.5 bg-white/10"
+                          className="mt-2.5 h-1.5 bg-ink/10"
                           delay={0.25}
                         />
                       </div>
@@ -213,20 +213,20 @@ export function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => navigate('/games')}
-                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.05] px-4 text-[13px] font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-ink/15 bg-ink/[0.05] px-4 text-[13px] font-bold text-ink/80 transition-colors hover:bg-ink/10 hover:text-ink"
                   >
                     <Gamepad2 size={16} className="text-accent" /> Мини-игры
                   </button>
-                  <span className="text-[12px] font-semibold text-white/60">
+                  <span className="text-[12px] font-semibold text-ink/60">
                     ≈ {plan.recommendedMinutes} мин по плану
                   </span>
                 </div>
               </div>
 
               <div className="flex shrink-0 items-center justify-center lg:pr-2">
-                <RingProgress value={goal.percent} size={156} stroke={12} color="rgb(var(--accent))" track="rgba(255,255,255,0.12)">
-                  <span className="font-display text-[34px] font-semibold leading-none text-white">{goal.percent}%</span>
-                  <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-white/60">
+                <RingProgress value={goal.percent} size={156} stroke={12} color="rgb(var(--accent))">
+                  <span className="font-display text-[34px] font-semibold leading-none text-ink">{goal.percent}%</span>
+                  <span className="mt-1 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-ink/60">
                     дня
                   </span>
                 </RingProgress>
@@ -472,7 +472,7 @@ export function DashboardPage() {
 
           <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
             <article
-                      className="glass-panel relative overflow-hidden rounded-[28px] p-6 text-white"
+                      className="glass-panel relative overflow-hidden rounded-[28px] p-6 text-ink"
             >
               <div
                 className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full opacity-25"
@@ -489,10 +489,10 @@ export function DashboardPage() {
                 <h3 className="mt-4 font-display text-[22px] font-semibold leading-snug">
                   {recommended.module.title}
                 </h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-white/60">{recommended.module.description}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-ink/60">{recommended.module.description}</p>
 
                 <div className="mt-5">
-                  <div className="flex items-center justify-between text-[12px] font-bold text-white/60">
+                  <div className="flex items-center justify-between text-[12px] font-bold text-ink/60">
                     <span>
                       Изучено {recommended.counts.learned} из {recommended.counts.total}{' '}
                       {plural(recommended.counts.total, 'слова', 'слов', 'слов')}
@@ -502,7 +502,7 @@ export function DashboardPage() {
                   <ProgressBar
                     value={recommended.counts.percent}
                     tone="lime"
-                    className="mt-2 bg-white/10"
+                    className="mt-2 bg-ink/10"
                     delay={0.2}
                   />
                 </div>
@@ -518,7 +518,7 @@ export function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => navigate(`/vocabulary?module=${recommended.module.id}`)}
-                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-white/15 px-4 text-[13px] font-bold text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+                    className="inline-flex h-11 items-center gap-2 rounded-2xl border border-ink/15 px-4 text-[13px] font-bold text-ink/75 transition-colors hover:bg-ink/10 hover:text-ink"
                   >
                     Слова модуля
                   </button>

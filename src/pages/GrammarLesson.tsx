@@ -168,7 +168,7 @@ function LessonRunner({
 
       {/* ── Теория ───────────────────────────────────────────────────────── */}
       <article className="card mt-4 overflow-hidden">
-        <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
+        <div className="relative overflow-hidden bg-paper p-6 text-ink sm:p-8">
           <div
             className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-25"
             style={{ background: 'radial-gradient(circle, rgb(var(--silver)) 0%, transparent 70%)' }}
@@ -190,7 +190,7 @@ function LessonRunner({
           >
             {rule.title}
           </h1>
-          <p className="relative mt-2.5 text-[15px] font-medium text-white/60">
+          <p className="relative mt-2.5 text-[15px] font-medium text-ink/60">
             {rule.tagline}
           </p>
         </div>
@@ -234,7 +234,7 @@ function LessonRunner({
             <p className="eyebrow">Примеры</p>
             <ul className="mt-3 space-y-2.5">
               {rule.examples.map((ex, i) => (
-                <li key={i} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 shadow-soft sm:p-4">
+                <li key={i} className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-ink/[0.05] p-3.5 shadow-soft sm:p-4">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-accent/50 text-[11px] font-extrabold text-ink">
                     {i + 1}
                   </span>
@@ -278,7 +278,7 @@ function LessonRunner({
           <section
             className="card overflow-hidden"
           >
-            <div className="relative overflow-hidden bg-night p-6 text-white sm:p-8">
+            <div className="relative overflow-hidden bg-paper p-6 text-ink sm:p-8">
               <div
                 className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full opacity-30"
                 style={{ background: 'radial-gradient(circle, rgb(var(--accent)) 0%, transparent 70%)' }}
@@ -290,7 +290,7 @@ function LessonRunner({
                   <h2 className="mt-2 text-balance font-display text-[26px] font-semibold leading-tight sm:text-[32px]">
                     {result.passed ? 'Правило освоено!' : 'Почти получилось'}
                   </h2>
-                  <p className="mt-2.5 max-w-lg text-[14px] leading-relaxed text-white/60">
+                  <p className="mt-2.5 max-w-lg text-[14px] leading-relaxed text-ink/60">
                     {result.passed
                       ? `Верно ${finalCorrect} из ${total}. ${result.firstTime ? 'Правило засчитано как освоенное, а в дневную цель добавлено +1 правило.' : 'Отличное повторение — прогресс по правилу обновлён.'}`
                       : `Верно ${finalCorrect} из ${total}. Для освоения нужно хотя бы ${Math.ceil(total * 0.6)} ${plural(Math.ceil(total * 0.6), 'верный ответ', 'верных ответа', 'верных ответов')}. Перечитайте объяснение и попробуйте снова — упражнения идут в новом порядке.`}
@@ -301,10 +301,9 @@ function LessonRunner({
                   size={136}
                   stroke={11}
                   color={result.passed ? 'rgb(var(--accent))' : 'rgb(var(--ember))'}
-                  track="rgba(255,255,255,0.12)"
                 >
-                  <span className="font-display text-[30px] font-semibold leading-none text-white">{finalPercent}%</span>
-                  <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/60">точность</span>
+                  <span className="font-display text-[30px] font-semibold leading-none text-ink">{finalPercent}%</span>
+                  <span className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink/60">точность</span>
                 </RingProgress>
               </div>
             </div>
